@@ -1,0 +1,691 @@
+#!/usr/bin/env node
+// Acceptance suite for omnizip.github.io — issue #10.
+//
+// Zero npm dependencies (node:http, node:fs, node:path, node:child_process
+// only) so it runs on a bare CI runner:
+//
+//   node tests/acceptance/run.mjs [--no-build]
+//   SKIP_BUILD=1 node tests/acceptance/run.mjs   # reuse existing dist/
+//
+// It serves dist/ over node:http with GitHub Pages semantics (directory
+// index files, 404.html fallback for unknown paths), records PASS/FAIL
+// lines, and ends with "Summary: N/N passed".
+//
+// Two modes, auto-detected from dist/ after the build:
+//
+//   static — the migrated site: every route is a prerendered HTML file.
+//            Each route must serve HTTP 200 with a non-empty <title> and
+//            every content marker present in the served HTML text.
+//   spa    — the baseline Vue SPA: only index.html + 404.html + assets
+//            exist. "/" serves 200; deep routes serve 404.html (GitHub
+//            Pages behavior) whose ?path= script bounces into the SPA, and
+//            the route content lives in the code-split JS chunks, which
+//            must contain the markers. This proves beforehand that the
+//            content which must survive the migration really existed.
+//
+// Content markers are real strings a reader sees (derived from
+// src/views/*.vue and src/content/blog/*.md) — never router/config-only
+// strings — so the same list passes on both stacks.
+
+import http from 'node:http'
+import fs from 'node:fs'
+import path from 'node:path'
+import { execFileSync, spawnSync } from 'node:child_process'
+
+const ROOT_DIR = path.resolve(path.dirname(process.argv[1]), '..', '..')
+const DIST_DIR = path.join(ROOT_DIR, 'dist')
+
+const args = new Set(process.argv.slice(2))
+const skipBuild = args.has('--no-build') || process.env.SKIP_BUILD === '1'
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.woff2': 'font/woff2',
+}
+
+const ROUTES = [
+  {
+    path: '/',
+    markers: [
+      'Pure Ruby & Rust',
+      'Zero native dependencies. Zero unsafe code.',
+      'Supporting more formats than libarchive, libmspack, 7-zip, and xz.',
+    ],
+  },
+  {
+    path: '/ruby/omnizip',
+    markers: [
+      'Pure Ruby · The flagship',
+      'Comprehensive pure Ruby compression library with zero native dependencies.',
+      'Archive Formats (Read & Write)',
+    ],
+  },
+  {
+    path: '/ruby/cabriolet',
+    markers: [
+      'Pure Ruby · Microsoft formats',
+      'Pure Ruby implementation for Microsoft compression formats.',
+      'Supported Formats (All Bidirectional)',
+    ],
+  },
+  {
+    path: '/ruby/excavate',
+    markers: [
+      'Pure Ruby · Recursive extraction',
+      'Unified extraction for nested archives.',
+      'the same signature, all the way down',
+    ],
+  },
+  {
+    path: '/rust',
+    markers: [
+      'Every codec. Every format.',
+      'Pure Rust. Zero unsafe.',
+      'round trip: ok',
+    ],
+  },
+  {
+    path: '/blog',
+    markers: [
+      'compression workshop',
+      'Announcements, benchmark write-ups, and format deep-dives from the team',
+    ],
+  },
+  // The 6 blog posts — title + body strings from src/content/blog/*.md
+  {
+    path: '/blog/2025-12-24-omnizip-introduction',
+    markers: [
+      'Introducing Omnizip — pure Ruby compression, zero dependencies',
+      'Five releases in three days',
+      'So we wrote the compression layer in Ruby. All of it.',
+    ],
+  },
+  {
+    path: '/blog/2026-01-15-cabriolet-availability',
+    markers: [
+      'Cabriolet — every Microsoft compression format, in pure Ruby',
+      'The formats everyone forgot',
+      'complete bidirectional support for all seven formats',
+    ],
+  },
+  {
+    path: '/blog/2026-02-25-excavate-adoption',
+    markers: [
+      'Excavate joins the Omnizip family',
+      'Born in Fontist',
+      'The extractor that grew there was called Excavate',
+    ],
+  },
+  {
+    path: '/blog/2026-08-23-omnizip-rs-announcement',
+    markers: [
+      'omnizip-rs is here — 18 pure Rust compression crates, verified against Ruby, live on crates.io',
+      'The short version',
+      'Ruby gave us correctness and portability.',
+    ],
+  },
+  {
+    path: '/blog/2026-08-24-omnizip-vs-system-tools',
+    markers: [
+      'Same bytes, three speeds — Omnizip versus the system tools',
+      'The question we keep getting',
+      'it deserves numbers instead of adjectives',
+    ],
+  },
+  {
+    path: '/blog/2026-08-28-omnizip-rs-0-21',
+    markers: [
+      'omnizip-rs 0.21 — the container layer, ozip, and the parity march',
+      'What happened since the launch',
+      'This post covers everything since',
+    ],
+  },
+]
+
+// Legacy bare-repo paths that must resolve to their /ruby/* target.
+const REDIRECTS = [
+  { from: '/omnizip', to: '/ruby/omnizip' },
+  { from: '/cabriolet', to: '/ruby/cabriolet' },
+  { from: '/excavate', to: '/ruby/excavate' },
+]
+
+const UNKNOWN_PATH = '/this-route-does-not-exist-acceptance-check'
+
+let passed = 0
+let failed = 0
+
+function recordPass(label, detail = '') {
+  passed += 1
+  console.log(`PASS  ${label}${detail ? ` — ${detail}` : ''}`)
+}
+
+function recordFail(label, detail = '') {
+  failed += 1
+  console.error(`FAIL  ${label}${detail ? ` — ${detail}` : ''}`)
+}
+
+function htmlToText(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&mdash;/g, '—')
+    .replace(/&ndash;/g, '–')
+    .replace(/&minus;/g, '−')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function extractTitle(html) {
+  const match = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)
+  return match ? htmlToText(match[1]) : ''
+}
+
+function walkFiles(dir, extFilter = null) {
+  if (!fs.existsSync(dir)) return []
+  const results = []
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) {
+      results.push(...walkFiles(full, extFilter))
+    } else if (!extFilter || full.endsWith(extFilter)) {
+      results.push(full)
+    }
+  }
+  return results
+}
+
+function readAllByExt(ext) {
+  return walkFiles(DIST_DIR, ext)
+    .map((f) => fs.readFileSync(f, 'utf8'))
+    .join('\n')
+}
+
+let jsAssetsCache = null
+function jsAssets() {
+  if (jsAssetsCache === null) jsAssetsCache = readAllByExt('.js')
+  return jsAssetsCache
+}
+
+function read404Html() {
+  const notFoundPath = path.join(DIST_DIR, '404.html')
+  if (fs.existsSync(notFoundPath) && fs.statSync(notFoundPath).isFile()) {
+    return fs.readFileSync(notFoundPath, 'utf8')
+  }
+  return null
+}
+
+function missingMarkers(markers, haystack) {
+  const missing = markers.filter((m) => !haystack.includes(m))
+  if (missing.length === 0) return null
+  return `missing content markers: ${missing.map((m) => JSON.stringify(m)).join(', ')}`
+}
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+function resolveDistFile(urlPath) {
+  const cleanPath = decodeURIComponent(urlPath.split('?')[0])
+  const rel = cleanPath.replace(/^\/+/, '')
+
+  const candidates = []
+  if (rel === '') {
+    candidates.push(path.join(DIST_DIR, 'index.html'))
+  } else {
+    candidates.push(path.join(DIST_DIR, rel))
+    candidates.push(path.join(DIST_DIR, `${rel}.html`))
+    candidates.push(path.join(DIST_DIR, rel, 'index.html'))
+  }
+
+  for (const candidate of candidates) {
+    const resolved = path.resolve(candidate)
+    if (!resolved.startsWith(DIST_DIR)) continue
+    if (fs.existsSync(resolved) && fs.statSync(resolved).isFile()) {
+      return { filePath: resolved, status: 200 }
+    }
+  }
+
+  const notFoundPath = path.join(DIST_DIR, '404.html')
+  if (fs.existsSync(notFoundPath) && fs.statSync(notFoundPath).isFile()) {
+    return { filePath: notFoundPath, status: 404 }
+  }
+
+  return { filePath: null, status: 404 }
+}
+
+function startStaticServer() {
+  return new Promise((resolve, reject) => {
+    const server = http.createServer((req, res) => {
+      const { filePath, status } = resolveDistFile(req.url || '/')
+      if (!filePath) {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
+        res.end('Not Found')
+        return
+      }
+      const ext = path.extname(filePath).toLowerCase()
+      const contentType = MIME_TYPES[ext] || 'application/octet-stream'
+      res.writeHead(status, { 'Content-Type': contentType })
+      fs.createReadStream(filePath).pipe(res)
+    })
+
+    server.on('error', reject)
+    server.listen(0, '127.0.0.1', () => {
+      const address = server.address()
+      resolve({ server, baseUrl: `http://127.0.0.1:${address.port}` })
+    })
+  })
+}
+
+async function runBuildCheck() {
+  if (skipBuild) {
+    if (fs.existsSync(DIST_DIR)) {
+      recordPass('build', 'skipped (--no-build / SKIP_BUILD=1), reusing existing dist/')
+      return true
+    }
+    recordFail('build', 'skipped build requested, but dist/ does not exist')
+    return false
+  }
+
+  const result = spawnSync('npm', ['run', 'build'], {
+    cwd: ROOT_DIR,
+    stdio: 'pipe',
+    encoding: 'utf8',
+    shell: process.platform === 'win32',
+  })
+
+  if (result.status === 0 && fs.existsSync(DIST_DIR)) {
+    recordPass('build', 'npm run build succeeded')
+    return true
+  }
+
+  const stderr = (result.stderr || result.stdout || '').trim().split('\n').slice(-10).join('\n')
+  recordFail('build', `npm run build exited with ${result.status}\n${stderr}`)
+  return false
+}
+
+// ---------------------------------------------------------------------------
+// Mode detection — auto-detected from dist/ after the build.
+// A route has static output if dist/<route>.html or dist/<route>/index.html
+// exists. ANY such file means the migrated (prerendered) site; none means the
+// baseline client-rendered SPA. If the migration left a route behind while
+// others are static, static mode still wins so the failures point at exactly
+// the missing route instead of at a missing SPA bounce script.
+// ---------------------------------------------------------------------------
+
+function hasStaticOutput(urlPath) {
+  const rel = urlPath.replace(/^\/+/, '')
+  return (
+    fs.existsSync(path.join(DIST_DIR, `${rel}.html`)) ||
+    fs.existsSync(path.join(DIST_DIR, rel, 'index.html'))
+  )
+}
+
+function detectMode() {
+  const deepRoutes = ROUTES.filter((r) => r.path !== '/')
+  const found = deepRoutes.filter((r) => hasStaticOutput(r.path)).map((r) => r.path)
+  return found.length > 0 ? { mode: 'static', found } : { mode: 'spa', found: [] }
+}
+
+// ---------------------------------------------------------------------------
+// static mode — the migrated site (the real gate): every route is a real
+// prerendered file: HTTP 200 + non-empty <title> + markers in served HTML.
+// ---------------------------------------------------------------------------
+
+async function checkStaticRoute(baseUrl, route) {
+  const label = `route ${route.path}`
+  try {
+    const res = await fetch(`${baseUrl}${route.path}`)
+    if (res.status !== 200) {
+      recordFail(label, `expected HTTP 200, got ${res.status}`)
+      return
+    }
+    const html = await res.text()
+    const title = extractTitle(html)
+    if (!title) {
+      recordFail(label, 'missing or empty <title>')
+      return
+    }
+    const markerProblem = missingMarkers(route.markers, htmlToText(html))
+    if (markerProblem) {
+      recordFail(label, markerProblem)
+      return
+    }
+    recordPass(label, `200, title="${title}", ${route.markers.length}/${route.markers.length} markers`)
+  } catch (err) {
+    recordFail(label, err.message)
+  }
+}
+
+async function checkStaticRedirect(baseUrl, redirect) {
+  const label = `redirect ${redirect.from} → ${redirect.to}`
+  try {
+    const res = await fetch(`${baseUrl}${redirect.from}`)
+    if (res.status !== 200) {
+      recordFail(
+        label,
+        `expected a redirect/alias page serving HTTP 200 at ${redirect.from}, got ${res.status} — ` +
+          'the legacy path no longer resolves to its target'
+      )
+      return
+    }
+    const html = await res.text()
+
+    // Redirect page (meta refresh / location.replace / canonical) pointing
+    // at the target — follow it and require the target to serve.
+    if (html.includes(redirect.to)) {
+      const targetRes = await fetch(`${baseUrl}${redirect.to}`)
+      if (targetRes.status !== 200) {
+        recordFail(label, `page points at ${redirect.to}, but the target returned ${targetRes.status}`)
+        return
+      }
+      recordPass(label, `200, redirects to ${redirect.to} (target serves 200)`)
+      return
+    }
+
+    // Alias page: serves the target's content directly.
+    const targetRoute = ROUTES.find((r) => r.path === redirect.to)
+    const text = htmlToText(html)
+    if (targetRoute && targetRoute.markers.every((m) => text.includes(m))) {
+      recordPass(label, `200, alias page serving ${redirect.to} content`)
+      return
+    }
+
+    recordFail(
+      label,
+      `no redirect to "${redirect.to}" and target content markers not found on the page`
+    )
+  } catch (err) {
+    recordFail(label, err.message)
+  }
+}
+
+// ---------------------------------------------------------------------------
+// spa mode — this baseline: deep routes have no static file, GitHub Pages
+// serves 404.html (whose ?path= script bounces into the SPA), and route
+// content lives in the code-split JS chunks under dist/assets/.
+// ---------------------------------------------------------------------------
+
+async function checkSpaRoute(baseUrl, route) {
+  const label = `route ${route.path}`
+  try {
+    const res = await fetch(`${baseUrl}${route.path}`)
+    const notFound404 = read404Html()
+
+    if (route.path === '/') {
+      if (res.status !== 200) {
+        recordFail(label, `expected HTTP 200, got ${res.status}`)
+        return
+      }
+      const html = await res.text()
+      const title = extractTitle(html)
+      if (!title) {
+        recordFail(label, 'missing or empty <title>')
+        return
+      }
+      const markerProblem = missingMarkers(route.markers, jsAssets())
+      if (markerProblem) {
+        recordFail(label, markerProblem)
+        return
+      }
+      recordPass(label, `200, title="${title}", markers present in built JS`)
+      return
+    }
+
+    // Deep route in the baseline SPA: no static file exists, so GitHub Pages
+    // serves 404.html (status 404) which bounces to /?path=...
+    if (res.status !== 404) {
+      recordFail(label, `expected HTTP 404 (no static file in baseline SPA), got ${res.status}`)
+      return
+    }
+    const body = await res.text()
+    if (!notFound404 || body !== notFound404) {
+      recordFail(label, 'response did not serve dist/404.html')
+      return
+    }
+    const title = extractTitle(body)
+    if (!title) {
+      recordFail(label, 'dist/404.html has no <title>')
+      return
+    }
+    const markerProblem = missingMarkers(route.markers, jsAssets())
+    if (markerProblem) {
+      recordFail(label, markerProblem)
+      return
+    }
+    recordPass(label, `404 via 404.html, title="${title}", markers present in built JS`)
+  } catch (err) {
+    recordFail(label, err.message)
+  }
+}
+
+async function checkSpaRedirect(baseUrl, redirect) {
+  const label = `redirect ${redirect.from} → ${redirect.to}`
+  try {
+    const res = await fetch(`${baseUrl}${redirect.from}`)
+    const notFound404 = read404Html()
+    if (res.status !== 404) {
+      recordFail(label, `expected HTTP 404 (no static file in baseline SPA), got ${res.status}`)
+      return
+    }
+    const body = await res.text()
+    if (!notFound404 || body !== notFound404) {
+      recordFail(label, 'response did not serve dist/404.html')
+      return
+    }
+    // The redirect itself is client-side (vue-router): the mapping must be
+    // in the built bundle.
+    const mapping = new RegExp(
+      `path:\\s*["']${escapeRegExp(redirect.from)}["']\\s*,\\s*redirect:\\s*["']${escapeRegExp(redirect.to)}["']`
+    )
+    if (!mapping.test(jsAssets())) {
+      recordFail(label, `client redirect mapping ${redirect.from} → ${redirect.to} not found in built JS`)
+      return
+    }
+    recordPass(label, `404 via 404.html; client redirect ${redirect.from} → ${redirect.to} present in built JS`)
+  } catch (err) {
+    recordFail(label, err.message)
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Light + dark — per mode.
+// ---------------------------------------------------------------------------
+
+async function runThemeChecks(baseUrl, mode) {
+  // 1. Dark-theme selectors in the built output (.dark or [data-theme="dark"])
+  try {
+    const darkSelectorRe = /(\.dark\b|\[data-theme\s*=\s*["']?dark["']?\])/
+    let matchedSource = null
+
+    for (const file of walkFiles(DIST_DIR, '.css')) {
+      if (darkSelectorRe.test(fs.readFileSync(file, 'utf8'))) {
+        matchedSource = path.relative(ROOT_DIR, file)
+        break
+      }
+    }
+
+    if (!matchedSource) {
+      for (const file of walkFiles(DIST_DIR, '.html')) {
+        const content = fs.readFileSync(file, 'utf8')
+        const styles = [...content.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)]
+        if (styles.some((m) => darkSelectorRe.test(m[1]))) {
+          matchedSource = `${path.relative(ROOT_DIR, file)} (<style>)`
+          break
+        }
+      }
+    }
+
+    if (matchedSource) {
+      recordPass('theme: dark CSS', `dark theme selector found in ${matchedSource}`)
+    } else {
+      recordFail('theme: dark CSS', 'no .dark or [data-theme="dark"] selector found in built CSS')
+    }
+  } catch (err) {
+    recordFail('theme: dark CSS', err.message)
+  }
+
+  // 2. Theme toggle control — static mode: rendered in <header>;
+  //    spa mode: the toggle exists in the built JS bundle.
+  try {
+    if (mode === 'static') {
+      const res = await fetch(`${baseUrl}/`)
+      const html = await res.text()
+      const headerMatch = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/i)
+      const headerHtml = headerMatch ? headerMatch[0] : ''
+      const hasToggle =
+        Boolean(headerHtml) &&
+        (/theme-toggle/i.test(headerHtml) ||
+          /aria-label=["'][^"']*(?:dark|light|theme)[^"']*["']/i.test(headerHtml))
+      if (hasToggle) {
+        recordPass('theme: toggle in header', 'theme toggle control found in <header>')
+      } else {
+        recordFail('theme: toggle in header', 'no theme toggle control found in <header>')
+      }
+    } else {
+      const js = jsAssets()
+      const hasToggle = /theme-toggle/.test(js) || /Switch to (dark|light) mode/.test(js)
+      if (hasToggle) {
+        recordPass('theme: toggle in JS bundle', 'theme toggle present in built JS assets')
+      } else {
+        recordFail('theme: toggle in JS bundle', 'theme toggle string not found in dist/assets/*.js')
+      }
+    }
+  } catch (err) {
+    recordFail(mode === 'static' ? 'theme: toggle in header' : 'theme: toggle in JS bundle', err.message)
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Unknown path → 404 serving dist/404.html (both modes).
+// ---------------------------------------------------------------------------
+
+async function runUnknownPathCheck(baseUrl) {
+  const label = `route ${UNKNOWN_PATH} (404)`
+  try {
+    const notFound404 = read404Html()
+    if (!notFound404) {
+      recordFail(label, 'dist/404.html does not exist')
+      return
+    }
+    const res = await fetch(`${baseUrl}${UNKNOWN_PATH}`)
+    const body = await res.text()
+    if (res.status !== 404) {
+      recordFail(label, `expected HTTP 404, got ${res.status}`)
+      return
+    }
+    if (body !== notFound404) {
+      recordFail(label, 'response did not serve dist/404.html')
+      return
+    }
+    recordPass(label, '404 status with dist/404.html fallback')
+  } catch (err) {
+    recordFail(label, err.message)
+  }
+}
+
+// ---------------------------------------------------------------------------
+// No committed build output.
+// ---------------------------------------------------------------------------
+
+function runGitTrackedBuildCheck() {
+  const label = 'git: no committed build output'
+  try {
+    const tracked = execFileSync('git', ['ls-files', 'dist/', '.astro/', 'node_modules/'], {
+      cwd: ROOT_DIR,
+      encoding: 'utf8',
+    })
+      .split(/\r?\n/)
+      .filter(Boolean)
+
+    if (tracked.length === 0) {
+      recordPass(label, '0 tracked files under dist/, .astro/, node_modules/')
+    } else {
+      recordFail(label, `found tracked build files: ${tracked.slice(0, 10).join(', ')}`)
+    }
+  } catch (err) {
+    recordFail(label, err.message)
+  }
+}
+
+// ---------------------------------------------------------------------------
+
+async function main() {
+  console.log('Running acceptance tests...\n')
+
+  const buildOk = await runBuildCheck()
+
+  if (buildOk) {
+    const { mode, found } = detectMode()
+    if (mode === 'static') {
+      console.log(
+        `Detected mode: static — prerendered per-route output found in dist/ (${found
+          .slice(0, 3)
+          .join(', ')}${found.length > 3 ? ', …' : ''})\n`
+      )
+    } else {
+      console.log(
+        'Detected mode: spa — no per-route static files in dist/; client-rendered SPA baseline\n'
+      )
+    }
+
+    const { server, baseUrl } = await startStaticServer()
+    try {
+      if (mode === 'static') {
+        for (const route of ROUTES) await checkStaticRoute(baseUrl, route)
+        for (const redirect of REDIRECTS) await checkStaticRedirect(baseUrl, redirect)
+      } else {
+        // The GitHub Pages bounce: 404.html restores the original path via
+        // /?path=... before the router boots. Assert it exists once here;
+        // every deep-route check below then serves this exact file.
+        try {
+          const notFound404 = read404Html()
+          if (notFound404 && notFound404.includes('?path=')) {
+            recordPass('404.html ?path= bounce script', 'present in dist/404.html')
+          } else {
+            recordFail('404.html ?path= bounce script', 'dist/404.html missing or has no ?path= bounce')
+          }
+        } catch (err) {
+          recordFail('404.html ?path= bounce script', err.message)
+        }
+        for (const route of ROUTES) await checkSpaRoute(baseUrl, route)
+        for (const redirect of REDIRECTS) await checkSpaRedirect(baseUrl, redirect)
+      }
+
+      await runThemeChecks(baseUrl, mode)
+      await runUnknownPathCheck(baseUrl)
+    } finally {
+      await new Promise((resolve) => server.close(resolve))
+    }
+  }
+
+  runGitTrackedBuildCheck()
+
+  const total = passed + failed
+  if (failed > 0) console.error(`\n${failed} check(s) failed`)
+  console.log(`\nSummary: ${passed}/${total} passed`)
+  process.exit(failed === 0 ? 0 : 1)
+}
+
+main().catch((err) => {
+  console.error(err)
+  process.exit(1)
+})
