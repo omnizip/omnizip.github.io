@@ -3,7 +3,7 @@ node_modules/
 
 # Build output
 dist/
-.vite-ssg-temp/
+.astro/
 
 # Editor
 .vscode/

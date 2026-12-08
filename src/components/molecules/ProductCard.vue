@@ -3,7 +3,7 @@
     <div class="p-6 sm:p-8">
       <div class="flex items-start gap-4 mb-6">
         <div
-          class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"
+          class="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"
           :style="{ backgroundColor: `${accentColor}20` }"
         >
           <span class="text-2xl">{{ emoji }}</span>
@@ -39,9 +39,8 @@
       <slot name="actions">
         <div class="flex gap-3">
           <BaseButton
-            :as="isInternal ? 'router-link' : 'a'"
-            :href="isInternal ? null : docsLink"
-            :to="isInternal ? docsLink : null"
+            as="a"
+            :href="docsLink"
             variant="primary"
             size="sm"
           >
@@ -64,11 +63,10 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
 import FormatBadge from '../atoms/FormatBadge.vue'
 import BaseButton from '../atoms/BaseButton.vue'
 
-const props = defineProps({
+defineProps({
   title: {
     type: String,
     required: true,
@@ -102,8 +100,6 @@ const props = defineProps({
     default: '',
   },
 })
-
-const isInternal = computed(() => props.docsLink.startsWith('/'))
 </script>
 
 <style scoped>

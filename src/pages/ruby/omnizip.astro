@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import OmnizipPage from '../../views/OmnizipPage.vue'
+import CodeBlock from '../../components/molecules/CodeBlock.vue'
+
+// The code samples live here (not in the view) because the CodeBlocks
+// that render them hydrate as islands passed through the view's named slots.
+const codeExample = `# Installation
+gem install omnizip
+
+# Basic usage
+require 'omnizip'
+
+# === 7-Zip Archives ===
+Omnizip::Formats::SevenZip::Writer.create('archive.7z') do |sz|
+  sz.add_file('document.pdf')
+  sz.add_directory('photos/')
+end
+
+Omnizip::Formats::SevenZip::Reader.open('archive.7z') do |sz|
+  sz.extract_all('output/')
+  sz.entries.each { |e| puts e.name }
+end
+
+# === XZ Archives (LZMA2) ===
+compressed = Omnizip::Formats::Xz.compress(data, check_type: :crc64)
+decompressed = Omnizip::Formats::Xz.decompress(compressed)
+
+# === ZIP Archives ===
+Omnizip::Formats::Zip::Writer.create('backup.zip') do |zip|
+  zip.add_file('readme.md')
+  zip.add_directory('src/')
+end
+
+# === RAR5 Archives ===
+writer = Omnizip::Formats::Rar::Rar5::Writer.new('archive.rar',
+  compression: :lzma,
+  level: 5,
+  solid: true,
+  password: 'secret',
+  recovery: true
+)
+writer.add_directory('project/')
+writer.write
+
+# === One-liners ===
+Omnizip.compress_file('input.txt', 'output.zip')
+Omnizip.extract_archive('archive.zip', 'output/')
+entries = Omnizip.list_archive('archive.zip')
+
+# === Rust engine (automatic where a platform gem exists) ===
+Omnizip::Implementations::Rust::Library.instance
+  .compress('zstd', data, 6)   # OMNIZIP_NO_RUST=1 to force pure Ruby`
+---
+
+<BaseLayout title="Omnizip (Ruby) — Omnizip" path="/ruby/omnizip">
+  <OmnizipPage>
+    <CodeBlock client:visible slot="code" language="ruby">{codeExample}</CodeBlock>
+  </OmnizipPage>
+</BaseLayout>

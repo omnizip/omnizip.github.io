@@ -95,15 +95,17 @@
         <h2 class="text-2xl font-bold mb-6 text-light-text dark:text-dark-text">
           Usage Examples
         </h2>
-        <CodeBlock language="ruby">{{ codeExample }}</CodeBlock>
+        <!-- The usage example hydrates as a CodeBlock island (client:visible)
+             passed in by src/pages/ruby/excavate.astro. -->
+        <slot name="code" />
       </div>
 
       <!-- Built on -->
       <div class="glass-card p-6 mb-16 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left">
         <div class="flex items-center gap-6">
-          <router-link to="/ruby/omnizip" class="text-lg font-bold text-brand-primary hover:underline">Omnizip</router-link>
+          <a href="/ruby/omnizip" class="text-lg font-bold text-brand-primary hover:underline">Omnizip</a>
           <span class="text-light-muted dark:text-dark-muted">+</span>
-          <router-link to="/ruby/cabriolet" class="text-lg font-bold text-accent-teal hover:underline">Cabriolet</router-link>
+          <a href="/ruby/cabriolet" class="text-lg font-bold text-accent-teal hover:underline">Cabriolet</a>
           <span class="text-light-muted dark:text-dark-muted">=</span>
           <span class="text-lg font-bold text-accent-gold">Excavate</span>
         </div>
@@ -138,19 +140,10 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
-import { useScrollAnimation } from '../composables/useScrollAnimation'
 import FormatBadge from '../components/atoms/FormatBadge.vue'
 import BaseButton from '../components/atoms/BaseButton.vue'
-import CodeBlock from '../components/molecules/CodeBlock.vue'
 import MagicPlate from '../components/molecules/MagicPlate.vue'
 import config from '../config'
-
-const { initScrollAnimation } = useScrollAnimation()
-
-onMounted(() => {
-  initScrollAnimation()
-})
 
 const features = [
   { title: 'Recursive Extraction', description: 'Archives within archives, unpacked to the bottom — multi-level nested paths included' },
@@ -169,31 +162,10 @@ const tooltips = {
   SFX: 'Self-extracting CAB / 7-Zip executables',
 }
 
-const codeExample = `# Installation
-gem install excavate
-
-# Basic usage
-require 'excavate'
-
-# Just extract it
-Excavate::Archive.new('package.zip').extract
-
-# An installer with archives inside archives
-Excavate::Archive.new('installer.msi').extract(
-  recursive_packages: true
-)
-
-# Only what you need
-Excavate::Archive.new('fonts.7z').extract(
-  filter: '**/*.ttf'
-)
-
-Excavate::Archive.new('data.tar.gz').extract(
-  files: ['config/settings.json']
-)`
 </script>
 
 <style scoped>
+@reference "../assets/styles/main.css";
 .eyebrow {
   @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest;
   @apply text-accent-gold;
@@ -226,7 +198,7 @@ Excavate::Archive.new('data.tar.gz').extract(
 }
 
 .feature-icon {
-  @apply flex-shrink-0 w-6 h-6 rounded-full;
+  @apply shrink-0 w-6 h-6 rounded-full;
   @apply bg-accent-gold/20 text-accent-gold;
   @apply flex items-center justify-center;
 }

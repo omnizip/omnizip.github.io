@@ -101,7 +101,9 @@
         <h2 class="text-2xl font-bold mb-6 text-light-text dark:text-dark-text">
           Usage Examples
         </h2>
-        <CodeBlock language="ruby">{{ codeExample }}</CodeBlock>
+        <!-- The usage example hydrates as a CodeBlock island (client:visible)
+             passed in by src/pages/ruby/cabriolet.astro. -->
+        <slot name="code" />
       </div>
 
       <!-- Links -->
@@ -130,19 +132,10 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
-import { useScrollAnimation } from '../composables/useScrollAnimation'
 import FormatBadge from '../components/atoms/FormatBadge.vue'
 import BaseButton from '../components/atoms/BaseButton.vue'
-import CodeBlock from '../components/molecules/CodeBlock.vue'
 import MagicPlate from '../components/molecules/MagicPlate.vue'
 import config from '../config'
-
-const { initScrollAnimation } = useScrollAnimation()
-
-onMounted(() => {
-  initScrollAnimation()
-})
 
 const features = [
   { title: 'Pure Ruby', description: 'No compilation needed, works everywhere Ruby runs' },
@@ -173,60 +166,10 @@ const algorithms = [
   { name: 'Quantum', desc: 'Adaptive arithmetic' },
 ]
 
-const codeExample = `# Installation
-gem install cabriolet
-
-# Basic usage
-require 'cabriolet'
-
-# === CAB Archives ===
-decompressor = Cabriolet::CAB::Decompressor.new
-cabinet = decompressor.open('example.cab')
-
-# List files
-cabinet.files.each do |file|
-  puts "\#{file.filename}: \#{file.length} bytes"
-end
-
-# Extract all
-decompressor.extract_all(cabinet, 'output/')
-
-# Create CAB file
-compressor = Cabriolet::CAB::Compressor.new
-compressor.add_file('README.txt')
-compressor.add_file('data.bin', 'custom/path.bin')
-compressor.generate('output.cab', compression: :mszip)
-
-# === CHM Help Files ===
-decompressor = Cabriolet::CHM::Decompressor.new
-chm = decompressor.open('help.chm')
-chm.files&.each { |f| puts f.filename }
-decompressor.extract_all(chm, 'output/')
-
-# Create CHM
-compressor = Cabriolet::CHM::Compressor.new
-compressor.add_file('index.html', '/index.html', section: :compressed)
-compressor.generate('help.chm', window_bits: 16)
-
-# === SZDD Compression ===
-compressor = Cabriolet::SZDD::Compressor.new
-compressor.compress('file.txt', 'file.tx_', missing_char: 't')
-
-# === Multi-part CABs ===
-cab1 = decompressor.open('disk1.cab')
-cab2 = decompressor.open('disk2.cab')
-decompressor.append(cab1, cab2)
-decompressor.extract_all(cab1, 'output/')
-
-# === Search for embedded CABs ===
-cabinet = decompressor.search('installer.exe')
-while cabinet
-  puts "Cabinet at offset \#{cabinet.base_offset}"
-  cabinet = cabinet.next
-end`
 </script>
 
 <style scoped>
+@reference "../assets/styles/main.css";
 .eyebrow {
   @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest;
   @apply text-accent-teal;
@@ -243,7 +186,7 @@ end`
 }
 
 .feature-icon {
-  @apply flex-shrink-0 w-6 h-6 rounded-full;
+  @apply shrink-0 w-6 h-6 rounded-full;
   @apply flex items-center justify-center;
 }
 

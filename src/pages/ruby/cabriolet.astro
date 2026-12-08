@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import CabrioletPage from '../../views/CabrioletPage.vue'
+import CodeBlock from '../../components/molecules/CodeBlock.vue'
+
+// The code samples live here (not in the view) because the CodeBlocks
+// that render them hydrate as islands passed through the view's named slots.
+const codeExample = `# Installation
+gem install cabriolet
+
+# Basic usage
+require 'cabriolet'
+
+# === CAB Archives ===
+decompressor = Cabriolet::CAB::Decompressor.new
+cabinet = decompressor.open('example.cab')
+
+# List files
+cabinet.files.each do |file|
+  puts "\#{file.filename}: \#{file.length} bytes"
+end
+
+# Extract all
+decompressor.extract_all(cabinet, 'output/')
+
+# Create CAB file
+compressor = Cabriolet::CAB::Compressor.new
+compressor.add_file('README.txt')
+compressor.add_file('data.bin', 'custom/path.bin')
+compressor.generate('output.cab', compression: :mszip)
+
+# === CHM Help Files ===
+decompressor = Cabriolet::CHM::Decompressor.new
+chm = decompressor.open('help.chm')
+chm.files&.each { |f| puts f.filename }
+decompressor.extract_all(chm, 'output/')
+
+# Create CHM
+compressor = Cabriolet::CHM::Compressor.new
+compressor.add_file('index.html', '/index.html', section: :compressed)
+compressor.generate('help.chm', window_bits: 16)
+
+# === SZDD Compression ===
+compressor = Cabriolet::SZDD::Compressor.new
+compressor.compress('file.txt', 'file.tx_', missing_char: 't')
+
+# === Multi-part CABs ===
+cab1 = decompressor.open('disk1.cab')
+cab2 = decompressor.open('disk2.cab')
+decompressor.append(cab1, cab2)
+decompressor.extract_all(cab1, 'output/')
+
+# === Search for embedded CABs ===
+cabinet = decompressor.search('installer.exe')
+while cabinet
+  puts "Cabinet at offset \#{cabinet.base_offset}"
+  cabinet = cabinet.next
+end`
+---
+
+<BaseLayout title="Cabriolet — Omnizip" path="/ruby/cabriolet">
+  <CabrioletPage>
+    <CodeBlock client:visible slot="code" language="ruby">{codeExample}</CodeBlock>
+  </CabrioletPage>
+</BaseLayout>

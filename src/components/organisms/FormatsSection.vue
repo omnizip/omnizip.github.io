@@ -112,7 +112,7 @@
               </svg>
             </span>
             Rust Codec Crates (omnizip-rs)
-            <router-link to="/rust" class="ml-auto text-sm font-medium text-accent-purple hover:underline">Explore the family &rarr;</router-link>
+            <a href="/rust" class="ml-auto text-sm font-medium text-accent-purple hover:underline">Explore the family &rarr;</a>
           </h3>
           <div class="flex flex-wrap gap-2">
             <FormatBadge v-for="c in rustCodecs" :key="c.name" :format="c.name" :tooltip="c.tooltip" />
@@ -123,15 +123,15 @@
       <!-- Legend -->
       <div class="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-light-muted dark:text-dark-muted">
         <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded bg-accent-teal/30" />
+          <span class="w-3 h-3 rounded-sm bg-accent-teal/30" />
           <span>Read only</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded bg-accent-gold/30" />
+          <span class="w-3 h-3 rounded-sm bg-accent-gold/30" />
           <span>Write only</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded bg-brand-primary/30" />
+          <span class="w-3 h-3 rounded-sm bg-brand-primary/30" />
           <span>Read & Write</span>
         </div>
       </div>
@@ -224,6 +224,7 @@ const rustCodecs = [
 </script>
 
 <style scoped>
+@reference "../../assets/styles/main.css";
 .format-category {
   @apply p-6 rounded-xl;
   @apply bg-light-surface dark:bg-dark-surface;
