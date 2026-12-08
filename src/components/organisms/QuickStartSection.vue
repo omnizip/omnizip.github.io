@@ -65,8 +65,8 @@ archive.extract_all('/output/')</code></pre>
           Read the Documentation
         </BaseButton>
         <BaseButton
-          as="router-link"
-          to="/rust"
+          as="a"
+          href="/rust"
           variant="secondary"
           size="lg"
         >
@@ -83,6 +83,7 @@ import config from '../../config'
 </script>
 
 <style scoped>
+@reference "../../assets/styles/main.css";
 .step-card {
   @apply relative p-6 rounded-xl;
   @apply bg-light-bg dark:bg-dark-bg;

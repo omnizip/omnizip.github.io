@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="Page not found — Omnizip" path="/404">
+  <div class="container-narrow section-padding text-center">
+    <p class="text-xs font-mono font-semibold uppercase tracking-widest text-accent-purple mb-4">
+      404
+    </p>
+    <h1 class="text-4xl sm:text-5xl font-bold mb-4 text-light-text dark:text-dark-text">
+      Page not found
+    </h1>
+    <p class="text-lg text-light-muted dark:text-dark-muted max-w-2xl mx-auto mb-8">
+      That page doesn't exist (any more). The compression workshop is one click away.
+    </p>
+    <a
+      href="/"
+      class="inline-flex items-center justify-center gap-2 px-6 py-3 text-lg font-medium rounded-lg transition-all duration-200 bg-brand-primary text-white hover:bg-brand-dark focus:outline-hidden focus:ring-2 focus:ring-brand-primary/50 focus:ring-offset-2 dark:focus:ring-offset-dark-bg"
+    >
+      Back to the homepage
+    </a>
+  </div>
+</BaseLayout>

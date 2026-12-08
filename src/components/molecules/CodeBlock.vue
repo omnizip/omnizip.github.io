@@ -54,6 +54,7 @@ const copyCode = async () => {
 </script>
 
 <style scoped>
+@reference "../../assets/styles/main.css";
 .code-block pre {
   @apply bg-dark-bg text-dark-text;
   font-family: 'JetBrains Mono', monospace;

@@ -18,16 +18,6 @@
       <div v-if="open" class="dropdown-panel" role="menu" :aria-label="label + ' menu'">
         <template v-for="(item, i) in items" :key="i">
           <div v-if="item.divider" class="dropdown-divider" role="separator" />
-          <router-link
-            v-else-if="item.to"
-            :to="item.to"
-            class="dropdown-item"
-            role="menuitem"
-            @click="close"
-          >
-            <span class="dropdown-item-title">{{ item.label }}<span v-if="item.hint" class="sr-only"> — {{ item.hint }}</span></span>
-            <span v-if="item.hint" class="dropdown-item-hint">{{ item.hint }}</span>
-          </router-link>
           <a
             v-else
             :href="item.href"
@@ -37,7 +27,7 @@
             role="menuitem"
             @click="close"
           >
-            <span class="dropdown-item-title">{{ item.label }}</span>
+            <span class="dropdown-item-title">{{ item.label }}<span v-if="item.hint" class="sr-only"> — {{ item.hint }}</span></span>
             <span v-if="item.hint" class="dropdown-item-hint">{{ item.hint }}</span>
             <span v-if="item.external" class="external-mark">↗</span>
           </a>
@@ -48,8 +38,7 @@
 </template>
 
 <script setup>
-import { onMounted, onUnmounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 const props = defineProps({
   label: { type: String, required: true },
@@ -57,7 +46,6 @@ const props = defineProps({
   items: { type: Array, required: true },
 })
 
-const route = useRoute()
 const root = ref(null)
 const open = ref(false)
 
@@ -68,13 +56,12 @@ const onDocClick = (e) => {
   if (root.value && !root.value.contains(e.target)) close()
 }
 
-watch(() => route.fullPath, close)
-
 onMounted(() => document.addEventListener('click', onDocClick))
 onUnmounted(() => document.removeEventListener('click', onDocClick))
 </script>
 
 <style scoped>
+@reference "../../assets/styles/main.css";
 .dropdown-trigger {
   @apply inline-flex items-center gap-1;
 }
@@ -98,7 +85,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick))
 .dropdown-item {
   @apply flex flex-col px-3 py-2 rounded-lg transition-colors;
   @apply hover:bg-light-surface dark:hover:bg-dark-surface;
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/50;
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-primary/50;
 }
 
 .dropdown-item-title {
