@@ -24,6 +24,7 @@ const { isDark, toggleTheme } = useTheme()
 </script>
 
 <style scoped>
+@reference "../../assets/styles/main.css";
 .theme-toggle {
   @apply p-2 rounded-lg;
   @apply text-light-muted hover:text-light-text;

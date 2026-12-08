@@ -93,9 +93,9 @@
   box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.15);
 }
 
-/* Focus ring */
+/* Focus ring (outline-hidden is the Tailwind 4 name for the old outline-hidden value) */
 .focus-ring {
-  @apply outline-none ring-2 ring-brand-primary/50 ring-offset-2;
+  @apply outline-hidden ring-2 ring-brand-primary/50 ring-offset-2;
   @apply ring-offset-light-bg dark:ring-offset-dark-bg;
 }
 

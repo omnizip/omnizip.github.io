@@ -4,11 +4,11 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
         <!-- Brand -->
         <div class="md:col-span-2">
-          <router-link to="/" class="inline-block mb-4">
+          <a href="/" class="inline-block mb-4">
             <div class="w-32">
               <Logo class="w-full h-auto" />
             </div>
-          </router-link>
+          </a>
           <p class="text-light-muted dark:text-dark-muted text-sm max-w-md">
             Compression libraries in pure Ruby and pure Rust with zero native dependencies.
             Ruby works everywhere - JRuby, TruffleRuby, and all platforms. Rust brings
@@ -23,24 +23,24 @@
           </h4>
           <ul class="space-y-2">
             <li>
-              <router-link to="/ruby/omnizip" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+              <a href="/ruby/omnizip" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 Omnizip
-              </router-link>
+              </a>
             </li>
             <li>
-              <router-link to="/rust" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+              <a href="/rust" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 omnizip-rs
-              </router-link>
+              </a>
             </li>
             <li>
-              <router-link to="/ruby/cabriolet" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+              <a href="/ruby/cabriolet" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 Cabriolet
-              </router-link>
+              </a>
             </li>
             <li>
-              <router-link to="/ruby/excavate" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+              <a href="/ruby/excavate" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 Excavate
-              </router-link>
+              </a>
             </li>
           </ul>
         </div>
@@ -52,9 +52,9 @@
           </h4>
           <ul class="space-y-2">
             <li>
-              <router-link to="/blog" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+              <a href="/blog" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 Blog
-              </router-link>
+              </a>
             </li>
             <li>
               <a :href="config.docs.omnizip" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
@@ -118,6 +118,7 @@ const currentYear = computed(() => new Date().getFullYear())
 </script>
 
 <style scoped>
+@reference "../../assets/styles/main.css";
 .footer {
   @apply bg-light-surface dark:bg-dark-surface;
 }

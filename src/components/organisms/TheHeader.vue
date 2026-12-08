@@ -2,24 +2,24 @@
   <header class="header" :class="{ 'header-scrolled': isScrolled }">
     <nav class="container-wide flex items-center justify-between h-16 sm:h-20">
       <!-- Logo -->
-      <router-link to="/" class="flex items-center gap-2 group">
+      <a href="/" class="flex items-center gap-2 group">
         <div class="w-24 sm:w-32">
           <Logo class="w-full h-auto" />
         </div>
-      </router-link>
+      </a>
 
       <!-- Desktop Navigation -->
       <div class="hidden lg:flex items-center gap-1">
-        <router-link to="/" class="nav-link" :class="{ 'active': isActiveRoute('/') }">
+        <a href="/" class="nav-link" :class="{ 'active': isActiveRoute('/') }">
           Home
-        </router-link>
+        </a>
 
         <NavDropdown label="Ruby" :items="rubyItems" :active="rubyActive" />
         <NavDropdown label="Rust" :items="rustItems" :active="rustActive" />
 
-        <router-link to="/blog" class="nav-link" :class="{ 'active': isActiveRoute('/blog') }">
+        <a href="/blog" class="nav-link" :class="{ 'active': isActiveRoute('/blog') }">
           Blog
-        </router-link>
+        </a>
 
         <span class="nav-divider" aria-hidden="true" />
 
@@ -63,19 +63,16 @@
     <transition name="slide">
       <div v-if="isMobileMenuOpen" class="lg:hidden border-t border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg">
         <div class="container-wide py-4 flex flex-col gap-1">
-          <router-link to="/" class="nav-link" :class="{ 'active': isActiveRoute('/') }" @click="closeMobileMenu">
+          <a href="/" class="nav-link" :class="{ 'active': isActiveRoute('/') }" @click="closeMobileMenu">
             Home
-          </router-link>
-          <router-link to="/blog" class="nav-link" :class="{ 'active': isActiveRoute('/blog') }" @click="closeMobileMenu">
+          </a>
+          <a href="/blog" class="nav-link" :class="{ 'active': isActiveRoute('/blog') }" @click="closeMobileMenu">
             Blog
-          </router-link>
+          </a>
 
           <div class="mobile-group-label">Ruby</div>
           <template v-for="item in rubyItems" :key="'m-ruby-' + item.label">
             <div v-if="item.divider" class="nav-divider !h-px !w-auto my-1" />
-            <router-link v-else-if="item.to" :to="item.to" class="nav-link" @click="closeMobileMenu">
-              {{ item.label }}
-            </router-link>
             <a v-else :href="item.href" :target="item.external ? '_blank' : undefined" :rel="item.external ? 'noopener' : undefined" class="nav-link" @click="closeMobileMenu">
               {{ item.label }}<span v-if="item.external" class="text-[10px] opacity-60 ml-1">↗</span>
             </a>
@@ -84,9 +81,6 @@
           <div class="mobile-group-label">Rust</div>
           <template v-for="item in rustItems" :key="'m-rust-' + item.label">
             <div v-if="item.divider" class="nav-divider !h-px !w-auto my-1" />
-            <router-link v-else-if="item.to" :to="item.to" class="nav-link" @click="closeMobileMenu">
-              {{ item.label }}
-            </router-link>
             <a v-else :href="item.href" :target="item.external ? '_blank' : undefined" :rel="item.external ? 'noopener' : undefined" class="nav-link" @click="closeMobileMenu">
               {{ item.label }}<span v-if="item.external" class="text-[10px] opacity-60 ml-1">↗</span>
             </a>
@@ -108,20 +102,26 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { useRoute } from 'vue-router'
 import ThemeToggle from '../atoms/ThemeToggle.vue'
 import Logo from '../atoms/Logo.vue'
 import NavDropdown from '../molecules/NavDropdown.vue'
 import config from '../../config'
+import { useTheme } from '../../composables/useTheme'
 
-const route = useRoute()
+const props = defineProps({
+  // The current route path, passed by BaseLayout on every page (there is no
+  // client router anymore, so active states come from this prop).
+  currentPath: { type: String, default: '/' },
+})
+
+const { initTheme } = useTheme()
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 
 const rubyItems = [
-  { label: 'Omnizip', to: '/ruby/omnizip', hint: 'The complete Ruby library' },
-  { label: 'Cabriolet', to: '/ruby/cabriolet', hint: 'Microsoft formats' },
-  { label: 'Excavate', to: '/ruby/excavate', hint: 'Recursive extraction' },
+  { label: 'Omnizip', href: '/ruby/omnizip', hint: 'The complete Ruby library' },
+  { label: 'Cabriolet', href: '/ruby/cabriolet', hint: 'Microsoft formats' },
+  { label: 'Excavate', href: '/ruby/excavate', hint: 'Recursive extraction' },
   { divider: true },
   { label: 'Omnizip Docs', href: config.docs.omnizip, external: true },
   { label: 'Cabriolet Docs', href: config.docs.cabriolet, external: true },
@@ -129,7 +129,7 @@ const rubyItems = [
 ]
 
 const rustItems = [
-  { label: 'omnizip-rs', to: '/rust', hint: '18 pure Rust codec crates' },
+  { label: 'omnizip-rs', href: '/rust', hint: '18 pure Rust codec crates' },
   { divider: true },
   { label: 'Crates on crates.io', href: config.crates.index, external: true },
   { label: 'API docs on docs.rs', href: config.docsrs.codecs, external: true },
@@ -138,15 +138,15 @@ const rustItems = [
 
 const isActiveRoute = (path) => {
   if (path === '/blog') {
-    return route.path === '/blog' || route.path.startsWith('/blog/')
+    return props.currentPath === '/blog' || props.currentPath.startsWith('/blog/')
   }
-  return route.path === path
+  return props.currentPath === path
 }
 
 const rubyActive = computed(() =>
-  ['/ruby/omnizip', '/ruby/cabriolet', '/ruby/excavate'].some((p) => route.path.startsWith(p))
+  ['/ruby/omnizip', '/ruby/cabriolet', '/ruby/excavate'].some((p) => props.currentPath.startsWith(p))
 )
-const rustActive = computed(() => route.path === '/rust')
+const rustActive = computed(() => props.currentPath === '/rust')
 
 const closeMobileMenu = () => {
   isMobileMenuOpen.value = false
@@ -157,6 +157,9 @@ const handleScroll = () => {
 }
 
 onMounted(() => {
+  // Same role App.vue's onMounted had: sync the shared theme state with the
+  // class the inline <head> script already applied (no FOUC either way).
+  initTheme()
   window.addEventListener('scroll', handleScroll)
 })
 
@@ -166,6 +169,8 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+@reference "../../assets/styles/main.css";
+
 .header {
   @apply sticky top-0 z-50;
   @apply bg-light-bg/80 dark:bg-dark-bg/80;
@@ -176,7 +181,7 @@ onUnmounted(() => {
 
 .header-scrolled {
   @apply border-light-border dark:border-dark-border;
-  @apply shadow-sm;
+  @apply shadow-xs;
 }
 
 .nav-link {
@@ -184,7 +189,7 @@ onUnmounted(() => {
   @apply text-light-muted dark:text-dark-muted;
   @apply hover:text-light-text dark:hover:text-dark-text;
   @apply hover:bg-light-surface dark:hover:bg-dark-surface;
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/50;
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-primary/50;
 }
 
 .nav-link.active {

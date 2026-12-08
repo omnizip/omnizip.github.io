@@ -4,21 +4,19 @@
   "description": "Omnizip - Pure Ruby Compression Libraries",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "node scripts/gen-sitemap.mjs && vite build",
-    "preview": "vite preview"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "dependencies": {
-    "js-yaml": "^5.3.0",
+    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/vue": "^7.1.6",
+    "astro": "^7.4.14",
     "markdown-it": "^15.0.0",
-    "vue": "^3.5.0",
-    "vue-router": "^4.5.0"
+    "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.2.0",
-    "autoprefixer": "^10.4.0",
-    "postcss": "^8.4.0",
-    "tailwindcss": "^3.4.0",
-    "vite": "^6.1.0"
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }

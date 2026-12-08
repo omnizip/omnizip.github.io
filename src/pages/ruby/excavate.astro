@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import ExcavatePage from '../../views/ExcavatePage.vue'
+import CodeBlock from '../../components/molecules/CodeBlock.vue'
+
+// The code samples live here (not in the view) because the CodeBlocks
+// that render them hydrate as islands passed through the view's named slots.
+const codeExample = `# Installation
+gem install excavate
+
+# Basic usage
+require 'excavate'
+
+# Just extract it
+Excavate::Archive.new('package.zip').extract
+
+# An installer with archives inside archives
+Excavate::Archive.new('installer.msi').extract(
+  recursive_packages: true
+)
+
+# Only what you need
+Excavate::Archive.new('fonts.7z').extract(
+  filter: '**/*.ttf'
+)
+
+Excavate::Archive.new('data.tar.gz').extract(
+  files: ['config/settings.json']
+)`
+---
+
+<BaseLayout title="Excavate — Omnizip" path="/ruby/excavate">
+  <ExcavatePage>
+    <CodeBlock client:visible slot="code" language="ruby">{codeExample}</CodeBlock>
+  </ExcavatePage>
+</BaseLayout>

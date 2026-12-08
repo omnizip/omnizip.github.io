@@ -20,30 +20,15 @@
             and the reference tools on every fixture, on every release.
           </p>
 
-          <!-- Signature: the compression strip -->
-          <div class="compress-strip glass-card mx-auto max-w-3xl p-6 text-left" aria-hidden="true">
-            <div class="flex items-baseline justify-between mb-3">
-              <span class="text-xs font-mono uppercase tracking-wider text-light-muted dark:text-dark-muted">
-                enwik8 &middot; 100,000,000 bytes in
-              </span>
-              <span class="text-xs font-mono text-accent-teal">round trip: ok</span>
-            </div>
-            <div class="hex-row" :class="{ compressed: stripCompressed }">
-              <span v-for="(b, i) in hexBytes" :key="i" class="hex-byte" :style="{ transitionDelay: `${(hexBytes.length - i) * 18}ms` }">{{ b }}</span>
-            </div>
-            <div class="mt-4 flex items-baseline justify-between gap-4">
-              <span class="text-xs font-mono text-light-muted dark:text-dark-muted truncate">
-                {{ stripCompressed ? 'lzma/9 · 100,000,000 B → ' + heroOutputBytes + ' B' : 'lzma/9 · compressing…' }}
-              </span>
-              <span class="ratio-label font-mono" :class="{ shown: stripCompressed }">ratio {{ heroRatio }}</span>
-            </div>
-          </div>
+          <!-- Signature: the compression strip — hydrates as a RustStrip island
+               (client:visible) passed in by src/pages/rust.astro. -->
+          <slot name="strip" />
 
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
             <BaseButton as="a" :href="config.github.rust" target="_blank" rel="noopener" variant="primary" size="lg">
               View on GitHub
             </BaseButton>
-            <BaseButton as="router-link" to="/blog/2026-08-28-omnizip-rs-0-21" variant="secondary" size="lg">
+            <BaseButton as="a" href="/blog/2026-08-28-omnizip-rs-0-21" variant="secondary" size="lg">
               What's new
             </BaseButton>
             <BaseButton as="a" :href="config.crates.index" target="_blank" rel="noopener" variant="ghost" size="lg">
@@ -156,7 +141,7 @@
             </h2>
             <ul class="space-y-4">
               <li v-for="point in architecturePoints" :key="point.title" class="flex gap-3">
-                <div class="arch-check flex-shrink-0 mt-0.5">
+                <div class="arch-check shrink-0 mt-0.5">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                   </svg>
@@ -168,7 +153,7 @@
               </li>
             </ul>
           </div>
-          <CodeBlock language="rust">{{ architectureCode }}</CodeBlock>
+          <slot name="arch-code" />
         </div>
       </div>
     </section>
@@ -204,7 +189,7 @@
             </h2>
             <ul class="space-y-4">
               <li v-for="point in ozipPoints" :key="point.title" class="flex gap-3">
-                <div class="arch-check flex-shrink-0 mt-0.5">
+                <div class="arch-check shrink-0 mt-0.5">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                   </svg>
@@ -220,7 +205,7 @@
               <span class="font-mono text-brand-primary">cargo build --release -p ozip</span>
             </p>
           </div>
-          <CodeBlock language="text">{{ ozipHelp }}</CodeBlock>
+          <slot name="ozip-code" />
         </div>
       </div>
     </section>
@@ -266,9 +251,9 @@
         </div>
 
         <p class="text-center mt-6">
-          <router-link to="/blog/2026-08-23-omnizip-rs-announcement" class="text-brand-primary font-medium hover:underline">
+          <a href="/blog/2026-08-23-omnizip-rs-announcement" class="text-brand-primary font-medium hover:underline">
             Full methodology, all codecs and the honest caveats &rarr;
-          </router-link>
+          </a>
         </p>
       </div>
     </section>
@@ -282,9 +267,9 @@
             Minutes to first byte
           </h2>
         </div>
-        <CodeBlock language="toml">{{ cargoToml }}</CodeBlock>
+        <slot name="cargo-code" />
         <div class="h-4" />
-        <CodeBlock language="rust">{{ usageCode }}</CodeBlock>
+        <slot name="usage-code" />
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center mt-12">
           <BaseButton as="a" :href="config.docsrs.lzma" target="_blank" rel="noopener" variant="primary" size="lg">
@@ -300,34 +285,9 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
-import { useScrollAnimation } from '../composables/useScrollAnimation'
 import BaseButton from '../components/atoms/BaseButton.vue'
 import FormatBadge from '../components/atoms/FormatBadge.vue'
-import CodeBlock from '../components/molecules/CodeBlock.vue'
 import config from '../config'
-
-const { initScrollAnimation } = useScrollAnimation()
-
-const stripCompressed = ref(false)
-
-// Measured on enwik8 with omnizip-bench (release build); see the announcement post.
-const heroOutputBytes = ref('24,867,032')
-const heroRatio = ref('24.9%')
-
-const hexBytes = Array.from({ length: 28 }, (_, i) =>
-  (i * 7 + 0x2f).toString(16).padStart(2, '0')
-)
-
-onMounted(() => {
-  initScrollAnimation()
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reduce) {
-    stripCompressed.value = true
-  } else {
-    setTimeout(() => { stripCompressed.value = true }, 700)
-  }
-})
 
 const stats = [
   { value: '31', label: 'crates in the workspace' },
@@ -433,27 +393,6 @@ const architecturePoints = [
   },
 ]
 
-const architectureCode = `use omnizip_codecs::{CodecId, CodecRegistry, CompressionLevel};
-use omnizip_lzma::LzmaCodec;
-use omnizip_zstd::ZstdCodec;
-
-let mut registry = CodecRegistry::new();
-registry.register(Box::new(ZstdCodec::new()));
-registry.register(Box::new(LzmaCodec::new()));
-
-// Dispatch by id — dispatch code never changes
-// when you add more codecs.
-let compressed = registry.compress(
-    CodecId::ZSTD,
-    data,
-    CompressionLevel::new(9),
-)?;
-
-let original = registry.decompress(
-    CodecId::ZSTD,
-    &compressed,
-    data.len() as u32,
-)?;`
 
 const guarantees = [
   {
@@ -505,45 +444,12 @@ const ozipPoints = [
   },
 ]
 
-const ozipHelp = `$ ozip
-ozip 0.21.11 — pure-Rust codec + container CLI
 
-  ozip xz -6 file            compress (xz/zstd/gzip/bzip2/lzip/lzma)
-  ozip -d file.xz            decompress (codec from suffix/magic)
-  ozip c backup.tar.gz dir/  create archive (format by ext or -f)
-  ozip x archive.zip -C out/ extract (auto-detected)
-  ozip t archive.7z          list entry names
-  ozip l archive.rar         long listing (mode/size/mtime)
-  ozip --formats             container registry
 
-FORMATS   tar tar.gz tar.bz2 tar.xz tar.zst zip cpio 7z rpm rar5 (rw)
-          rar4 xar (read)`
-
-const cargoToml = `# Cargo.toml — pick exactly the codecs you need
-[dependencies]
-omnizip-codecs = "0.16"
-omnizip-lzma   = "0.16"
-omnizip-zstd   = "0.16"`
-
-const usageCode = `use omnizip_codecs::{CodecId, CodecRegistry, CompressionLevel};
-use omnizip_lzma::LzmaCodec;
-use omnizip_zstd::{ZstdCodec, ZstdLevel};
-
-// One-liners per format
-let zst = omnizip_zstd::compress(data, ZstdLevel::Default)?;
-let xz = omnizip_lzma::xz_compress(data, 6)?;
-
-// Power-user tunables, fully typed
-use omnizip_lzma::LzmaOptions;
-let opts = LzmaOptions {
-    lc: 3, lp: 0, pb: 2,
-    dict_size: 1 << 24,             // 16 MB
-    use_optimal_parser: true,
-};
-let best = omnizip_lzma::xz_compress_with_options(data, &opts)?;`
 </script>
 
 <style scoped>
+@reference "../assets/styles/main.css";
 .eyebrow {
   @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest;
   @apply text-accent-purple;
@@ -563,46 +469,6 @@ let best = omnizip_lzma::xz_compress_with_options(data, &opts)?;`
   @apply text-sm text-light-muted dark:text-dark-muted;
 }
 
-/* Signature: the compression strip */
-.hex-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.hex-byte {
-  @apply font-mono text-xs px-1.5 py-0.5 rounded;
-  @apply bg-accent-teal/10 text-accent-teal;
-  transition: opacity 480ms ease, transform 480ms ease;
-}
-
-.hex-row.compressed .hex-byte:nth-child(2n) {
-  opacity: 0;
-  transform: scale(0.4);
-}
-
-.hex-row.compressed .hex-byte {
-  @apply bg-accent-purple/10 text-accent-purple;
-}
-
-.ratio-label {
-  @apply text-sm font-bold text-accent-purple;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 400ms ease 600ms, transform 400ms ease 600ms;
-}
-
-.ratio-label.shown {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hex-byte,
-  .ratio-label {
-    transition: none;
-  }
-}
 
 /* Pipeline */
 .pipeline-card:hover {

@@ -155,6 +155,7 @@ const currentTab = computed(() => {
 </script>
 
 <style scoped>
+@reference "../../assets/styles/main.css";
 .tab-btn {
   @apply px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200;
   @apply text-light-muted dark:text-dark-muted;

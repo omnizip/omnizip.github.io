@@ -130,7 +130,9 @@
         <h2 class="text-2xl font-bold mb-6 text-light-text dark:text-dark-text">
           Usage Examples
         </h2>
-        <CodeBlock language="ruby">{{ codeExample }}</CodeBlock>
+        <!-- The usage example hydrates as a CodeBlock island (client:visible)
+             passed in by src/pages/ruby/omnizip.astro. -->
+        <slot name="code" />
       </div>
 
       <!-- Links -->
@@ -159,19 +161,10 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
-import { useScrollAnimation } from '../composables/useScrollAnimation'
 import FormatBadge from '../components/atoms/FormatBadge.vue'
 import BaseButton from '../components/atoms/BaseButton.vue'
-import CodeBlock from '../components/molecules/CodeBlock.vue'
 import MagicPlate from '../components/molecules/MagicPlate.vue'
 import config from '../config'
-
-const { initScrollAnimation } = useScrollAnimation()
-
-onMounted(() => {
-  initScrollAnimation()
-})
 
 const features = [
   { title: 'Pure Ruby', description: 'No native dependencies. Works on MRI, JRuby, TruffleRuby' },
@@ -209,55 +202,10 @@ const filters = [
   'BCJ-x86', 'BCJ-ARM', 'BCJ-ARM64', 'BCJ-PPC', 'BCJ-SPARC', 'BCJ-IA64', 'BCJ2', 'Delta',
 ]
 
-const codeExample = `# Installation
-gem install omnizip
-
-# Basic usage
-require 'omnizip'
-
-# === 7-Zip Archives ===
-Omnizip::Formats::SevenZip::Writer.create('archive.7z') do |sz|
-  sz.add_file('document.pdf')
-  sz.add_directory('photos/')
-end
-
-Omnizip::Formats::SevenZip::Reader.open('archive.7z') do |sz|
-  sz.extract_all('output/')
-  sz.entries.each { |e| puts e.name }
-end
-
-# === XZ Archives (LZMA2) ===
-compressed = Omnizip::Formats::Xz.compress(data, check_type: :crc64)
-decompressed = Omnizip::Formats::Xz.decompress(compressed)
-
-# === ZIP Archives ===
-Omnizip::Formats::Zip::Writer.create('backup.zip') do |zip|
-  zip.add_file('readme.md')
-  zip.add_directory('src/')
-end
-
-# === RAR5 Archives ===
-writer = Omnizip::Formats::Rar::Rar5::Writer.new('archive.rar',
-  compression: :lzma,
-  level: 5,
-  solid: true,
-  password: 'secret',
-  recovery: true
-)
-writer.add_directory('project/')
-writer.write
-
-# === One-liners ===
-Omnizip.compress_file('input.txt', 'output.zip')
-Omnizip.extract_archive('archive.zip', 'output/')
-entries = Omnizip.list_archive('archive.zip')
-
-# === Rust engine (automatic where a platform gem exists) ===
-Omnizip::Implementations::Rust::Library.instance
-  .compress('zstd', data, 6)   # OMNIZIP_NO_RUST=1 to force pure Ruby`
 </script>
 
 <style scoped>
+@reference "../assets/styles/main.css";
 .eyebrow {
   @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest;
   @apply text-brand-primary;
@@ -274,7 +222,7 @@ Omnizip::Implementations::Rust::Library.instance
 }
 
 .feature-icon {
-  @apply flex-shrink-0 w-6 h-6 rounded-full;
+  @apply shrink-0 w-6 h-6 rounded-full;
   @apply bg-brand-primary/20 text-brand-primary;
   @apply flex items-center justify-center;
 }

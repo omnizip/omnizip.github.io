@@ -28,6 +28,7 @@ const byteClasses = {
 </script>
 
 <style scoped>
+@reference "../../assets/styles/main.css";
 .magic-plate {
   @apply inline-flex flex-col gap-1 p-2.5 rounded-lg;
   @apply bg-light-surface/80 dark:bg-dark-surface/80;

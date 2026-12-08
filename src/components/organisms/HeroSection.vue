@@ -72,6 +72,7 @@ import config from '../../config'
 </script>
 
 <style scoped>
+@reference "../../assets/styles/main.css";
 .floating-shape {
   @apply absolute rounded-full opacity-20 blur-3xl;
 }

@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import RustPage from '../views/RustPage.vue'
+import CodeBlock from '../components/molecules/CodeBlock.vue'
+import RustStrip from '../components/organisms/RustStrip.vue'
+
+// The code samples live here (not in the view) because the CodeBlocks
+// that render them hydrate as islands passed through the view's named slots.
+const architectureCode = `use omnizip_codecs::{CodecId, CodecRegistry, CompressionLevel};
+use omnizip_lzma::LzmaCodec;
+use omnizip_zstd::ZstdCodec;
+
+let mut registry = CodecRegistry::new();
+registry.register(Box::new(ZstdCodec::new()));
+registry.register(Box::new(LzmaCodec::new()));
+
+// Dispatch by id — dispatch code never changes
+// when you add more codecs.
+let compressed = registry.compress(
+    CodecId::ZSTD,
+    data,
+    CompressionLevel::new(9),
+)?;
+
+let original = registry.decompress(
+    CodecId::ZSTD,
+    &compressed,
+    data.len() as u32,
+)?;`
+
+const ozipHelp = `$ ozip
+ozip 0.21.11 — pure-Rust codec + container CLI
+
+  ozip xz -6 file            compress (xz/zstd/gzip/bzip2/lzip/lzma)
+  ozip -d file.xz            decompress (codec from suffix/magic)
+  ozip c backup.tar.gz dir/  create archive (format by ext or -f)
+  ozip x archive.zip -C out/ extract (auto-detected)
+  ozip t archive.7z          list entry names
+  ozip l archive.rar         long listing (mode/size/mtime)
+  ozip --formats             container registry
+
+FORMATS   tar tar.gz tar.bz2 tar.xz tar.zst zip cpio 7z rpm rar5 (rw)
+          rar4 xar (read)`
+
+const cargoToml = `# Cargo.toml — pick exactly the codecs you need
+[dependencies]
+omnizip-codecs = "0.16"
+omnizip-lzma   = "0.16"
+omnizip-zstd   = "0.16"`
+
+const usageCode = `use omnizip_codecs::{CodecId, CodecRegistry, CompressionLevel};
+use omnizip_lzma::LzmaCodec;
+use omnizip_zstd::{ZstdCodec, ZstdLevel};
+
+// One-liners per format
+let zst = omnizip_zstd::compress(data, ZstdLevel::Default)?;
+let xz = omnizip_lzma::xz_compress(data, 6)?;
+
+// Power-user tunables, fully typed
+use omnizip_lzma::LzmaOptions;
+let opts = LzmaOptions {
+    lc: 3, lp: 0, pb: 2,
+    dict_size: 1 << 24,             // 16 MB
+    use_optimal_parser: true,
+};
+let best = omnizip_lzma::xz_compress_with_options(data, &opts)?;`
+---
+
+<BaseLayout title="omnizip-rs — Pure Rust Codecs — Omnizip" path="/rust">
+  <RustPage>
+    <RustStrip client:visible slot="strip" />
+    <CodeBlock client:visible slot="arch-code" language="rust">{architectureCode}</CodeBlock>
+    <CodeBlock client:visible slot="ozip-code" language="text">{ozipHelp}</CodeBlock>
+    <CodeBlock client:visible slot="cargo-code" language="toml">{cargoToml}</CodeBlock>
+    <CodeBlock client:visible slot="usage-code" language="rust">{usageCode}</CodeBlock>
+  </RustPage>
+</BaseLayout>

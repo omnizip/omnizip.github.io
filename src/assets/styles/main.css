@@ -1,7 +1,113 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "./animations.css";
 
+/* Class-based dark mode: `.dark` on <html>, toggled by useTheme / the inline
+   zero-FOUC script in BaseLayout. Exactly the old `darkMode: 'class'`. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens preserved 1:1 from the old tailwind.config.js. */
+@theme {
+  /* Colors */
+  --color-brand-primary: #c5505c;
+  --color-brand-dark: #a6343e;
+  --color-brand-light: #d6616e;
+
+  --color-accent-gold: #f2a764;
+  --color-accent-purple: #b274e2;
+  --color-accent-teal: #58bab7;
+
+  --color-dark-bg: #0f0f12;
+  --color-dark-surface: #1a1a20;
+  --color-dark-border: #2a2a35;
+  --color-dark-text: #e4e4e7;
+  --color-dark-muted: #a1a1aa;
+
+  --color-light-bg: #fafafa;
+  --color-light-surface: #ffffff;
+  --color-light-border: #e4e4e7;
+  --color-light-text: #18181b;
+  --color-light-muted: #71717a;
+
+  /* Fonts */
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delay: float 6s ease-in-out 2s infinite;
+  --animate-unfold: unfold 1.5s ease-out forwards;
+  --animate-fade-in-up: fade-in-up 0.6s ease-out forwards;
+  --animate-fade-in: fade-in 0.4s ease-out forwards;
+  --animate-scale-in: scale-in 0.3s ease-out forwards;
+  --animate-compress: compress 0.15s ease-out;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes unfold {
+    0% {
+      transform: scale(0.8) rotate(-10deg);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-in-up {
+    0% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scale-in {
+    0% {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes compress {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(0.95);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+/* Parity layer — the base rules from the old main.css, unchanged. */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -18,6 +124,12 @@
 
   code {
     @apply font-mono;
+  }
+
+  /* Tailwind 3's preflight set this; v4 dropped it. Keep pointer cursors. */
+  button,
+  [role="button"] {
+    cursor: pointer;
   }
 
   /* Custom scrollbar */
@@ -64,8 +176,12 @@
     @apply rounded-2xl shadow-lg;
   }
 
+  /* glass-card's declarations are inlined (Tailwind 4's @apply no longer
+     accepts component-layer classes; v3 inlined them the same way). */
   .interactive-card {
-    @apply glass-card transition-all duration-300;
+    @apply bg-light-surface/80 backdrop-blur-lg border border-light-border;
+    @apply dark:bg-dark-surface/80 dark:border-dark-border;
+    @apply rounded-2xl shadow-lg transition-all duration-300;
     @apply hover:shadow-xl hover:-translate-y-1;
   }
 
