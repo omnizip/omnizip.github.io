@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/emit-newsml.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -17,6 +17,9 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "js-yaml": "^5.5.1",
+    "marked": "^18.4.1",
+    "newsmlg2": "^0.2.1",
     "tailwindcss": "^4.3.5"
   }
 }

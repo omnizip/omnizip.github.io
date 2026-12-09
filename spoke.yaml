@@ -1,0 +1,5 @@
+id: omnizip
+name: Omnizip
+base: https://www.omnizip.org
+contentDir: src/content/blog
+outDir: dist/news-data

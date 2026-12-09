@@ -31,6 +31,7 @@ import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync, spawnSync } from 'node:child_process'
+import { validateOutput } from 'newsmlg2'
 
 const ROOT_DIR = path.resolve(path.dirname(process.argv[1]), '..', '..')
 const DIST_DIR = path.join(ROOT_DIR, 'dist')
@@ -298,6 +299,10 @@ function startStaticServer() {
 async function runBuildCheck() {
   if (skipBuild) {
     if (fs.existsSync(DIST_DIR)) {
+      if (!fs.existsSync(path.join(DIST_DIR, 'news-data', 'newsml.xml'))) {
+        recordFail('build', 'dist/news-data/newsml.xml is missing')
+        return false
+      }
       recordPass('build', 'skipped (--no-build / SKIP_BUILD=1), reusing existing dist/')
       return true
     }
@@ -313,6 +318,10 @@ async function runBuildCheck() {
   })
 
   if (result.status === 0 && fs.existsSync(DIST_DIR)) {
+    if (!fs.existsSync(path.join(DIST_DIR, 'news-data', 'newsml.xml'))) {
+      recordFail('build', 'npm run build succeeded, but dist/news-data/newsml.xml is missing')
+      return false
+    }
     recordPass('build', 'npm run build succeeded')
     return true
   }
@@ -627,6 +636,130 @@ function runGitTrackedBuildCheck() {
 }
 
 // ---------------------------------------------------------------------------
+// NewsML-G2 spoke feed checks — issue #9.
+// ---------------------------------------------------------------------------
+
+function snapshotDir(dir) {
+  const files = walkFiles(dir).sort()
+  return new Map(files.map((f) => [path.relative(dir, f), fs.readFileSync(f)]))
+}
+
+function runNewsmlChecks() {
+  const newsDataDir = path.join(DIST_DIR, 'news-data')
+  const feedPath = path.join(newsDataDir, 'newsml.xml')
+  const blogDir = path.join(ROOT_DIR, 'src', 'content', 'blog')
+
+  const datedPosts = fs
+    .readdirSync(blogDir)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}-.*\.(md|adoc)$/.test(f))
+    .map((f) => f.replace(/\.(md|adoc)$/, ''))
+    .sort()
+
+  // 1. validateOutput returns []
+  try {
+    const errors = validateOutput(newsDataDir)
+    if (errors.length === 0) {
+      recordPass('newsml: validateOutput', '0 validation errors')
+    } else {
+      recordFail('newsml: validateOutput', errors.join('; '))
+    }
+  } catch (err) {
+    recordFail('newsml: validateOutput', err.message)
+  }
+
+  // 2. One article package per dated post + one <newsItem> per post
+  try {
+    const feedXml = fs.readFileSync(feedPath, 'utf8')
+    const itemCount = (feedXml.match(/<newsItem\b/g) || []).length
+    const missingPackages = datedPosts.filter((slug) => {
+      const pkgDir = path.join(newsDataDir, 'articles', slug)
+      return (
+        !fs.existsSync(path.join(pkgDir, 'newsml.xml')) ||
+        !fs.existsSync(path.join(pkgDir, 'body.md'))
+      )
+    })
+
+    if (itemCount === datedPosts.length && missingPackages.length === 0) {
+      recordPass(
+        'newsml: item & package count',
+        `${itemCount} <newsItem>(s) and ${datedPosts.length} article package(s)`
+      )
+    } else {
+      const reasons = []
+      if (itemCount !== datedPosts.length) {
+        reasons.push(`expected ${datedPosts.length} <newsItem>s, got ${itemCount}`)
+      }
+      if (missingPackages.length > 0) {
+        reasons.push(`missing article package(s): ${missingPackages.join(', ')}`)
+      }
+      recordFail('newsml: item & package count', reasons.join('; '))
+    }
+
+    // 3. Every canonical equals https://www.omnizip.org/blog/<date>-<slug> and matching built page exists
+    const canonicals = [...feedXml.matchAll(/<link\s+rel="irel:canonical"\s+href="([^"]+)"\s*\/>/g)].map(
+      (m) => m[1]
+    )
+    const expectedCanonicals = datedPosts.map((slug) => `https://www.omnizip.org/blog/${slug}`)
+    const canonicalSet = new Set(canonicals)
+    const missingCanonicals = expectedCanonicals.filter((u) => !canonicalSet.has(u))
+    const unexpectedCanonicals = canonicals.filter((u) => !expectedCanonicals.includes(u))
+    const missingBuiltPages = datedPosts.filter(
+      (slug) => !fs.existsSync(path.join(DIST_DIR, 'blog', `${slug}.html`))
+    )
+
+    if (
+      canonicals.length === datedPosts.length &&
+      missingCanonicals.length === 0 &&
+      unexpectedCanonicals.length === 0 &&
+      missingBuiltPages.length === 0
+    ) {
+      recordPass(
+        'newsml: canonicals & built pages',
+        `all ${canonicals.length} canonicals match https://www.omnizip.org/blog/<date>-<slug> and dist/blog/<date>-<slug>.html exists`
+      )
+    } else {
+      const reasons = []
+      if (missingCanonicals.length) reasons.push(`missing canonicals: ${missingCanonicals.join(', ')}`)
+      if (unexpectedCanonicals.length) reasons.push(`unexpected canonicals: ${unexpectedCanonicals.join(', ')}`)
+      if (missingBuiltPages.length) reasons.push(`missing built pages: ${missingBuiltPages.join(', ')}`)
+      recordFail('newsml: canonicals & built pages', reasons.join('; '))
+    }
+  } catch (err) {
+    recordFail('newsml: feed inspection', err.message)
+  }
+
+  // 4. Re-emitting produces byte-identical output
+  try {
+    const before = snapshotDir(newsDataDir)
+    const res = spawnSync('node', ['scripts/emit-newsml.mjs'], {
+      cwd: ROOT_DIR,
+      stdio: 'pipe',
+      encoding: 'utf8',
+    })
+    if (res.status !== 0) {
+      recordFail('newsml: deterministic re-emit', `emit-newsml.mjs exited ${res.status}: ${res.stderr}`)
+      return
+    }
+    const after = snapshotDir(newsDataDir)
+    const beforeKeys = [...before.keys()]
+    const afterKeys = [...after.keys()]
+    const sameKeys =
+      beforeKeys.length === afterKeys.length && beforeKeys.every((k, i) => k === afterKeys[i])
+    const diffFiles = sameKeys
+      ? beforeKeys.filter((k) => !before.get(k).equals(after.get(k)))
+      : ['file list mismatch']
+
+    if (sameKeys && diffFiles.length === 0) {
+      recordPass('newsml: deterministic re-emit', `${beforeKeys.length} file(s) byte-identical`)
+    } else {
+      recordFail('newsml: deterministic re-emit', `non-deterministic output: ${diffFiles.join(', ')}`)
+    }
+  } catch (err) {
+    recordFail('newsml: deterministic re-emit', err.message)
+  }
+}
+
+// ---------------------------------------------------------------------------
 
 async function main() {
   console.log('Running acceptance tests...\n')
@@ -675,6 +808,8 @@ async function main() {
     } finally {
       await new Promise((resolve) => server.close(resolve))
     }
+
+    runNewsmlChecks()
   }
 
   runGitTrackedBuildCheck()
