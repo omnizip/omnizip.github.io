@@ -6,7 +6,7 @@
           Why Omnizip?
         </h2>
         <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
-          Built from the ground up in pure Ruby — now joined by a pure Rust codec
+          Built from the ground up in pure Ruby — now accelerated by a pure Rust codec
           family — Omnizip provides comprehensive compression support without the
           complexity of native extensions.
         </p>

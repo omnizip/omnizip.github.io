@@ -10,8 +10,8 @@
           </h1>
           <p class="text-lg text-light-muted dark:text-dark-muted">
             Unified extraction for nested archives. Born in the Fontist project,
-            now part of the Omnizip suite — 100% pure Ruby with zero compiled
-            dependencies.
+            now part of the Omnizip suite — with a Rust engine inside the gem for
+            the heavy formats, and pure Ruby as the universal fallback.
           </p>
         </div>
         <div class="nest-chain" aria-label="The ZIP signature nested three levels deep — recursion is the product">
@@ -110,7 +110,7 @@
           <span class="text-lg font-bold text-accent-gold">Excavate</span>
         </div>
         <p class="text-sm text-light-muted dark:text-dark-muted max-w-sm">
-          The extraction engines are Omnizip and Cabriolet — pure Ruby end to end.
+          The extraction engines are Omnizip and Cabriolet — Rust-accelerated, pure Ruby underneath.
         </p>
       </div>
 
@@ -150,7 +150,8 @@ const features = [
   { title: 'Unified Interface', description: 'One Archive class across every format; no format-specific handlers in your code' },
   { title: 'Selective Extraction', description: 'Take exactly what you need by file list, glob filter, or predicate' },
   { title: 'SFX Detection', description: 'Self-extracting CAB and 7-Zip executables recognized and unpacked' },
-  { title: '100% Pure Ruby', description: 'No compiled extensions — MRI, JRuby, TruffleRuby, every OS' },
+  { title: 'Rust Engine In-Gem', description: 'Engine-covered formats extract at native speed; anything the engine cannot parse falls back to the Ruby extractors automatically' },
+  { title: 'Runs Everywhere', description: 'Precompiled platform gems or pure Ruby — MRI, JRuby, TruffleRuby, every OS' },
   { title: 'Command Line', description: 'A CLI for when you just want the files out' },
 ]
 

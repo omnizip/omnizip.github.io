@@ -9,8 +9,9 @@
             Omnizip
           </h1>
           <p class="text-lg text-light-muted dark:text-dark-muted">
-            Comprehensive pure Ruby compression library with zero native dependencies.
-            Supports more formats than libarchive, libmspack, 7-zip, and xz combined.
+            Comprehensive compression library for Ruby — pure Ruby at the core, with the
+            Rust engine (omnizip-rs) accelerating codecs and whole-archive reads through the
+            same API. Supports more formats than libarchive, libmspack, 7-zip, and xz combined.
           </p>
         </div>
         <div class="sig-wall" aria-label="File signature magic numbers of supported formats">
