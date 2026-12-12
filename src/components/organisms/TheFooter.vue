@@ -10,7 +10,7 @@
             </div>
           </a>
           <p class="text-light-muted dark:text-dark-muted text-sm max-w-md">
-            Compression libraries in pure Ruby and pure Rust with zero native dependencies.
+            Compression libraries in pure Ruby and pure Rust — Rust-accelerated where it counts, pure Ruby everywhere else.
             Ruby works everywhere - JRuby, TruffleRuby, and all platforms. Rust brings
             production-grade speed with 100% safe code.
           </p>

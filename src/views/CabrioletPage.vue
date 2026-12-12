@@ -4,13 +4,14 @@
       <!-- Header -->
       <div class="grid grid-cols-1 lg:grid-cols-[1.15fr,1fr] items-center gap-10 mb-12">
         <div>
-          <span class="eyebrow">Pure Ruby · Microsoft formats</span>
+          <span class="eyebrow">Ruby + Rust engine · Microsoft formats</span>
           <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
             Cabriolet
           </h1>
           <p class="text-lg text-light-muted dark:text-dark-muted">
-            Pure Ruby implementation for Microsoft compression formats.
-            Complete bidirectional support for 7 Microsoft formats with all compression algorithms.
+            Microsoft compression formats for Ruby, with the CAB read path running on a
+            Rust engine shipped inside the gem — precompiled per platform, pure Ruby wherever
+            the engine cannot run. Complete bidirectional support for 7 formats.
           </p>
         </div>
         <div class="sig-wall" aria-label="ASCII magic numbers of Microsoft compression formats">
@@ -32,12 +33,12 @@
           <div class="stat-label">Compression Algorithms</div>
         </div>
         <div class="stat-card" style="--accent: #58bab7;">
-          <div class="stat-value">1225</div>
+          <div class="stat-value">1717</div>
           <div class="stat-label">Tests (100% pass)</div>
         </div>
         <div class="stat-card" style="--accent: #58bab7;">
-          <div class="stat-value">0</div>
-          <div class="stat-label">Native Dependencies</div>
+          <div class="stat-value">25×</div>
+          <div class="stat-label">Faster bulk CAB extraction (engine)</div>
         </div>
       </div>
 
@@ -138,7 +139,8 @@ import MagicPlate from '../components/molecules/MagicPlate.vue'
 import config from '../config'
 
 const features = [
-  { title: 'Pure Ruby', description: 'No compilation needed, works everywhere Ruby runs' },
+  { title: 'Rust Engine In-Gem', description: 'The CAB read path runs on a magnus extension compiled at install or precompiled per platform — 25× faster bulk extraction' },
+  { title: 'Always Installs', description: 'No Rust toolchain needed: precompiled platform gems, or an automatic pure-Ruby fallback at install and at runtime' },
   { title: 'Full Bidirectional', description: 'Complete read AND write support for all 7 formats' },
   { title: 'CAB Archives', description: 'All compression types, multi-part, embedded search' },
   { title: 'CHM Help Files', description: 'Extract and create compiled HTML help files' },
