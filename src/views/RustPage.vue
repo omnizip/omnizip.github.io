@@ -94,7 +94,7 @@
             One crate per job
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
-            The 18 codec crates are on crates.io at v0.21.11, dual licensed
+            The 18 codec crates are on crates.io at v0.21.122, dual licensed
             MIT OR Apache-2.0. The container layer and the CLI ship from the
             repository. Add exactly what you need.
           </p>
@@ -293,7 +293,7 @@ const stats = [
   { value: '31', label: 'crates in the workspace' },
   { value: '0', label: 'unsafe blocks' },
   { value: '100%', label: 'deterministic encodes' },
-  { value: 'v0.21.11', label: 'live on crates.io' },
+   { value: 'v0.21.122', label: 'live on crates.io' },
   { value: '137k+', label: 'crate downloads' },
   { value: 'MIT/Apache', label: 'dual licensed' },
 ]
