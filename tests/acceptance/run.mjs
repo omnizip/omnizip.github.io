@@ -69,15 +69,15 @@ const ROUTES = [
     path: '/ruby/omnizip',
     markers: [
       'Pure Ruby · The flagship',
-      'Comprehensive pure Ruby compression library with zero native dependencies.',
+      'Comprehensive compression library for Ruby — pure Ruby at the core, with the',
       'Archive Formats (Read & Write)',
     ],
   },
   {
     path: '/ruby/cabriolet',
     markers: [
-      'Pure Ruby · Microsoft formats',
-      'Pure Ruby implementation for Microsoft compression formats.',
+      'Ruby + Rust engine · Microsoft formats',
+      'Microsoft compression formats for Ruby, with the CAB read path running on a',
       'Supported Formats (All Bidirectional)',
     ],
   },
