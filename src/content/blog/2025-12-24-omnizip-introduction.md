@@ -106,6 +106,6 @@ fast — and why there's more coming.
 The repository, documentation and RubyGems page are live. Pull it down,
 throw your weirdest archive at it, and tell us what breaks.
 
-- Documentation: <https://www.omnizip.org/omnizip>
+- Documentation: <https://www.omnizip.org/ruby/omnizip>
 - Source: <https://github.com/omnizip/omnizip>
 - Gem: <https://rubygems.org/gems/omnizip>
