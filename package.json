@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/emit-newsml.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:conformance": "node scripts/site-conformance-check.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
