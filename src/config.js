@@ -50,7 +50,7 @@ export const config = {
   },
 
   // Ribose
-  ribose: 'https://ribose.com',
+  ribose: 'https://www.ribose.com',
 
   // Site metadata
   site: {

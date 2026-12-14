@@ -92,10 +92,22 @@
 
       <!-- Bottom -->
       <div class="pt-8 border-t border-light-border dark:border-dark-border flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p class="text-sm text-light-muted dark:text-dark-muted">
-          &copy; {{ currentYear }} Ribose Inc. All rights reserved.
-        </p>
-        <div class="flex items-center gap-4">
+        <div class="text-sm text-light-muted dark:text-dark-muted text-center sm:text-left">
+          <p>
+            An open source project of
+            <a :href="config.ribose" target="_blank" rel="noopener" class="hover:text-brand-primary transition-colors underline underline-offset-2">Ribose</a>.
+            &copy; {{ currentYear }} Ribose Inc. All rights reserved.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="/privacy" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+            Privacy
+          </a>
+          <span class="text-light-border dark:text-dark-border">|</span>
+          <a href="/terms" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+            Terms
+          </a>
+          <span class="text-light-border dark:text-dark-border">|</span>
           <a :href="config.ribose" target="_blank" rel="noopener" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
             Ribose
           </a>

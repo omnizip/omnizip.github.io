@@ -40,6 +40,9 @@ jobs:
       - name: Build with Astro
         run: npm run build
 
+      - name: Run site conformance check
+        run: npm run check:conformance
+
       - name: Add CNAME for custom domain
         run: echo 'www.omnizip.org' > dist/CNAME
 
