@@ -29,7 +29,7 @@ let original = registry.decompress(
 )?;`
 
 const ozipHelp = `$ ozip
-ozip 0.21.11 — pure-Rust codec + container CLI
+ozip 0.21.127 — pure-Rust codec + container CLI
 
   ozip xz -6 file            compress (xz/zstd/gzip/bzip2/lzip/lzma)
   ozip -d file.xz            decompress (codec from suffix/magic)
@@ -37,16 +37,19 @@ ozip 0.21.11 — pure-Rust codec + container CLI
   ozip x archive.zip -C out/ extract (auto-detected)
   ozip t archive.7z          list entry names
   ozip l archive.rar         long listing (mode/size/mtime)
+  ozip verify ARCHIVE        structural + checksum verification
+  ozip convert SRC DST       re-encode into another format
+  ozip parity create|verify|repair   PAR2 recovery sets
   ozip --formats             container registry
 
-FORMATS   tar tar.gz tar.bz2 tar.xz tar.zst zip cpio 7z rpm rar5 (rw)
-          rar4 xar (read)`
+FORMATS   tar tar.gz tar.bz2 tar.xz tar.zst zip cpio 7z rpm
+          rar5 iso (rw) · rar4 xar (read)`
 
 const cargoToml = `# Cargo.toml — pick exactly the codecs you need
 [dependencies]
-omnizip-codecs = "0.16"
-omnizip-lzma   = "0.16"
-omnizip-zstd   = "0.16"`
+omnizip-codecs = "0.21"
+omnizip-lzma   = "0.21"
+omnizip-zstd   = "0.21"`
 
 const usageCode = `use omnizip_codecs::{CodecId, CodecRegistry, CompressionLevel};
 use omnizip_lzma::LzmaCodec;
@@ -54,14 +57,14 @@ use omnizip_zstd::{ZstdCodec, ZstdLevel};
 
 // One-liners per format
 let zst = omnizip_zstd::compress(data, ZstdLevel::Default)?;
-let xz = omnizip_lzma::xz_compress(data, 6)?;
+let xz = omnizip_lzma::xz_compress(data)?;
 
 // Power-user tunables, fully typed
 use omnizip_lzma::LzmaOptions;
 let opts = LzmaOptions {
-    lc: 3, lp: 0, pb: 2,
     dict_size: 1 << 24,             // 16 MB
     use_optimal_parser: true,
+    ..LzmaOptions::default()
 };
 let best = omnizip_lzma::xz_compress_with_options(data, &opts)?;`
 ---

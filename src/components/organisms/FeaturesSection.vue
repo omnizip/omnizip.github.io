@@ -6,9 +6,9 @@
           Why Omnizip?
         </h2>
         <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
-          Built from the ground up in pure Ruby — now accelerated by a pure Rust codec
-          family — Omnizip provides comprehensive compression support without the
-          complexity of native extensions.
+          Built in pure Ruby, now with Rust engines shipped inside every gem — comprehensive
+          compression support that installs without a compiler and falls back to pure Ruby
+          wherever the engine cannot run.
         </p>
       </div>
 
@@ -27,7 +27,7 @@
 
         <FeatureCard
           title="Zero Dependencies"
-          description="Pure Ruby and pure Rust implementations mean no C extensions to compile, no system libraries to install. The Rust family forbids unsafe code workspace-wide."
+          description="Pure Ruby and pure Rust implementations mean no system libraries to install and no compiler needed — platform gems carry precompiled engines. The Rust family forbids unsafe code workspace-wide."
           color="gold"
         >
           <template #icon>
@@ -39,7 +39,7 @@
 
         <FeatureCard
           title="Comprehensive Support"
-          description="Support for 15+ archive formats and 18 Rust codec crates. More comprehensive than libarchive, libmspack, or 7-zip."
+          description="Support for 15+ archive formats and 32 Rust crates on crates.io. More comprehensive than libarchive, libmspack, or 7-zip."
           color="purple"
         >
           <template #icon>
@@ -63,7 +63,7 @@
 
         <FeatureCard
           title="Microsoft Formats"
-          description="Cabriolet provides complete support for CAB, CHM, SZDD, KWAJ, HLP, LIT, and OAB formats with full read/write."
+          description="Cabriolet provides complete read/write support for CAB, CHM, SZDD, KWAJ, HLP, LIT, and OAB, plus InstallShield cabinet sets — with a Rust engine in the gem."
           color="teal"
         >
           <template #icon>

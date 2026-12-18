@@ -6,7 +6,7 @@ export const config = {
   // Documentation URLs
   docs: {
     omnizip: 'https://www.omnizip.org/ruby/omnizip',
-    cabriolet: 'https://www.omnizip.org/cabriolet',
+    cabriolet: 'https://www.omnizip.org/ruby/cabriolet',
     excavate: 'https://omnizip.github.io/excavate',
     rust: 'https://github.com/omnizip/omnizip-rs',
   },
@@ -14,7 +14,7 @@ export const config = {
   // Internal site routes
   routes: {
     rust: '/rust',
-    blogOmnizipRs: '/blog/omnizip-rs-announcement',
+    blogOmnizipRs: '/blog/2026-08-23-omnizip-rs-announcement',
   },
 
   // GitHub URLs

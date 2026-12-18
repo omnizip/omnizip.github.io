@@ -9,9 +9,10 @@
             Cabriolet
           </h1>
           <p class="text-lg text-light-muted dark:text-dark-muted">
-            Microsoft compression formats for Ruby, with the CAB read path running on a
+            Microsoft compression formats for Ruby, with every format reader running on a
             Rust engine shipped inside the gem — precompiled per platform, pure Ruby wherever
-            the engine cannot run. Complete bidirectional support for 7 formats.
+            the engine cannot run. Complete bidirectional support for seven formats, plus
+            InstallShield cabinet sets.
           </p>
         </div>
         <div class="sig-wall" aria-label="ASCII magic numbers of Microsoft compression formats">
@@ -25,7 +26,7 @@
       <!-- Stats -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
         <div class="stat-card" style="--accent: #58bab7;">
-          <div class="stat-value">7</div>
+          <div class="stat-value">8</div>
           <div class="stat-label">Microsoft Formats</div>
         </div>
         <div class="stat-card" style="--accent: #58bab7;">
@@ -37,8 +38,8 @@
           <div class="stat-label">Tests (100% pass)</div>
         </div>
         <div class="stat-card" style="--accent: #58bab7;">
-          <div class="stat-value">25×</div>
-          <div class="stat-label">Faster bulk CAB extraction (engine)</div>
+          <div class="stat-value">8/8</div>
+          <div class="stat-label">Format readers on the Rust engine</div>
         </div>
       </div>
 
@@ -68,18 +69,34 @@
 
       <!-- Formats -->
       <div class="mb-16">
-        <h2 class="text-2xl font-bold mb-6 text-light-text dark:text-dark-text">
-          Supported Formats (All Bidirectional)
+        <h2 class="text-2xl font-bold mb-3 text-light-text dark:text-dark-text">
+          Supported Formats
         </h2>
+        <p class="text-light-muted dark:text-dark-muted mb-6">
+          Seven formats are complete read/write; InstallShield cabinet sets are read and extracted.
+        </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div v-for="format in formats" :key="format.name" class="format-item">
-            <FormatBadge :format="format.name" variant="rw" />
+            <FormatBadge :format="format.name" :variant="format.variant" />
             <div class="ml-3">
               <div class="font-medium text-light-text dark:text-dark-text">{{ format.fullName }}</div>
               <div class="text-sm text-light-muted dark:text-dark-muted">{{ format.description }}</div>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Rust crate -->
+      <div class="glass-card p-6 mb-16">
+        <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">
+          The Rust crate
+        </h2>
+        <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+          <span class="font-mono">cabriolet</span> 0.1.5 is on crates.io: the complete
+          read/write port — CAB writer with MSZIP, LZX and Quantum encoders byte-identical
+          to the Ruby reference, CHM/LIT/HLP/InstallShield readers, SZDD/KWAJ/OAB, validator,
+          modifier, repairer/salvage and a streaming API — with Python and WASM bindings.
+        </p>
       </div>
 
       <!-- Compression Algorithms -->
@@ -139,25 +156,28 @@ import MagicPlate from '../components/molecules/MagicPlate.vue'
 import config from '../config'
 
 const features = [
-  { title: 'Rust Engine In-Gem', description: 'The CAB read path runs on a magnus extension compiled at install or precompiled per platform — 25× faster bulk extraction' },
+  { title: 'Rust Engine In-Gem', description: 'Every format reader — CAB, CHM, HLP, LIT, SZDD, KWAJ, OAB, InstallShield — runs on the magnus extension built from the cabriolet crate 0.1.5; 25× faster bulk CAB extraction' },
   { title: 'Always Installs', description: 'No Rust toolchain needed: precompiled platform gems, or an automatic pure-Ruby fallback at install and at runtime' },
-  { title: 'Full Bidirectional', description: 'Complete read AND write support for all 7 formats' },
+  { title: 'Full Bidirectional', description: 'Complete read AND write for all seven bidirectional formats' },
   { title: 'CAB Archives', description: 'All compression types, multi-part, embedded search' },
+  { title: 'CAB Write Side in Rust', description: 'MSZIP, LZX and Quantum encoders byte-identical to the Ruby reference — plus validator, modifier, repairer/salvage and streaming APIs in the crate' },
   { title: 'CHM Help Files', description: 'Extract and create compiled HTML help files' },
   { title: 'HLP Support', description: 'Both QuickHelp (DOS) and WinHelp 3.x/4.x formats' },
+  { title: 'InstallShield Cabinets', description: 'InstallShield 5+ cabinet sets: header, volumes, split files, MSZIP/LZX chunks, MD5' },
   { title: 'OAB Address Books', description: 'Offline address books with incremental patches' },
   { title: 'libmspack Compatible', description: '73 parity tests, 100% compatible extraction' },
   { title: 'Comprehensive CLI', description: '30+ commands for all operations' },
 ]
 
 const formats = [
-  { name: 'CAB', fullName: 'Microsoft Cabinet', description: 'Software distribution, multi-part spanning' },
-  { name: 'CHM', fullName: 'Compiled HTML Help', description: 'Windows help files with LZX compression' },
-  { name: 'SZDD', fullName: 'Single-file LZSS', description: 'DOS utilities, .TX_ style compression' },
-  { name: 'KWAJ', fullName: 'Installation File', description: 'Microsoft setup packages' },
-  { name: 'HLP', fullName: 'Windows Help', description: 'QuickHelp (DOS) & WinHelp 3.x/4.x' },
-  { name: 'LIT', fullName: 'Microsoft Reader eBook', description: 'Non-DRM eBook format' },
-  { name: 'OAB', fullName: 'Offline Address Book', description: 'Outlook/Exchange address data' },
+  { name: 'CAB', variant: 'rw', fullName: 'Microsoft Cabinet', description: 'Software distribution, multi-part spanning' },
+  { name: 'CHM', variant: 'rw', fullName: 'Compiled HTML Help', description: 'Windows help files with LZX compression' },
+  { name: 'SZDD', variant: 'rw', fullName: 'Single-file LZSS', description: 'DOS utilities, .TX_ style compression' },
+  { name: 'KWAJ', variant: 'rw', fullName: 'Installation File', description: 'Microsoft setup packages' },
+  { name: 'HLP', variant: 'rw', fullName: 'Windows Help', description: 'QuickHelp (DOS) & WinHelp 3.x/4.x' },
+  { name: 'LIT', variant: 'rw', fullName: 'Microsoft Reader eBook', description: 'Non-DRM eBook format' },
+  { name: 'OAB', variant: 'rw', fullName: 'Offline Address Book', description: 'Outlook/Exchange address data' },
+  { name: 'InstallShield', variant: 'read', fullName: 'InstallShield 5+ Cabinet Set', description: 'data1.hdr header + data volumes, read and extracted' },
 ]
 
 const algorithms = [

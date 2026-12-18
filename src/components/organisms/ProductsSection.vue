@@ -8,7 +8,7 @@
         <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
           Four specialized libraries designed to handle all your compression needs,
           from common archives to Microsoft-specific formats to recursive extraction —
-          now with a pure Rust codec family for production-grade speed.
+          now with Rust engines inside every gem for production-grade speed.
         </p>
       </div>
 
@@ -29,7 +29,7 @@
         <ProductCard
           title="omnizip-rs"
           subtitle="Pure Rust Codecs"
-          description="31 pure Rust crates: codecs at reference parity (LZMA, ZSTD, Brotli, bzip2…) plus the full archive-container layer — ZIP, 7z, RAR, TAR, ISO, RPM — and ozip, one deterministic binary for them all."
+          description="32 pure Rust crates on crates.io: codecs at reference parity (LZMA, ZSTD, Brotli, bzip2…) plus the full archive-container layer — ZIP, 7z, RAR, TAR, ISO, RPM — and ozip, one deterministic binary for them all."
           emoji="🦀"
           accent-color="#b274e2"
           :formats="['LZMA', 'ZSTD', 'ZIP', '7z', 'RAR', 'TAR', 'ISO', 'RPM', 'ozip']"
@@ -41,10 +41,10 @@
         <ProductCard
           title="Cabriolet"
           subtitle="Microsoft Formats"
-          description="Specialized library for Microsoft cabinet and help formats. Complete bidirectional support for CAB, CHM, SZDD, KWAJ, HLP, LIT, and OAB. Exclusive Windows Help support."
+          description="Specialized library for Microsoft cabinet and help formats. Complete bidirectional support for CAB, CHM, SZDD, KWAJ, HLP, LIT, and OAB, plus InstallShield cabinet sets — every format reader on the Rust engine, pure-Ruby fallback."
           emoji="🚗"
           accent-color="#58bab7"
-          :formats="['CAB', 'CHM', 'SZDD', 'KWAJ', 'HLP', 'LIT', 'OAB']"
+          :formats="['CAB', 'CHM', 'SZDD', 'KWAJ', 'HLP', 'LIT', 'OAB', 'InstallShield']"
           :docs-link="config.docs.cabriolet"
           :github-link="config.github.cabriolet"
         />
@@ -53,7 +53,7 @@
         <ProductCard
           title="Excavate"
           subtitle="Recursive Extraction"
-          description="Unified extraction interface for nested archives. Extract archives within archives with a single command. Supports MSI, RPM, PKG, and all common formats. Built on Omnizip & Cabriolet."
+          description="Unified extraction interface for nested archives. Recursive extraction runs on the Rust engine, with pure Ruby as the fallback. Supports MSI, RPM, PKG, and all common formats. Built on Omnizip & Cabriolet."
           emoji="⛏️"
           accent-color="#f2a764"
           :formats="['ZIP', '7z', 'TAR', 'GZIP', 'XZ', 'CAB', 'MSI', 'RPM', 'PKG', 'CPIO']"
