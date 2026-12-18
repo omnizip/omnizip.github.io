@@ -14,9 +14,9 @@
             <span class="gradient-text">Every codec. Every format.</span> Pure Rust. Zero unsafe.
           </p>
           <p class="text-lg text-light-muted dark:text-dark-muted max-w-2xl mx-auto mb-10">
-            31 crates: the codec family ported line by line from the Ruby reference, plus a
-            full archive-container layer and <span class="font-mono text-base">ozip</span>, one
-            deterministic binary for them all &mdash; verified byte-identical against the Ruby
+            32 crates on crates.io: the codec family ported line by line from the Ruby reference,
+            plus the full archive-container layer and <span class="font-mono text-base">ozip</span>,
+            one deterministic binary for them all &mdash; verified byte-identical against the Ruby
             and the reference tools on every fixture, on every release.
           </p>
 
@@ -28,7 +28,7 @@
             <BaseButton as="a" :href="config.github.rust" target="_blank" rel="noopener" variant="primary" size="lg">
               View on GitHub
             </BaseButton>
-            <BaseButton as="a" href="/blog/2026-08-28-omnizip-rs-0-21" variant="secondary" size="lg">
+            <BaseButton as="a" href="/blog/2026-12-18-compression-benchmarks" variant="secondary" size="lg">
               What's new
             </BaseButton>
             <BaseButton as="a" :href="config.crates.index" target="_blank" rel="noopener" variant="ghost" size="lg">
@@ -94,9 +94,10 @@
             One crate per job
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
-            The 18 codec crates are on crates.io at v0.21.122, dual licensed
-            MIT OR Apache-2.0. The container layer and the CLI ship from the
-            repository. Add exactly what you need.
+            All 32 crates are on crates.io at v0.21.127 &mdash; codecs, containers,
+            checksums, crypto and the <span class="font-mono text-sm">omnizip-ffi</span> C ABI
+            &mdash; dual licensed MIT OR Apache-2.0. The <span class="font-mono text-sm">ozip</span>
+            CLI ships from the repository. Add exactly what you need.
           </p>
         </div>
 
@@ -216,12 +217,13 @@
         <div class="text-center mb-10">
           <span class="eyebrow">Measured, not promised</span>
           <h2 class="text-3xl sm:text-4xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
-            Benchmarks on enwik8
+            Calgary: parity with the reference tools
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
-            100 MB of English Wikipedia XML, single thread, best-of-N timing, measured with
-            <span class="font-mono text-sm">omnizip-bench</span>. Every case also asserts a
-            byte-identical double-encode and a clean round trip.
+            The 18-file Calgary corpus (3,251,493 bytes), compressed file by file with
+            <span class="font-mono text-sm">omnizip-bench</span> and the reference CLIs on the same
+            machine, single thread, release build. Every case also asserts a byte-identical
+            double-encode and a clean round trip.
           </p>
         </div>
 
@@ -231,28 +233,38 @@
               <tr>
                 <th scope="col" class="text-left">Codec</th>
                 <th scope="col" class="text-right">Level</th>
-                <th scope="col" class="text-right">Output</th>
-                <th scope="col" class="text-right">Ratio</th>
-                <th scope="col" class="text-right">Encode</th>
-                <th scope="col" class="text-right">Decode</th>
+                <th scope="col" class="text-right">omnizip-rs</th>
+                <th scope="col" class="text-right">Reference</th>
+                <th scope="col" class="text-right">Reference ratio</th>
+                <th scope="col" class="text-right">Delta</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="row in benchHighlights" :key="row.codec + row.level">
                 <td class="font-mono">{{ row.codec }}</td>
                 <td class="text-right font-mono">{{ row.level }}</td>
-                <td class="text-right font-mono">{{ row.output }}</td>
                 <td class="text-right font-mono">{{ row.ratio }}</td>
-                <td class="text-right font-mono">{{ row.encode }}</td>
-                <td class="text-right font-mono">{{ row.decode }}</td>
+                <td class="text-right font-mono">{{ row.reference }}</td>
+                <td class="text-right font-mono">{{ row.referenceRatio }}</td>
+                <td class="text-right font-mono">{{ row.delta }}</td>
               </tr>
             </tbody>
           </table>
         </div>
 
+        <p class="text-center text-sm text-light-muted dark:text-dark-muted mt-4">
+          Reference CLIs: xz 5.8.4 &middot; zstd 1.6.0 &middot; Apple gzip 428 &middot; bzip2 1.0.8 &middot; brotli 1.2.1.
+          Ratios and byte counts are exact; timings are directional.
+        </p>
+
         <p class="text-center mt-6">
-          <a href="/blog/2026-08-23-omnizip-rs-announcement" class="text-brand-primary font-medium hover:underline">
-            Full methodology, all codecs and the honest caveats &rarr;
+          <a href="/blog/2026-12-18-compression-benchmarks" class="text-brand-primary font-medium hover:underline">
+            The full Calgary table, the encoder speedups and the honest caveats &rarr;
+          </a>
+        </p>
+        <p class="text-center mt-2">
+          <a href="/blog/2026-08-23-omnizip-rs-announcement" class="text-sm text-light-muted dark:text-dark-muted hover:underline">
+            The enwik8 launch benchmarks (lzma/9 24.9%, zstd/16 222.8 MiB/s decode) &rarr;
           </a>
         </p>
       </div>
@@ -290,11 +302,11 @@ import FormatBadge from '../components/atoms/FormatBadge.vue'
 import config from '../config'
 
 const stats = [
-  { value: '31', label: 'crates in the workspace' },
-  { value: '0', label: 'unsafe blocks' },
+  { value: '32', label: 'crates on crates.io' },
+  { value: '0', label: 'unsafe blocks in the codec crates' },
   { value: '100%', label: 'deterministic encodes' },
-   { value: 'v0.21.122', label: 'live on crates.io' },
-  { value: '137k+', label: 'crate downloads' },
+  { value: 'v0.21.127', label: 'live on crates.io' },
+  { value: '565k+', label: 'crate downloads' },
   { value: 'MIT/Apache', label: 'dual licensed' },
 ]
 
@@ -370,13 +382,15 @@ const crateGroups = [
     crates: [
       { name: 'omnizip-codecs', description: 'The shared Codec trait, CodecRegistry, CompressionLevel and error types.', formats: ['trait'] },
       { name: 'omnizip-filters', description: 'BCJ executable-code filters (x86, ARM, ARM64, PPC, SPARC, IA-64) and delta.', formats: ['BCJ', 'delta'] },
+      { name: 'omnizip-checksum', description: 'CRC-32, CRC-64-XZ and CRC-64-ECMA checksums behind one registry.', formats: ['CRC32', 'CRC64'] },
+      { name: 'omnizip-ffi', description: 'The stable C ABI cdylib the Ruby gem rides — codecs, whole-archive reads, MSI install paths.', formats: ['C ABI', 'cdylib'] },
     ],
   },
 ]
 
 const architecturePoints = [
   {
-    title: 'Codec trait, 18 implementations',
+    title: 'Codec trait, one contract',
     description: 'compress(level) covers the 90% case; compress_with_options(...) exposes per-codec tunables with real types, no type-erased &dyn Any escape hatch.',
   },
   {
@@ -397,8 +411,8 @@ const architecturePoints = [
 const guarantees = [
   {
     icon: '🛡️',
-    title: 'No unsafe, anywhere',
-    description: '#![forbid(unsafe_code)] is workspace-wide — not a lint to be silenced, a hard error. Memory safety is not a per-crate decision.',
+    title: 'No unsafe in the codecs',
+    description: '#![forbid(unsafe_code)] is workspace-wide — not a lint to be silenced, a hard error. The one exception is the C ABI shim in omnizip-ffi, which keeps its own #![deny(unsafe_code)] and documents the SAFETY contract of every entry point.',
     code: '#![forbid(unsafe_code)]',
   },
   {
@@ -416,13 +430,11 @@ const guarantees = [
 ]
 
 const benchHighlights = [
-  { codec: 'lzma (xz)', level: '9', output: '24.9 MB', ratio: '24.9%', encode: '1.2 MiB/s', decode: '67.0 MiB/s' },
-  { codec: 'zstd', level: '22', output: '25.3 MB', ratio: '25.3%', encode: '0.7 MiB/s', decode: '171.7 MiB/s' },
-  { codec: 'lzma (xz)', level: '6', output: '26.7 MB', ratio: '26.7%', encode: '5.9 MiB/s', decode: '61.0 MiB/s' },
-  { codec: 'zstd', level: '19', output: '27.0 MB', ratio: '27.0%', encode: '0.7 MiB/s', decode: '134.9 MiB/s' },
-  { codec: 'zstd', level: '16', output: '28.2 MB', ratio: '28.2%', encode: '1.8 MiB/s', decode: '222.8 MiB/s' },
-  { codec: 'bzip2', level: '9', output: '31.5 MB', ratio: '31.5%', encode: '0.9 MiB/s', decode: '1.5 MiB/s' },
-  { codec: 'lz4', level: '12', output: '53.0 MB', ratio: '53.0%', encode: '73.1 MiB/s', decode: '145.0 MiB/s' },
+  { codec: 'lzma (xz)', level: '9', ratio: '0.2726', reference: 'xz -9e', referenceRatio: '0.2718', delta: '+0.3%' },
+  { codec: 'zstd', level: '19', ratio: '0.2834', reference: 'zstd -19', referenceRatio: '0.2833', delta: '+0.04%' },
+  { codec: 'bzip2', level: '9', ratio: '0.2665', reference: 'bzip2 -9', referenceRatio: '0.2665', delta: '+81 B' },
+  { codec: 'deflate', level: '9', ratio: '0.3258', reference: 'gzip -9', referenceRatio: '0.3260', delta: '−0.07%' },
+  { codec: 'brotli', level: '9', ratio: '0.2953', reference: 'brotli -q 9', referenceRatio: '0.2954', delta: '−0.02%' },
 ]
 
 const ozipPoints = [
@@ -432,7 +444,7 @@ const ozipPoints = [
   },
   {
     title: 'Archives, auto-detected',
-    description: 'c / x / t / l over tar (and every compressed tar), ZIP, cpio, 7z, RPM, RAR5 — plus RAR4 and XAR read. Format by extension or -f.',
+    description: 'c / x / t / l / verify / convert / metadata over tar (and every compressed tar), ZIP, cpio, 7z, RPM, ISO, RAR5 — plus RAR4 and XAR read. Format by extension or -f.',
   },
   {
     title: 'Deterministic by default',
@@ -440,7 +452,11 @@ const ozipPoints = [
   },
   {
     title: 'Passwords and volumes',
-    description: '-p for 7z encrypted streams/headers and RAR4/RAR5, --volume to split 7z output into parts.',
+    description: '-p for 7z encrypted streams/headers and RAR4/RAR5, --volume to split 7z output into parts, --threads for byte-identical parallel ZIP.',
+  },
+  {
+    title: 'Recover and repair',
+    description: 'PAR2 parity sets (create / verify / repair), RAR repair audit, structural archive verification, named compression profiles.',
   },
 ]
 

@@ -129,7 +129,7 @@ const rubyItems = [
 ]
 
 const rustItems = [
-  { label: 'omnizip-rs', href: '/rust', hint: '18 pure Rust codec crates' },
+  { label: 'omnizip-rs', href: '/rust', hint: '32 pure Rust crates on crates.io' },
   { divider: true },
   { label: 'Crates on crates.io', href: config.crates.index, external: true },
   { label: 'API docs on docs.rs', href: config.docsrs.codecs, external: true },

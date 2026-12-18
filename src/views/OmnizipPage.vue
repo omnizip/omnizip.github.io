@@ -10,8 +10,9 @@
           </h1>
           <p class="text-lg text-light-muted dark:text-dark-muted">
             Comprehensive compression library for Ruby — pure Ruby at the core, with the
-            Rust engine (omnizip-rs) accelerating codecs and whole-archive reads through the
-            same API. Supports more formats than libarchive, libmspack, 7-zip, and xz combined.
+            Rust engine (omnizip-rs) accelerating codecs, whole-archive reads and format-reader
+            extraction through the same API. Supports more formats than libarchive, libmspack,
+            7-zip, and xz combined.
           </p>
         </div>
         <div class="sig-wall" aria-label="File signature magic numbers of supported formats">
@@ -35,8 +36,8 @@
           <div class="stat-label">Archive Formats</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">8 + 18</div>
-          <div class="stat-label">Algorithms (Ruby core + Rust engine)</div>
+          <div class="stat-value">8 + 16</div>
+          <div class="stat-label">Algorithms (Ruby core + Rust codec crates)</div>
         </div>
         <div class="stat-card">
           <div class="stat-value">3800+</div>
@@ -169,7 +170,8 @@ import config from '../config'
 
 const features = [
   { title: 'Pure Ruby', description: 'No native dependencies. Works on MRI, JRuby, TruffleRuby' },
-  { title: 'Prebuilt Rust Engine', description: 'Platform gems ship the omnizip-rs cdylib — acceleration with zero compilation; OMNIZIP_NO_RUST=1 forces pure Ruby' },
+  { title: 'Prebuilt Rust Engine', description: 'Platform gems ship the omnizip-rs cdylib — codecs, whole-archive reads, format-reader extraction and MSI install paths run on Rust with zero compilation; OMNIZIP_NO_RUST=1 forces pure Ruby' },
+  { title: 'Rust Archive Tier', description: 'Format-reader extraction — ZIP, 7z, TAR, cpio, ISO, XAR, RAR — routes through the cdylib archive tier (ozip_arch_read_entry), with the pure-Ruby readers as the fallback' },
   { title: '7-Zip Format', description: 'Full read/write with solid compression, multi-volume' },
   { title: 'XZ Format', description: 'Complete LZMA2 support with XZ Utils compatibility' },
   { title: 'RAR Support', description: 'RAR4 read all/write some, RAR5 full read/write' },

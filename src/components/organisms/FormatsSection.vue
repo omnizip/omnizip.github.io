@@ -167,7 +167,7 @@ const compressionAlgos = [
   'LZMA', 'LZMA2', 'BZip2', 'PPMd7', 'PPMd8', 'Deflate', 'Deflate64', 'Zstandard',
 ]
 
-// Microsoft formats (Cabriolet) - all bidirectional
+// Microsoft formats (Cabriolet) - seven bidirectional, InstallShield read
 const msFormats = [
   { name: 'CAB', variant: 'rw', tooltip: 'Read & Write - All compression types' },
   { name: 'CHM', variant: 'rw', tooltip: 'Read & Write - Compiled HTML Help' },
@@ -176,6 +176,7 @@ const msFormats = [
   { name: 'HLP', variant: 'rw', tooltip: 'Read & Write - QuickHelp & WinHelp' },
   { name: 'LIT', variant: 'rw', tooltip: 'Read & Write - Non-DRM eBooks' },
   { name: 'OAB', variant: 'rw', tooltip: 'Read & Write - Incremental patches' },
+  { name: 'InstallShield', variant: 'read', tooltip: 'Read - InstallShield 5+ cabinet sets' },
 ]
 
 // Preprocessing filters
@@ -213,12 +214,20 @@ const rustCodecs = [
   { name: 'omnizip-blosc', tooltip: 'BLOSC2 shuffle container' },
   { name: 'omnizip-codecs', tooltip: 'Shared Codec trait + registry' },
   { name: 'omnizip-filters', tooltip: 'BCJ + delta filters' },
+  { name: 'omnizip-checksum', tooltip: 'CRC-32 / CRC-64 registry' },
+  { name: 'omnizip-crypto', tooltip: 'AES, SHA-2, HMAC, PBKDF2, BLAKE2sp' },
   { name: 'omnizip-archive-core', tooltip: 'Archive traits + format sniffing' },
   { name: 'omnizip-zip', tooltip: 'ZIP + ZIP64' },
+  { name: 'omnizip-tar', tooltip: 'TAR with POSIX/pax' },
   { name: 'omnizip-sevenzip', tooltip: '7z solid + AES' },
   { name: 'omnizip-rar', tooltip: 'RAR5 rw / RAR4 read' },
   { name: 'omnizip-iso', tooltip: 'ISO 9660 RR + Joliet' },
+  { name: 'omnizip-xar', tooltip: 'XAR with XML TOC' },
+  { name: 'omnizip-cpio', tooltip: 'cpio newc / CRC' },
   { name: 'omnizip-rpm', tooltip: 'RPM read/write' },
+  { name: 'omnizip-par2', tooltip: 'PAR2 Reed-Solomon parity' },
+  { name: 'omnizip-ole', tooltip: 'OLE compound documents' },
+  { name: 'omnizip-ffi', tooltip: 'C ABI cdylib for the Ruby gem' },
   { name: 'ozip', tooltip: 'The CLI: every codec, every format' },
 ]
 </script>

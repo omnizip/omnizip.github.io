@@ -4,14 +4,14 @@
       <!-- Header -->
       <div class="grid grid-cols-1 lg:grid-cols-[1.15fr,1fr] items-center gap-10 mb-12">
         <div>
-          <span class="eyebrow">Pure Ruby · Recursive extraction</span>
+          <span class="eyebrow">Ruby + Rust engine · Recursive extraction</span>
           <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
             Excavate
           </h1>
           <p class="text-lg text-light-muted dark:text-dark-muted">
             Unified extraction for nested archives. Born in the Fontist project,
-            now part of the Omnizip suite — with a Rust engine inside the gem for
-            the heavy formats, and pure Ruby as the universal fallback.
+            now part of the Omnizip suite — with native recursive extraction in
+            the Rust engine inside the gem, and pure Ruby as the universal fallback.
           </p>
         </div>
         <div class="nest-chain" aria-label="The ZIP signature nested three levels deep — recursion is the product">
@@ -37,8 +37,8 @@
           <div class="stat-label">Archive Formats</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">100%</div>
-          <div class="stat-label">Pure Ruby</div>
+          <div class="stat-value">Ruby + Rust</div>
+          <div class="stat-label">Engine + pure-Ruby fallback</div>
         </div>
         <div class="stat-card">
           <div class="stat-value">∞</div>
@@ -46,7 +46,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-value">0</div>
-          <div class="stat-label">Compiled Dependencies</div>
+          <div class="stat-label">Install-time compiler required</div>
         </div>
       </div>
 
@@ -150,7 +150,7 @@ const features = [
   { title: 'Unified Interface', description: 'One Archive class across every format; no format-specific handlers in your code' },
   { title: 'Selective Extraction', description: 'Take exactly what you need by file list, glob filter, or predicate' },
   { title: 'SFX Detection', description: 'Self-extracting CAB and 7-Zip executables recognized and unpacked' },
-  { title: 'Rust Engine In-Gem', description: 'Engine-covered formats extract at native speed; anything the engine cannot parse falls back to the Ruby extractors automatically' },
+  { title: 'Rust Engine In-Gem', description: 'Native recursive extraction — extract_recursive from excavate-rs 0.1.1 — walks the nested tree in one engine pass; anything the engine cannot parse falls back to the Ruby extractors automatically' },
   { title: 'Runs Everywhere', description: 'Precompiled platform gems or pure Ruby — MRI, JRuby, TruffleRuby, every OS' },
   { title: 'Command Line', description: 'A CLI for when you just want the files out' },
 ]

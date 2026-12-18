@@ -77,14 +77,14 @@ const ROUTES = [
     path: '/ruby/cabriolet',
     markers: [
       'Ruby + Rust engine · Microsoft formats',
-      'Microsoft compression formats for Ruby, with the CAB read path running on a',
-      'Supported Formats (All Bidirectional)',
+      'Microsoft compression formats for Ruby, with every format reader running on a',
+      'Seven formats are complete read/write; InstallShield cabinet sets are read and extracted.',
     ],
   },
   {
     path: '/ruby/excavate',
     markers: [
-      'Pure Ruby · Recursive extraction',
+      'Ruby + Rust engine · Recursive extraction',
       'Unified extraction for nested archives.',
       'the same signature, all the way down',
     ],
@@ -104,7 +104,7 @@ const ROUTES = [
       'Announcements, benchmark write-ups, and format deep-dives from the team',
     ],
   },
-  // The 6 blog posts — title + body strings from src/content/blog/*.md
+  // The blog posts — title + body strings from src/content/blog/*.md
   {
     path: '/blog/2025-12-24-omnizip-introduction',
     markers: [
@@ -151,6 +151,38 @@ const ROUTES = [
       'omnizip-rs 0.21 — the container layer, ozip, and the parity march',
       'What happened since the launch',
       'This post covers everything since',
+    ],
+  },
+  {
+    path: '/blog/2026-12-12-rust-accelerated-gems',
+    markers: [
+      'Every gem now carries a Rust engine',
+      'The architecture',
+      'The release train',
+    ],
+  },
+  {
+    path: '/blog/2026-12-18-full-rust-parity',
+    markers: [
+      'Full Rust parity — every reader in the Omnizip suite now runs on the Rust engine',
+      'Cabriolet 0.3.9: all eight format readers on cabriolet 0.1.5',
+      'The fallback is the contract',
+    ],
+  },
+  {
+    path: '/blog/2026-12-18-compression-benchmarks',
+    markers: [
+      'Calgary against the reference tools',
+      '1,059,219',
+      'Honest caveats',
+    ],
+  },
+  {
+    path: '/blog/2026-12-18-magnus-seam-and-flac-fix',
+    markers: [
+      'The magnus seam',
+      'The FLAC bug that proved the gate',
+      'Errors are the seam',
     ],
   },
 ]
