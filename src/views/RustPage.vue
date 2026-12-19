@@ -94,7 +94,7 @@
             One crate per job
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
-            All 32 crates are on crates.io at v0.21.129 &mdash; codecs, containers,
+            All 32 crates are on crates.io at v0.21.132 &mdash; codecs, containers,
             checksums, crypto and the <span class="font-mono text-sm">omnizip-ffi</span> C ABI
             &mdash; dual licensed MIT OR Apache-2.0. The <span class="font-mono text-sm">ozip</span>
             CLI ships from the repository. Add exactly what you need.
@@ -305,7 +305,7 @@ const stats = [
   { value: '32', label: 'crates on crates.io' },
   { value: '0', label: 'unsafe blocks in the codec crates' },
   { value: '100%', label: 'deterministic encodes' },
-  { value: 'v0.21.129', label: 'live on crates.io' },
+  { value: 'v0.21.132', label: 'live on crates.io' },
   { value: '565k+', label: 'crate downloads' },
   { value: 'MIT/Apache', label: 'dual licensed' },
 ]
