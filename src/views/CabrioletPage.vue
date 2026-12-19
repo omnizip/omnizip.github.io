@@ -92,10 +92,10 @@
           The Rust crate
         </h2>
         <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
-          <span class="font-mono">cabriolet</span> 0.1.5 is on crates.io: the complete
+          <span class="font-mono">cabriolet</span> 0.1.6 is on crates.io: the complete
           read/write port — CAB writer with MSZIP, LZX and Quantum encoders byte-identical
-          to the Ruby reference, CHM/LIT/HLP/InstallShield readers, SZDD/KWAJ/OAB, validator,
-          modifier, repairer/salvage and a streaming API — with Python and WASM bindings.
+          to the Ruby reference, CHM/HLP/LIT readers and writers, InstallShield, SZDD/KWAJ/OAB,
+          validator, modifier, repairer/salvage and a streaming API — with Python and WASM bindings.
         </p>
       </div>
 
