@@ -258,7 +258,12 @@
         </p>
 
         <p class="text-center mt-6">
-          <a href="/blog/2026-12-18-compression-benchmarks" class="text-brand-primary font-medium hover:underline">
+          <a href="/blog/2026-12-19-sota-parity" class="text-brand-primary font-medium hover:underline">
+            Reference-tool parity: the last gaps close (2026-12-19) &rarr;
+          </a>
+        </p>
+        <p class="text-center mt-2">
+          <a href="/blog/2026-12-18-compression-benchmarks" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
             The full Calgary table, the encoder speedups and the honest caveats &rarr;
           </a>
         </p>
@@ -434,7 +439,8 @@ const benchHighlights = [
   { codec: 'zstd', level: '19', ratio: '0.2834', reference: 'zstd -19', referenceRatio: '0.2833', delta: '+0.04%' },
   { codec: 'bzip2', level: '9', ratio: '0.2665', reference: 'bzip2 -9', referenceRatio: '0.2665', delta: '+81 B' },
   { codec: 'deflate', level: '9', ratio: '0.3258', reference: 'gzip -9', referenceRatio: '0.3260', delta: '−0.07%' },
-  { codec: 'brotli', level: '9', ratio: '0.2953', reference: 'brotli -q 9', referenceRatio: '0.2954', delta: '−0.02%' },
+  { codec: 'brotli', level: '9', ratio: '0.2943', reference: 'brotli -q 9', referenceRatio: '0.2954', delta: '−0.37%' },
+  { codec: 'brotli', level: '11', ratio: '0.2635', reference: 'brotli -q 11', referenceRatio: '0.2635', delta: '+0.03%' },
 ]
 
 const ozipPoints = [
