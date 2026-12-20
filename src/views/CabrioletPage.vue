@@ -14,6 +14,11 @@
             the engine cannot run. Complete bidirectional support for seven formats, plus
             InstallShield cabinet sets.
           </p>
+          <p class="mt-3 text-sm text-light-muted dark:text-dark-muted">
+            Now bundled in the <a href="/ruby/omnizip" class="text-accent-teal hover:underline">omnizip</a>
+            gem and Rust workspace: install with <code class="font-mono">gem install omnizip</code>
+            and use <code class="font-mono">Cabriolet</code> / <code class="font-mono">Omnizip::Cabriolet</code>.
+          </p>
         </div>
         <div class="sig-wall" aria-label="ASCII magic numbers of Microsoft compression formats">
           <MagicPlate label="CAB" accent="teal" :tokens="['MSCF']" />

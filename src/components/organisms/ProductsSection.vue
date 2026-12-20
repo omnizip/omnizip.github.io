@@ -69,7 +69,7 @@
           description="One abi3 wheel package: omnizip.cabriolet for Microsoft container formats and omnizip.excavate for nested-archive extraction. Precompiled for twelve targets across Linux, macOS and Windows."
           emoji="🐍"
           accent-color="#3776ab"
-          :formats="['CAB', 'CHM', 'HLP', 'LIT', 'ZIP', '7z', 'TAR', 'RPM', 'WASM']"
+          :formats="['CAB', 'CHM', 'HLP', 'LIT', 'ZIP', '7z', 'TAR', 'RPM', 'CPIO']"
           :docs-link="config.docs.python"
           :github-link="config.github.python"
         />

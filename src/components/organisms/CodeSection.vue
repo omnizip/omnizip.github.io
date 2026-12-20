@@ -100,10 +100,10 @@ assert_eq!(
 );`,
 
   cabriolet: `# Install the gem
-gem install cabriolet
+gem install omnizip
 
 # Read a CAB file
-require 'cabriolet'
+require 'omnizip'
 
 cab = Cabriolet::Cabinet.open('example.cab')
 cab.files.each do |file|
@@ -122,10 +122,10 @@ oab = Cabriolet::Oab.open('offline.oab')
 oab.extract_all('/output/directory/')`,
 
   excavate: `# Install the gem
-gem install excavate
+gem install omnizip
 
 # Extract an archive
-require 'excavate'
+require 'omnizip'
 
 Excavate::Archive.new('package.zip').extract
 

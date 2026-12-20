@@ -13,6 +13,11 @@
             now part of the Omnizip suite — with native recursive extraction in
             the Rust engine inside the gem, and pure Ruby as the universal fallback.
           </p>
+          <p class="mt-3 text-sm text-light-muted dark:text-dark-muted">
+            Now bundled in the <a href="/ruby/omnizip" class="text-accent-teal hover:underline">omnizip</a>
+            gem and Rust workspace: install with <code class="font-mono">gem install omnizip</code>
+            and use <code class="font-mono">Excavate</code> / <code class="font-mono">Omnizip::Excavate</code>.
+          </p>
         </div>
         <div class="nest-chain" aria-label="The ZIP signature nested three levels deep — recursion is the product">
           <div class="nest-level">
