@@ -7,7 +7,7 @@ export const config = {
   docs: {
     omnizip: 'https://www.omnizip.org/ruby/omnizip',
     cabriolet: 'https://www.omnizip.org/ruby/cabriolet',
-    excavate: 'https://omnizip.github.io/excavate',
+    excavate: 'https://www.omnizip.org/ruby/excavate',
     rust: 'https://github.com/omnizip/omnizip-rs',
     python: 'https://github.com/omnizip/omnizip-py#readme',
     ts: 'https://github.com/omnizip/omnizip-ts#readme',
