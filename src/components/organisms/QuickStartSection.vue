@@ -24,6 +24,10 @@
             Or add to your Gemfile:
             <code class="text-xs">gem 'omnizip'</code>
           </p>
+          <p class="mt-2 text-xs text-light-muted dark:text-dark-muted">
+            Also precompiled for Python (<code class="text-xs">pip install omnizip</code>)
+            and TypeScript/JavaScript (<code class="text-xs">npm install omnizip</code>).
+          </p>
         </div>
 
         <!-- Step 2 -->

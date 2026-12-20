@@ -7,8 +7,10 @@ export const config = {
   docs: {
     omnizip: 'https://www.omnizip.org/ruby/omnizip',
     cabriolet: 'https://www.omnizip.org/ruby/cabriolet',
-    excavate: 'https://omnizip.github.io/excavate',
+    excavate: 'https://www.omnizip.org/ruby/excavate',
     rust: 'https://github.com/omnizip/omnizip-rs',
+    python: 'https://github.com/omnizip/omnizip-py#readme',
+    ts: 'https://github.com/omnizip/omnizip-ts#readme',
   },
 
   // Internal site routes
@@ -23,6 +25,8 @@ export const config = {
     cabriolet: 'https://github.com/omnizip/cabriolet',
     excavate: 'https://github.com/omnizip/excavate',
     rust: 'https://github.com/omnizip/omnizip-rs',
+    python: 'https://github.com/omnizip/omnizip-py',
+    ts: 'https://github.com/omnizip/omnizip-ts',
     organization: 'https://github.com/omnizip',
   },
 
@@ -31,6 +35,12 @@ export const config = {
     omnizip: 'https://rubygems.org/gems/omnizip',
     cabriolet: 'https://rubygems.org/gems/cabriolet',
     excavate: 'https://rubygems.org/gems/excavate',
+  },
+
+  // Package registries (unified packages)
+  packages: {
+    pypi: 'https://pypi.org/project/omnizip/',
+    npm: 'https://www.npmjs.com/package/omnizip',
   },
 
   // crates.io

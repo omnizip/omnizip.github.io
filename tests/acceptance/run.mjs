@@ -185,6 +185,14 @@ const ROUTES = [
       'Errors are the seam',
     ],
   },
+  {
+    path: '/blog/2026-12-20-one-omnizip',
+    markers: [
+      'One omnizip, one repository per language',
+      'The short version',
+      'One engine, four bindings',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths that must resolve to their /ruby/* target.
