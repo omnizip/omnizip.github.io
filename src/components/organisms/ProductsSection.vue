@@ -13,12 +13,12 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         <!-- Omnizip -->
         <ProductCard
           title="Omnizip"
-          subtitle="Ruby — The Complete Solution"
-          description="One gem with everything: 15+ archive formats, 7z, ZIP, RAR4/5, TAR, ISO, XAR, RPM, OLE, XZ, GZIP, BZIP2, CPIO, PAR2 — plus the former Cabriolet and Excavate libraries bundled under ::Cabriolet and ::Excavate."
+          subtitle="Ruby — one gem, one namespace"
+          description="One gem with everything: 15+ archive formats, 7z, ZIP, RAR4/5, TAR, ISO, XAR, RPM, OLE, XZ, GZIP, BZIP2, CPIO, PAR2 — Microsoft formats via Omnizip::Formats and nested extraction via Omnizip::Extraction, all backed by the in-gem Rust engine."
           emoji="📦"
           accent-color="#c5505c"
           :formats="['7z', 'ZIP', 'RAR4', 'RAR5', 'TAR', 'ISO', 'XAR', 'RPM', 'OLE', 'XZ', 'GZIP', 'BZIP2']"
@@ -29,8 +29,8 @@
         <!-- omnizip-rs -->
         <ProductCard
           title="omnizip-rs"
-          subtitle="Rust — One Workspace"
-          description="The single Rust workspace: 32 codec/container crates at reference parity (LZMA, ZSTD, Brotli, bzip2…) plus cabriolet, excavate-rs, the ozip CLI and the omnizip-ffi C ABI. Every binding in every language rides this engine."
+          subtitle="Rust — one crate, 33 modules"
+          description="One crate on crates.io: every codec, container, Microsoft format (omnizip::microsoft) and nested extraction (omnizip::nested) behind Cargo features — default all, or trim with default-features = false. Plus the ozip CLI and omnizip-ffi cdylib."
           emoji="🦀"
           accent-color="#b274e2"
           :formats="['LZMA', 'ZSTD', 'ZIP', '7z', 'RAR', 'CAB', 'CHM', 'TAR', 'ISO', 'RPM', 'ozip']"
@@ -38,35 +38,11 @@
           :github-link="config.github.rust"
         />
 
-        <!-- Cabriolet -->
-        <ProductCard
-          title="Cabriolet"
-          subtitle="Microsoft Formats"
-          description="Now bundled in the omnizip gem and workspace: Microsoft cabinet and help formats with complete read/write support for CAB, CHM, SZDD, KWAJ, HLP, LIT and OAB, plus InstallShield cabinet sets — every reader on the Rust engine."
-          emoji="🚗"
-          accent-color="#58bab7"
-          :formats="['CAB', 'CHM', 'SZDD', 'KWAJ', 'HLP', 'LIT', 'OAB', 'InstallShield']"
-          :docs-link="config.docs.cabriolet"
-          :github-link="config.github.cabriolet"
-        />
-
-        <!-- Excavate -->
-        <ProductCard
-          title="Excavate"
-          subtitle="Recursive Extraction"
-          description="Now bundled in the omnizip gem and workspace: unified extraction for nested archives. Recursive extraction runs on the Rust engine, with pure Ruby as the fallback. Supports MSI, RPM, PKG, and all common formats."
-          emoji="⛏️"
-          accent-color="#f2a764"
-          :formats="['ZIP', '7z', 'TAR', 'GZIP', 'XZ', 'CAB', 'MSI', 'RPM', 'PKG', 'CPIO']"
-          :docs-link="config.docs.excavate"
-          :github-link="config.github.excavate"
-        />
-
         <!-- Python -->
         <ProductCard
           title="Omnizip for Python"
           subtitle="Wheels — No Compiler Needed"
-          description="One abi3 wheel package: omnizip.cabriolet for Microsoft container formats and omnizip.excavate for nested-archive extraction. Precompiled for twelve targets across Linux, macOS and Windows."
+          description="One abi3 wheel package: omnizip.microsoft for Microsoft container formats and omnizip.nested for nested-archive extraction. Precompiled for twelve targets across Linux, macOS and Windows."
           emoji="🐍"
           accent-color="#3776ab"
           :formats="['CAB', 'CHM', 'HLP', 'LIT', 'ZIP', '7z', 'TAR', 'RPM', 'CPIO']"
@@ -78,7 +54,7 @@
         <ProductCard
           title="Omnizip for TypeScript"
           subtitle="WebAssembly — Browser & Node"
-          description="One npm package with subpath entry points omnizip/cabriolet and omnizip/excavate, compiled from the same Rust engine to WebAssembly. No native build step for browsers or Node."
+          description="One npm package with a single entry point — codecs, archive containers, Microsoft formats and nested extraction, compiled from the same Rust engine to WebAssembly. No native build step for browsers or Node."
           emoji="🟨"
           accent-color="#f7df1e"
           :formats="['CAB', 'CHM', 'HLP', 'LIT', 'ZIP', '7z', 'TAR', 'WASM']"

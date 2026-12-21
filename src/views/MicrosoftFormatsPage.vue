@@ -4,9 +4,9 @@
       <!-- Header -->
       <div class="grid grid-cols-1 lg:grid-cols-[1.15fr,1fr] items-center gap-10 mb-12">
         <div>
-          <span class="eyebrow">Ruby + Rust engine · Microsoft formats</span>
+          <span class="eyebrow">Ruby + Rust engine · Omnizip::Formats</span>
           <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
-            Cabriolet
+            Microsoft formats
           </h1>
           <p class="text-lg text-light-muted dark:text-dark-muted">
             Microsoft compression formats for Ruby, with every format reader running on a
@@ -15,9 +15,10 @@
             InstallShield cabinet sets.
           </p>
           <p class="mt-3 text-sm text-light-muted dark:text-dark-muted">
-            Now bundled in the <a href="/ruby/omnizip" class="text-accent-teal hover:underline">omnizip</a>
-            gem and Rust workspace: install with <code class="font-mono">gem install omnizip</code>
-            and use <code class="font-mono">Cabriolet</code> / <code class="font-mono">Omnizip::Cabriolet</code>.
+            Part of the <a href="/ruby/omnizip" class="text-accent-teal hover:underline">omnizip</a>
+            gem and Rust engine: install with <code class="font-mono">gem install omnizip</code>
+            and use <code class="font-mono">Omnizip::Formats</code> — CAB, CHM, HLP, LIT, KWAJ,
+            SZDD, OAB and InstallShield.
           </p>
         </div>
         <div class="sig-wall" aria-label="ASCII magic numbers of Microsoft compression formats">
@@ -39,8 +40,8 @@
           <div class="stat-label">Compression Algorithms</div>
         </div>
         <div class="stat-card" style="--accent: #58bab7;">
-          <div class="stat-value">1717</div>
-          <div class="stat-label">Tests (100% pass)</div>
+          <div class="stat-value">0</div>
+          <div class="stat-label">Install-time compiler required</div>
         </div>
         <div class="stat-card" style="--accent: #58bab7;">
           <div class="stat-value">8/8</div>
@@ -94,13 +95,15 @@
       <!-- Rust crate -->
       <div class="glass-card p-6 mb-16">
         <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">
-          The Rust crate
+          In the Rust engine
         </h2>
         <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
-          <span class="font-mono">cabriolet</span> 0.1.6 is on crates.io: the complete
-          read/write port — CAB writer with MSZIP, LZX and Quantum encoders byte-identical
-          to the Ruby reference, CHM/HLP/LIT readers and writers, InstallShield, SZDD/KWAJ/OAB,
-          validator, modifier, repairer/salvage and a streaming API — with Python and WASM bindings.
+          <span class="font-mono">omnizip::microsoft</span> — the Microsoft-formats module of the
+          <span class="font-mono">omnizip</span> crate (Cargo feature <span class="font-mono">microsoft</span>):
+          the complete read/write port — CAB writer with MSZIP, LZX and Quantum encoders
+          byte-identical to the Ruby reference, CHM/HLP/LIT readers and writers, InstallShield,
+          SZDD/KWAJ/OAB, validator, modifier, repairer/salvage and a streaming API — shared with
+          the Python and TypeScript bindings.
         </p>
       </div>
 
@@ -125,7 +128,7 @@
           Usage Examples
         </h2>
         <!-- The usage example hydrates as a CodeBlock island (client:visible)
-             passed in by src/pages/ruby/cabriolet.astro. -->
+             passed in by src/pages/ruby/formats.astro. -->
         <slot name="code" />
       </div>
 
@@ -133,7 +136,7 @@
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <BaseButton
           as="a"
-          :href="config.docs.cabriolet"
+          :href="config.docs.omnizip"
           variant="primary"
           size="lg"
         >
@@ -141,7 +144,7 @@
         </BaseButton>
         <BaseButton
           as="a"
-          :href="config.github.cabriolet"
+          :href="config.github.omnizip"
           target="_blank"
           rel="noopener"
           variant="secondary"
@@ -161,7 +164,7 @@ import MagicPlate from '../components/molecules/MagicPlate.vue'
 import config from '../config'
 
 const features = [
-  { title: 'Rust Engine In-Gem', description: 'Every format reader — CAB, CHM, HLP, LIT, SZDD, KWAJ, OAB, InstallShield — runs on the magnus extension built from the cabriolet crate 0.1.5; 25× faster bulk CAB extraction' },
+  { title: 'Rust Engine In-Gem', description: 'Every format reader — CAB, CHM, HLP, LIT, SZDD, KWAJ, OAB, InstallShield — runs on the magnus extension built from the omnizip crate\'s microsoft module; 25× faster bulk CAB extraction' },
   { title: 'Always Installs', description: 'No Rust toolchain needed: precompiled platform gems, or an automatic pure-Ruby fallback at install and at runtime' },
   { title: 'Full Bidirectional', description: 'Complete read AND write for all seven bidirectional formats' },
   { title: 'CAB Archives', description: 'All compression types, multi-part, embedded search' },

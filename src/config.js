@@ -6,8 +6,6 @@ export const config = {
   // Documentation URLs
   docs: {
     omnizip: 'https://www.omnizip.org/ruby/omnizip',
-    cabriolet: 'https://www.omnizip.org/ruby/cabriolet',
-    excavate: 'https://www.omnizip.org/ruby/excavate',
     rust: 'https://github.com/omnizip/omnizip-rs',
     python: 'https://github.com/omnizip/omnizip-py#readme',
     ts: 'https://github.com/omnizip/omnizip-ts#readme',
@@ -22,8 +20,6 @@ export const config = {
   // GitHub URLs
   github: {
     omnizip: 'https://github.com/omnizip/omnizip',
-    cabriolet: 'https://github.com/omnizip/cabriolet',
-    excavate: 'https://github.com/omnizip/excavate',
     rust: 'https://github.com/omnizip/omnizip-rs',
     python: 'https://github.com/omnizip/omnizip-py',
     ts: 'https://github.com/omnizip/omnizip-ts',
@@ -33,8 +29,6 @@ export const config = {
   // RubyGems
   rubygems: {
     omnizip: 'https://rubygems.org/gems/omnizip',
-    cabriolet: 'https://rubygems.org/gems/cabriolet',
-    excavate: 'https://rubygems.org/gems/excavate',
   },
 
   // Package registries (unified packages)
@@ -45,18 +39,13 @@ export const config = {
 
   // crates.io
   crates: {
-    index: 'https://crates.io/search?q=omnizip',
-    lzma: 'https://crates.io/crates/omnizip-lzma',
-    zstd: 'https://crates.io/crates/omnizip-zstd',
-    brotli: 'https://crates.io/crates/omnizip-brotli',
-    codecs: 'https://crates.io/crates/omnizip-codecs',
+    index: 'https://crates.io/crates/omnizip',
+    omnizip: 'https://crates.io/crates/omnizip',
   },
 
   // docs.rs
   docsrs: {
-    lzma: 'https://docs.rs/omnizip-lzma',
-    zstd: 'https://docs.rs/omnizip-zstd',
-    codecs: 'https://docs.rs/omnizip-codecs',
+    omnizip: 'https://docs.rs/omnizip',
   },
 
   // Ribose

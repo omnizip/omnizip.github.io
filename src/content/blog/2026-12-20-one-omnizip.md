@@ -14,6 +14,11 @@ stats:
     label: "compilers required at install"
 ---
 
+> **Update (2026-12-21):** the follow-up release flattened the remaining namespaces:
+> Cabriolet is now `Omnizip::Formats` / `omnizip::microsoft` / `omnizip.microsoft` and
+> Excavate is `Omnizip::Extraction` / `omnizip::nested` / `omnizip.nested`. See
+> [One omnizip, one namespace](/blog/2026-12-21-one-namespace).
+
 Today we are collapsing the Omnizip family — **Omnizip**, **Cabriolet** and
 **Excavate** — into a single library under one package name per runtime, with
 one repository for each language. The Rust engine is the core; every language

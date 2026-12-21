@@ -51,7 +51,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
             </span>
-            Microsoft Formats (Cabriolet)
+            Microsoft Formats (Omnizip::Formats)
           </h3>
           <div class="flex flex-wrap gap-2">
             <FormatBadge v-for="format in msFormats" :key="format.name" :format="format.name" :variant="format.variant" :tooltip="format.tooltip" />
@@ -88,7 +88,7 @@
           </div>
         </div>
 
-        <!-- Cabriolet Algorithms -->
+        <!-- Microsoft algorithms -->
         <div class="format-category">
           <h3 class="text-lg font-semibold mb-4 text-light-text dark:text-dark-text flex items-center gap-2">
             <span class="w-8 h-8 rounded-lg bg-accent-teal/20 flex items-center justify-center">
@@ -96,13 +96,13 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </span>
-            Microsoft Algorithms (Cabriolet)
+            Microsoft Algorithms
           </h3>
           <div class="flex flex-wrap gap-2">
             <FormatBadge v-for="a in msAlgos" :key="a" :format="a" />
           </div>
         </div>
-        <!-- Rust Codec Crates -->
+        <!-- omnizip crate modules (Cargo features) -->
         <div class="format-category lg:col-span-3">
           <h3 class="text-lg font-semibold mb-4 text-light-text dark:text-dark-text flex items-center gap-2">
             <span class="w-8 h-8 rounded-lg bg-accent-purple/20 flex items-center justify-center">
@@ -111,8 +111,8 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
             </span>
-            Rust Codec Crates (omnizip-rs)
-            <a href="/rust" class="ml-auto text-sm font-medium text-accent-purple hover:underline">Explore the family &rarr;</a>
+            Rust Modules (omnizip crate)
+            <a href="/rust" class="ml-auto text-sm font-medium text-accent-purple hover:underline">Explore the crate &rarr;</a>
           </h3>
           <div class="flex flex-wrap gap-2">
             <FormatBadge v-for="c in rustCodecs" :key="c.name" :format="c.name" :tooltip="c.tooltip" />
@@ -167,7 +167,7 @@ const compressionAlgos = [
   'LZMA', 'LZMA2', 'BZip2', 'PPMd7', 'PPMd8', 'Deflate', 'Deflate64', 'Zstandard',
 ]
 
-// Microsoft formats (Cabriolet) - seven bidirectional, InstallShield read
+// Microsoft formats (Omnizip::Formats) - seven bidirectional, InstallShield read
 const msFormats = [
   { name: 'CAB', variant: 'rw', tooltip: 'Read & Write - All compression types' },
   { name: 'CHM', variant: 'rw', tooltip: 'Read & Write - Compiled HTML Help' },
@@ -194,41 +194,41 @@ const msAlgos = [
   'LZSS', 'MSZIP', 'LZX', 'Quantum',
 ]
 
-// Rust codec crates (omnizip-rs)
+// Modules of the omnizip crate (each is a Cargo feature)
 const rustCodecs = [
-  { name: 'omnizip-lzma', tooltip: 'LZMA / LZMA2 / XZ / lzip' },
-  { name: 'omnizip-zstd', tooltip: 'Zstandard with dictionaries' },
-  { name: 'omnizip-brotli', tooltip: 'RFC 7932, quality 0-11' },
-  { name: 'omnizip-bzip2', tooltip: 'BWT + MTF + Huffman' },
-  { name: 'omnizip-deflate', tooltip: 'RFC 1951 - zlib, gzip, raw' },
-  { name: 'omnizip-deflate64', tooltip: '64 KB window DEFLATE64' },
-  { name: 'omnizip-libdeflate', tooltip: 'High-speed DEFLATE' },
-  { name: 'omnizip-lz4', tooltip: 'LZ4 fast + HC' },
-  { name: 'omnizip-snappy', tooltip: 'From-spec Snappy' },
-  { name: 'omnizip-ppmd', tooltip: 'PPMd7 + PPMd8' },
-  { name: 'omnizip-zpaq', tooltip: 'Context-mixing archival' },
-  { name: 'omnizip-glza', tooltip: 'Grammar-based LZ' },
-  { name: 'omnizip-fsst', tooltip: 'Fast Static Symbol Table' },
-  { name: 'omnizip-flac', tooltip: 'Lossless audio, full LPC' },
-  { name: 'omnizip-ricepp', tooltip: 'Integer-pixel data' },
-  { name: 'omnizip-blosc', tooltip: 'BLOSC2 shuffle container' },
-  { name: 'omnizip-codecs', tooltip: 'Shared Codec trait + registry' },
-  { name: 'omnizip-filters', tooltip: 'BCJ + delta filters' },
-  { name: 'omnizip-checksum', tooltip: 'CRC-32 / CRC-64 registry' },
-  { name: 'omnizip-crypto', tooltip: 'AES, SHA-2, HMAC, PBKDF2, BLAKE2sp' },
-  { name: 'omnizip-archive-core', tooltip: 'Archive traits + format sniffing' },
-  { name: 'omnizip-zip', tooltip: 'ZIP + ZIP64' },
-  { name: 'omnizip-tar', tooltip: 'TAR with POSIX/pax' },
-  { name: 'omnizip-sevenzip', tooltip: '7z solid + AES' },
-  { name: 'omnizip-rar', tooltip: 'RAR5 rw / RAR4 read' },
-  { name: 'omnizip-iso', tooltip: 'ISO 9660 RR + Joliet' },
-  { name: 'omnizip-xar', tooltip: 'XAR with XML TOC' },
-  { name: 'omnizip-cpio', tooltip: 'cpio newc / CRC' },
-  { name: 'omnizip-rpm', tooltip: 'RPM read/write' },
-  { name: 'omnizip-par2', tooltip: 'PAR2 Reed-Solomon parity' },
-  { name: 'omnizip-ole', tooltip: 'OLE compound documents' },
-  { name: 'omnizip-ffi', tooltip: 'C ABI cdylib for the Ruby gem' },
-  { name: 'ozip', tooltip: 'The CLI: every codec, every format' },
+  { name: 'lzma', tooltip: 'LZMA / LZMA2 / XZ / lzip' },
+  { name: 'zstd', tooltip: 'Zstandard with dictionaries' },
+  { name: 'brotli', tooltip: 'RFC 7932, quality 0-11' },
+  { name: 'bzip2', tooltip: 'BWT + MTF + Huffman' },
+  { name: 'deflate', tooltip: 'RFC 1951 - zlib, gzip, raw' },
+  { name: 'deflate64', tooltip: '64 KB window DEFLATE64' },
+  { name: 'libdeflate', tooltip: 'High-speed DEFLATE' },
+  { name: 'lz4', tooltip: 'LZ4 fast + HC' },
+  { name: 'snappy', tooltip: 'From-spec Snappy' },
+  { name: 'ppmd', tooltip: 'PPMd7 + PPMd8' },
+  { name: 'zpaq', tooltip: 'Context-mixing archival' },
+  { name: 'glza', tooltip: 'Grammar-based LZ' },
+  { name: 'fsst', tooltip: 'Fast Static Symbol Table' },
+  { name: 'flac', tooltip: 'Lossless audio, full LPC' },
+  { name: 'ricepp', tooltip: 'Integer-pixel data' },
+  { name: 'blosc', tooltip: 'BLOSC2 shuffle container' },
+  { name: 'codecs', tooltip: 'Shared Codec trait + registry' },
+  { name: 'filters', tooltip: 'BCJ + delta filters' },
+  { name: 'checksum', tooltip: 'CRC-32 / CRC-64 registry' },
+  { name: 'crypto', tooltip: 'AES, SHA-2, HMAC, PBKDF2, BLAKE2sp' },
+  { name: 'archive_core', tooltip: 'Archive traits + format sniffing' },
+  { name: 'zip', tooltip: 'ZIP + ZIP64' },
+  { name: 'tar', tooltip: 'TAR with POSIX/pax' },
+  { name: 'sevenzip', tooltip: '7z solid + AES' },
+  { name: 'rar', tooltip: 'RAR5 rw / RAR4 read' },
+  { name: 'iso', tooltip: 'ISO 9660 RR + Joliet' },
+  { name: 'xar', tooltip: 'XAR with XML TOC' },
+  { name: 'cpio', tooltip: 'cpio newc / CRC' },
+  { name: 'rpm', tooltip: 'RPM read/write' },
+  { name: 'par2', tooltip: 'PAR2 Reed-Solomon parity' },
+  { name: 'ole', tooltip: 'OLE compound documents' },
+  { name: 'microsoft', tooltip: 'CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB, InstallShield' },
+  { name: 'nested', tooltip: 'Recursive nested-archive extraction' },
 ]
 </script>
 

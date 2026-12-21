@@ -3,9 +3,9 @@
     <div class="container-wide py-3 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center">
       <span class="badge font-mono">New</span>
       <p class="text-sm text-light-text dark:text-dark-text">
-        <strong>One omnizip</strong> — Cabriolet, Excavate and Omnizip are now one family: one Rust workspace and one package per language (Ruby, Python, TypeScript)
+        <strong>One omnizip, one namespace</strong> — Microsoft formats and nested extraction are now modules of omnizip in every runtime: one Rust crate, one Ruby gem, one wheel, one npm package
       </p>
-      <a href="/blog/2026-12-20-one-omnizip" class="cta text-sm font-medium inline-flex items-center gap-1">
+      <a href="/blog/2026-12-21-one-namespace" class="cta text-sm font-medium inline-flex items-center gap-1">
         Read the announcement
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />

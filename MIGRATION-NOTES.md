@@ -14,7 +14,7 @@ theming behavior, and SEO metadata are equivalent before and after.
 | Routing | `src/router/index.js` (vue-router, history mode) | File-based: `src/pages/**` (one file per URL) |
 | Deep-route serving | `public/404.html` bounces to `/?path=…`, router restores | Real files; every route returns 200 directly |
 | Unknown paths | 404.html → bounce → SPA renders `/` | `src/pages/404.astro` → real `dist/404.html`, status 404 |
-| Legacy `/omnizip`, `/cabriolet`, `/excavate` | Client-side router redirects | `redirects` in `astro.config.mjs` → static meta-refresh pages (still 200) |
+| Legacy `/omnizip`, `/cabriolet`, `/excavate`, `/ruby/cabriolet`, `/ruby/excavate` | Client-side router redirects | `redirects` in `astro.config.mjs` + redirect pages in `src/pages/ruby/` → static meta-refresh pages (still 200) |
 | Build | `node scripts/gen-sitemap.mjs && vite build` | `astro build` (sitemap via `@astrojs/sitemap`) |
 | Bundler | standalone Vite 6 + `@vitejs/plugin-vue` | Astro's built-in Vite 8; `@astrojs/vue` for SFCs |
 | Styling | `tailwind.config.js` + `postcss.config.js` + `@tailwind` directives | Tailwind 4 via `@tailwindcss/vite`: `@import "tailwindcss"`, `@custom-variant dark`, `@theme` |
@@ -35,7 +35,7 @@ Vue components render statically (zero client JS) unless a directive says otherw
 |---|---|---|
 | `TheHeader` (nav dropdowns, mobile menu, `ThemeToggle`) | `client:load` | Every page (in `BaseLayout.astro`), `currentPath` prop drives active states |
 | `CodeSection` (home code tabs + nested `CodeBlock`) | `client:visible` | `/` |
-| `CodeBlock` (copy button) | `client:visible` | `/ruby/omnizip`, `/ruby/cabriolet`, `/ruby/excavate` (1 each), `/rust` (4) |
+| `CodeBlock` (copy button) | `client:visible` | `/ruby/omnizip`, `/ruby/formats`, `/ruby/extraction` (1 each), `/rust` (4) |
 | `RustStrip` (hero compression-strip animation) | `client:visible` | `/rust` |
 | Everything else — sections, product views, footer, blog index, blog posts, 404 | none (static HTML) | — |
 
@@ -70,11 +70,12 @@ live in the page frontmatter for the same reason.
 | URL | Artifact | Behavior |
 |---|---|---|
 | `/` | `index.html` | 200 |
-| `/ruby/omnizip`, `/ruby/cabriolet`, `/ruby/excavate` | `ruby/*.html` | 200 |
+| `/ruby/omnizip`, `/ruby/formats`, `/ruby/extraction` | `ruby/*.html` | 200 |
 | `/rust` | `rust.html` | 200 |
 | `/blog` | `blog.html` | 200 |
-| `/blog/<slug>` (6 posts, slug = filename minus `.md`) | `blog/<slug>.html` | 200 |
-| `/omnizip`, `/cabriolet`, `/excavate` | `omnizip.html` etc. | 200, meta-refresh to the `/ruby/*` equivalent |
+| `/blog/<slug>` (slug = filename minus `.md`) | `blog/<slug>.html` | 200 |
+| `/omnizip`, `/cabriolet`, `/excavate` | `omnizip.html` etc. | 200, meta-refresh to `/ruby/omnizip`, `/ruby/formats`, `/ruby/extraction` |
+| `/ruby/cabriolet`, `/ruby/excavate` | `ruby/cabriolet.html`, `ruby/excavate.html` | 200, meta-refresh to `/ruby/formats`, `/ruby/extraction` |
 | anything unknown | `404.html` | 404 (GitHub Pages serves `dist/404.html`) |
 
 `build.format: 'file'` + `trailingSlash: 'never'` keeps every legacy URL

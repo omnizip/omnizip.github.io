@@ -4,19 +4,19 @@
       <!-- Header -->
       <div class="grid grid-cols-1 lg:grid-cols-[1.15fr,1fr] items-center gap-10 mb-12">
         <div>
-          <span class="eyebrow">Ruby + Rust engine · Recursive extraction</span>
+          <span class="eyebrow">Ruby + Rust engine · Omnizip::Extraction</span>
           <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
-            Excavate
+            Nested extraction
           </h1>
           <p class="text-lg text-light-muted dark:text-dark-muted">
-            Unified extraction for nested archives. Born in the Fontist project,
-            now part of the Omnizip suite — with native recursive extraction in
-            the Rust engine inside the gem, and pure Ruby as the universal fallback.
+            Unified extraction for nested archives. Born in the Fontist project and now part
+            of omnizip — with native recursive extraction in the Rust engine inside the gem,
+            and pure Ruby as the universal fallback.
           </p>
           <p class="mt-3 text-sm text-light-muted dark:text-dark-muted">
-            Now bundled in the <a href="/ruby/omnizip" class="text-accent-teal hover:underline">omnizip</a>
-            gem and Rust workspace: install with <code class="font-mono">gem install omnizip</code>
-            and use <code class="font-mono">Excavate</code> / <code class="font-mono">Omnizip::Excavate</code>.
+            Part of the <a href="/ruby/omnizip" class="text-accent-teal hover:underline">omnizip</a>
+            gem and Rust engine: install with <code class="font-mono">gem install omnizip</code>
+            and use <code class="font-mono">Omnizip::Extraction::Archive</code>.
           </p>
         </div>
         <div class="nest-chain" aria-label="The ZIP signature nested three levels deep — recursion is the product">
@@ -101,21 +101,18 @@
           Usage Examples
         </h2>
         <!-- The usage example hydrates as a CodeBlock island (client:visible)
-             passed in by src/pages/ruby/excavate.astro. -->
+             passed in by src/pages/ruby/extraction.astro. -->
         <slot name="code" />
       </div>
 
       <!-- Built on -->
-      <div class="glass-card p-6 mb-16 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left">
-        <div class="flex items-center gap-6">
-          <a href="/ruby/omnizip" class="text-lg font-bold text-brand-primary hover:underline">Omnizip</a>
-          <span class="text-light-muted dark:text-dark-muted">+</span>
-          <a href="/ruby/cabriolet" class="text-lg font-bold text-accent-teal hover:underline">Cabriolet</a>
-          <span class="text-light-muted dark:text-dark-muted">=</span>
-          <span class="text-lg font-bold text-accent-gold">Excavate</span>
-        </div>
-        <p class="text-sm text-light-muted dark:text-dark-muted max-w-sm">
-          The extraction engines are Omnizip and Cabriolet — Rust-accelerated, pure Ruby underneath.
+      <div class="glass-card p-6 mb-16">
+        <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed text-center">
+          Extraction lives in <code class="font-mono">Omnizip::Extraction</code>, part of the
+          <a href="/ruby/omnizip" class="text-brand-primary hover:underline">omnizip</a> gem.
+          The Rust engine's <code class="font-mono">nested</code> module (Cargo feature
+          <code class="font-mono">nested</code>) walks the nested tree in one pass; the
+          pure-Ruby extractors are the universal fallback.
         </p>
       </div>
 
@@ -123,7 +120,7 @@
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <BaseButton
           as="a"
-          :href="config.docs.excavate"
+          :href="config.docs.omnizip"
           variant="primary"
           size="lg"
         >
@@ -131,7 +128,7 @@
         </BaseButton>
         <BaseButton
           as="a"
-          :href="config.github.excavate"
+          :href="config.github.omnizip"
           target="_blank"
           rel="noopener"
           variant="secondary"
@@ -155,7 +152,7 @@ const features = [
   { title: 'Unified Interface', description: 'One Archive class across every format; no format-specific handlers in your code' },
   { title: 'Selective Extraction', description: 'Take exactly what you need by file list, glob filter, or predicate' },
   { title: 'SFX Detection', description: 'Self-extracting CAB and 7-Zip executables recognized and unpacked' },
-  { title: 'Rust Engine In-Gem', description: 'Native recursive extraction — extract_recursive from excavate-rs 0.1.1 — walks the nested tree in one engine pass; anything the engine cannot parse falls back to the Ruby extractors automatically' },
+  { title: 'Rust Engine In-Gem', description: 'Native recursive extraction from the omnizip crate\'s nested module walks the nested tree in one engine pass; anything the engine cannot parse falls back to the Ruby extractors automatically' },
   { title: 'Runs Everywhere', description: 'Precompiled platform gems or pure Ruby — MRI, JRuby, TruffleRuby, every OS' },
   { title: 'Command Line', description: 'A CLI for when you just want the files out' },
 ]

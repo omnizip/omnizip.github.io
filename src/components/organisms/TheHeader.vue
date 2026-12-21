@@ -120,19 +120,17 @@ const isMobileMenuOpen = ref(false)
 
 const rubyItems = [
   { label: 'Omnizip', href: '/ruby/omnizip', hint: 'The complete Ruby library' },
-  { label: 'Cabriolet', href: '/ruby/cabriolet', hint: 'Microsoft formats' },
-  { label: 'Excavate', href: '/ruby/excavate', hint: 'Recursive extraction' },
+  { label: 'Microsoft formats', href: '/ruby/formats', hint: 'Omnizip::Formats' },
+  { label: 'Nested extraction', href: '/ruby/extraction', hint: 'Omnizip::Extraction' },
   { divider: true },
   { label: 'Omnizip Docs', href: config.docs.omnizip, external: true },
-  { label: 'Cabriolet Docs', href: config.docs.cabriolet, external: true },
-  { label: 'Excavate Docs', href: config.docs.excavate, external: true },
 ]
 
 const rustItems = [
-  { label: 'omnizip-rs', href: '/rust', hint: '32 pure Rust crates on crates.io' },
+  { label: 'omnizip-rs', href: '/rust', hint: '33 modules in one Rust crate' },
   { divider: true },
-  { label: 'Crates on crates.io', href: config.crates.index, external: true },
-  { label: 'API docs on docs.rs', href: config.docsrs.codecs, external: true },
+  { label: 'Crate on crates.io', href: config.crates.omnizip, external: true },
+  { label: 'API docs on docs.rs', href: config.docsrs.omnizip, external: true },
   { label: 'GitHub', href: config.github.rust, external: true },
 ]
 
@@ -144,7 +142,7 @@ const isActiveRoute = (path) => {
 }
 
 const rubyActive = computed(() =>
-  ['/ruby/omnizip', '/ruby/cabriolet', '/ruby/excavate'].some((p) => props.currentPath.startsWith(p))
+  ['/ruby/omnizip', '/ruby/formats', '/ruby/extraction'].some((p) => props.currentPath.startsWith(p))
 )
 const rustActive = computed(() => props.currentPath === '/rust')
 
