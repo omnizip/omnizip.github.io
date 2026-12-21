@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import data from '../data/benchmarks-2026-12-21.json'
+
+const ratio = (v) => (v === null || v === undefined ? '—' : Number(v).toFixed(4))
+const speed = (v) => (v === null || v === undefined ? '—' : Number(v).toFixed(1))
+const delta = (v) => {
+  if (v === null || v === undefined) return '—'
+  const sign = v > 0 ? '+' : v < 0 ? '−' : '±'
+  return `${sign}${Math.abs(v).toFixed(2)}%`
+}
+const deltas = (rows) => rows.filter((r) => r.delta_pct !== null && r.delta_pct !== undefined)
+const rows = data.rows
+const flacRows = data.flac_rows
+const withRef = deltas(rows)
+const maxAbsDelta = Math.max(...withRef.map((r) => Math.abs(r.delta_pct)))
+const avgAbsDelta =
+  withRef.reduce((sum, r) => sum + Math.abs(r.delta_pct), 0) / withRef.length
+const notes = [...new Set(rows.map((r) => r.note).filter(Boolean))]
+---
+
+<BaseLayout title="Benchmarks — Omnizip" path="/benchmarks">
+  <div class="section-padding">
+    <div class="container-wide">
+      <header class="mb-12 max-w-3xl">
+        <span class="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-accent-purple">Performance · Calgary corpus · reference tools</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
+          Every codec against the <span class="gradient-text">reference tools</span>
+        </h1>
+        <p class="text-lg text-light-muted dark:text-dark-muted">
+          All {rows.length} measured codec configurations of <span class="font-mono">omnizip</span> 0.21.137
+          on the same input stream, with the reference compiler/CLI beside each codec that has one.
+          Ratio is <span class="font-mono">compressed / original</span> (lower is better); throughput is
+          MiB/s (higher is better). Every case asserts a byte-identical double-encode and a clean round trip.
+        </p>
+      </header>
+
+      <!-- Summary cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+        <div class="glass-card p-5">
+          <div class="text-3xl font-bold text-brand-primary">{data.corpus.bytes.toLocaleString('en-US')}</div>
+          <div class="text-sm text-light-muted dark:text-dark-muted">bytes — Calgary, {data.corpus.files} files, one concatenated stream</div>
+        </div>
+        <div class="glass-card p-5">
+          <div class="text-3xl font-bold text-accent-teal">{withRef.length}</div>
+          <div class="text-sm text-light-muted dark:text-dark-muted">cases with a reference CLI beside them</div>
+        </div>
+        <div class="glass-card p-5">
+          <div class="text-3xl font-bold text-accent-gold">{avgAbsDelta.toFixed(2)}%</div>
+          <div class="text-sm text-light-muted dark:text-dark-muted">mean |ratio delta| vs reference (max {maxAbsDelta.toFixed(2)}%)</div>
+        </div>
+        <div class="glass-card p-5">
+          <div class="text-3xl font-bold text-accent-purple">{data.rows.length + data.flac_rows.length}</div>
+          <div class="text-sm text-light-muted dark:text-dark-muted">codec configurations measured (incl. FLAC audio)</div>
+        </div>
+      </div>
+
+      <!-- Method -->
+      <div class="glass-card p-6 mb-12 text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+        <h2 class="text-lg font-bold mb-3 text-light-text dark:text-dark-text">Method</h2>
+        <p>
+          {data.machine.cpu} ({data.machine.cores} cores, {data.machine.arch}), {data.machine.os}, rustc
+          <span class="font-mono">{data.machine.rustc}</span>, release build, single thread. The 18 Calgary files
+          (3,251,493 bytes) are concatenated into one stream; each codec/level compresses it in-process and the
+          matching reference CLI compresses the same file. Reference throughput includes CLI process startup.
+          One run per case (<span class="font-mono">--iterations 1</span>): ratios and byte counts are exact and
+          deterministic; timings are directional on a shared machine.
+        </p>
+        <p class="mt-2">
+          Reference versions: xz {data.tools.xz} · zstd {data.tools.zstd} · brotli {data.tools.brotli} · {data.tools.gzip} · bzip2 {data.tools.bzip2} · lz4 {data.tools.lz4} · libdeflate-gzip {data.tools['libdeflate-gzip']} · 7zz {data.tools['7zz']} · flac {data.tools.flac}.
+        </p>
+        <p class="mt-2">
+          Reproduce: <code class="font-mono">cargo run -p omnizip-bench --release -- --compare --corpus calgary</code>
+          (add <code class="font-mono">--iterations 3</code> for best-of-3 timings; <code class="font-mono">--codec zstd --level 3,19</code> to focus).
+        </p>
+      </div>
+
+      <!-- Main table -->
+      <h2 class="text-2xl font-bold mb-2 text-light-text dark:text-dark-text">All codecs vs the competition</h2>
+      <p class="text-light-muted dark:text-dark-muted mb-6 max-w-3xl">
+        Codec names match the <span class="font-mono">omnizip::&lt;module&gt;</span> Cargo features. A dash in a
+        reference column means no reference CLI is installed for that algorithm (or no comparable CLI exists).
+      </p>
+      <div class="glass-card overflow-x-auto mb-4">
+        <table class="bench-table w-full text-sm">
+          <thead>
+            <tr>
+              <th scope="col" class="text-left">Codec</th>
+              <th scope="col" class="text-right">Level</th>
+              <th scope="col" class="text-right">omnizip ratio</th>
+              <th scope="col" class="text-right">ref ratio</th>
+              <th scope="col" class="text-right">Δ ratio</th>
+              <th scope="col" class="text-right">omnizip enc MiB/s</th>
+              <th scope="col" class="text-right">ref enc MiB/s</th>
+              <th scope="col" class="text-right">omnizip dec MiB/s</th>
+              <th scope="col" class="text-right">ref dec MiB/s</th>
+              <th scope="col" class="text-left">Reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <td class="font-mono">{r.codec}</td>
+                <td class="text-right font-mono">{r.level}</td>
+                <td class="text-right font-mono">{ratio(r.ours_ratio)}</td>
+                <td class="text-right font-mono">{ratio(r.ref_ratio)}</td>
+                <td class="text-right font-mono">{delta(r.delta_pct)}</td>
+                <td class="text-right font-mono">{speed(r.ours_encode_mib_s)}</td>
+                <td class="text-right font-mono">{speed(r.ref_encode_mib_s)}</td>
+                <td class="text-right font-mono">{speed(r.ours_decode_mib_s)}</td>
+                <td class="text-right font-mono">{speed(r.ref_decode_mib_s)}</td>
+                <td class="text-muted">{r.reference ?? '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- FLAC audio table -->
+      <h2 class="text-2xl font-bold mt-12 mb-2 text-light-text dark:text-dark-text">Audio: FLAC vs libFLAC</h2>
+      <p class="text-light-muted dark:text-dark-muted mb-6 max-w-3xl">
+        FLAC is an audio codec, so its input is a deterministic 20-second 16-bit stereo 44.1 kHz
+        synthetic PCM stream (3,528,000 bytes), not a general byte corpus. Our encoder is
+        level-independent; the reference rows show <span class="font-mono">flac -5</span> and
+        <span class="font-mono">flac -8</span> on the same samples.
+      </p>
+      <div class="glass-card overflow-x-auto mb-4">
+        <table class="bench-table w-full text-sm">
+          <thead>
+            <tr>
+              <th scope="col" class="text-left">Codec</th>
+              <th scope="col" class="text-right">Ref level</th>
+              <th scope="col" class="text-right">omnizip ratio</th>
+              <th scope="col" class="text-right">ref ratio</th>
+              <th scope="col" class="text-right">Δ ratio</th>
+              <th scope="col" class="text-right">omnizip enc MiB/s</th>
+              <th scope="col" class="text-right">ref enc MiB/s</th>
+              <th scope="col" class="text-right">omnizip dec MiB/s</th>
+              <th scope="col" class="text-right">ref dec MiB/s</th>
+            </tr>
+          </thead>
+          <tbody>
+            {flacRows.map((r) => (
+              <tr>
+                <td class="font-mono">{r.codec}</td>
+                <td class="text-right font-mono">{r.level}</td>
+                <td class="text-right font-mono">{ratio(r.ours_ratio)}</td>
+                <td class="text-right font-mono">{ratio(r.ref_ratio)}</td>
+                <td class="text-right font-mono">{delta(r.delta_pct)}</td>
+                <td class="text-right font-mono">{speed(r.ours_encode_mib_s)}</td>
+                <td class="text-right font-mono">{speed(r.ref_encode_mib_s)}</td>
+                <td class="text-right font-mono">{speed(r.ours_decode_mib_s)}</td>
+                <td class="text-right font-mono">{speed(r.ref_decode_mib_s)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Notes -->
+      <div class="glass-card p-6 mt-8 text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+        <h2 class="text-lg font-bold mb-3 text-light-text dark:text-dark-text">Notes</h2>
+        <ul class="list-disc pl-5 space-y-1">
+          {notes.map((n) => <li>{n}</li>)}
+          <li>Reference rows compare the same algorithm, not always the same container: 7zz Deflate64/PPMd outputs include the zip/7z container; omnizip emits the raw coded stream (plus its small header). LZ4 compares a raw block + 4-byte length prefix against the LZ4 CLI's frame format.</li>
+          <li>Where a delta is positive, omnizip's output is larger than the reference at the same level. PPMd7, Deflate64 and libdeflate remain measurable gaps; Bzip2, LZMA, Zstd, Brotli and Deflate are at or within a fraction of a percent of the reference.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .bench-table {
+    border-collapse: collapse;
+  }
+  .bench-table th {
+    padding: 0.65rem 0.75rem;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--color-light-border);
+    color: var(--color-light-muted);
+  }
+  .bench-table td {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+    white-space: nowrap;
+  }
+  .bench-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  :global(.dark) .bench-table th {
+    border-bottom-color: var(--color-dark-border);
+    color: var(--color-dark-muted);
+  }
+  .text-muted {
+    color: var(--color-light-muted);
+  }
+  :global(.dark) .text-muted {
+    color: var(--color-dark-muted);
+  }
+</style>

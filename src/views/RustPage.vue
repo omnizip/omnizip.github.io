@@ -226,10 +226,15 @@
             Calgary: parity with the reference tools
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
-            The 18-file Calgary corpus (3,251,493 bytes), compressed file by file with
-            <span class="font-mono text-sm">omnizip-bench</span> and the reference CLIs on the same
-            machine, single thread, release build. Every case also asserts a byte-identical
+            The 18-file Calgary corpus (3,251,493 bytes), concatenated into one stream and compressed
+            with <span class="font-mono text-sm">omnizip-bench</span> against the reference CLIs on the
+            same machine, single thread, release build. Every case also asserts a byte-identical
             double-encode and a clean round trip.
+          </p>
+          <p class="mt-4">
+            <a href="/benchmarks" class="text-brand-primary font-medium hover:underline">
+              All codecs vs the reference tools — full tables, speeds and caveats &rarr;
+            </a>
           </p>
         </div>
 
@@ -259,12 +264,17 @@
         </div>
 
         <p class="text-center text-sm text-light-muted dark:text-dark-muted mt-4">
-          Reference CLIs: xz 5.8.4 &middot; zstd 1.6.0 &middot; Apple gzip 428 &middot; bzip2 1.0.8 &middot; brotli 1.2.1.
+          Reference CLIs: xz 5.8.4 &middot; zstd 1.6.0 &middot; brotli 1.2.1 &middot; gzip 428 &middot; bzip2 1.0.8 &middot; lz4 1.11.1.
           Ratios and byte counts are exact; timings are directional.
         </p>
 
         <p class="text-center mt-6">
-          <a href="/blog/2026-12-19-sota-parity" class="text-brand-primary font-medium hover:underline">
+          <a href="/blog/2026-12-21-all-codec-benchmarks" class="text-brand-primary font-medium hover:underline">
+            All codecs vs the competition: the full 2026-12-21 table &rarr;
+          </a>
+        </p>
+        <p class="text-center mt-2">
+          <a href="/blog/2026-12-19-sota-parity" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
             Reference-tool parity: the last gaps close (2026-12-19) &rarr;
           </a>
         </p>
@@ -437,12 +447,12 @@ const guarantees = [
 ]
 
 const benchHighlights = [
-  { codec: 'lzma (xz)', level: '9', ratio: '0.2726', reference: 'xz -9e', referenceRatio: '0.2718', delta: '+0.3%' },
-  { codec: 'zstd', level: '19', ratio: '0.2834', reference: 'zstd -19', referenceRatio: '0.2833', delta: '+0.04%' },
-  { codec: 'bzip2', level: '9', ratio: '0.2665', reference: 'bzip2 -9', referenceRatio: '0.2665', delta: '+81 B' },
-  { codec: 'deflate', level: '9', ratio: '0.3258', reference: 'gzip -9', referenceRatio: '0.3260', delta: '−0.07%' },
-  { codec: 'brotli', level: '9', ratio: '0.2943', reference: 'brotli -q 9', referenceRatio: '0.2954', delta: '−0.37%' },
-  { codec: 'brotli', level: '11', ratio: '0.2635', reference: 'brotli -q 11', referenceRatio: '0.2635', delta: '+0.03%' },
+  { codec: 'lzma (xz)', level: '9', ratio: '0.2623', reference: 'xz -9e', referenceRatio: '0.2616', delta: '+0.26%' },
+  { codec: 'zstd', level: '19', ratio: '0.2745', reference: 'zstd -19', referenceRatio: '0.2745', delta: '+0.01%' },
+  { codec: 'bzip2', level: '9', ratio: '0.2738', reference: 'bzip2 -9', referenceRatio: '0.2737', delta: '+0.03%' },
+  { codec: 'deflate', level: '9', ratio: '0.3254', reference: 'gzip -9', referenceRatio: '0.3256', delta: '−0.04%' },
+  { codec: 'brotli', level: '11', ratio: '0.2649', reference: 'brotli -q 11', referenceRatio: '0.2649', delta: '−0.02%' },
+  { codec: 'lz4hc', level: '9', ratio: '0.3890', reference: 'lz4 -9', referenceRatio: '0.3811', delta: '+2.05%' },
 ]
 
 const ozipPoints = [
