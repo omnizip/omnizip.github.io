@@ -40,109 +40,82 @@
 import { ref, computed } from 'vue'
 import CodeBlock from '../molecules/CodeBlock.vue'
 
-const activeTab = ref('omnizip')
+const activeTab = ref('ruby')
 
 const tabs = [
-  { id: 'omnizip', label: 'Omnizip', language: 'ruby' },
-  { id: 'rust', label: 'omnizip-rs', language: 'rust' },
-  { id: 'cabriolet', label: 'Cabriolet', language: 'ruby' },
-  { id: 'excavate', label: 'Excavate', language: 'ruby' },
+  { id: 'ruby', label: 'Ruby', language: 'ruby' },
+  { id: 'rust', label: 'Rust', language: 'rust' },
+  { id: 'python', label: 'Python', language: 'python' },
+  { id: 'typescript', label: 'TypeScript', language: 'javascript' },
 ]
 
 const codeExamples = {
-  omnizip: `# Install the gem
+  ruby: `# Install the gem
 gem install omnizip
 
-# Read a 7z archive
 require 'omnizip'
 
+# Codecs and archives
 archive = Omnizip::Archive.open('example.7z')
 archive.entries.each do |entry|
   puts entry.name
-  content = entry.read
 end
 
-# Create a new archive
-Omnizip::Archive.create('output.zip') do |zip|
-  zip.add_file('document.pdf', '/path/to/document.pdf')
-  zip.add_directory('images/', '/path/to/images/')
-end
+# Microsoft formats (Omnizip::Formats)
+cab = Omnizip::Formats::CAB::Decompressor.new.open('example.cab')
+cab.files.each { |file| puts file.filename }
 
-# Extract specific files
-archive.extract('document.pdf', '/output/path/')`,
+# Nested extraction (Omnizip::Extraction)
+Omnizip::Extraction::Archive.new('installer.msi')
+  .extract(recursive_packages: true)`,
 
-  rust: `# Add the codecs you need
-cargo add omnizip-lzma omnizip-zstd omnizip-codecs
+  rust: `# Cargo.toml — one crate, choose your modules
+# omnizip = { version = "0.21", default-features = false, features = ["zstd", "zip"] }
 
-use omnizip_codecs::{CodecId, CodecRegistry, CompressionLevel};
-use omnizip_lzma::LzmaCodec;
-use omnizip_zstd::{ZstdCodec, ZstdLevel};
+use omnizip::codecs::{Codec, CompressionLevel};
+use omnizip::zstd::ZstdCodec;
 
-// One-liner per format
-let zst = omnizip_zstd::compress(data, ZstdLevel::Default)?;
-let xz = omnizip_lzma::xz_compress(data, 6)?;
-
-// Or register codecs and dispatch by id
-let mut registry = CodecRegistry::new();
-registry.register(Box::new(ZstdCodec::new()));
-registry.register(Box::new(LzmaCodec::new()));
-
-let compressed = registry.compress(
-    CodecId::ZSTD, data, CompressionLevel::new(9))?;
-let original = registry.decompress(
-    CodecId::ZSTD, &compressed, data.len() as u32)?;
+let codec = ZstdCodec::default();
+let compressed = codec.compress(data, CompressionLevel::new(9))?;
+let original = codec.decompress(&compressed, data.len() as u32)?;
 
 // Byte-deterministic: the same input and level
 // always produce the identical output.
-assert_eq!(
-    registry.compress(CodecId::ZSTD, data, CompressionLevel::new(9))?,
-    compressed,
-);`,
+assert_eq!(compressed, codec.compress(data, CompressionLevel::new(9))?);`,
 
-  cabriolet: `# Install the gem
-gem install omnizip
+  python: `# Install the wheel
+pip install omnizip
 
-# Read a CAB file
-require 'omnizip'
+import omnizip
+from omnizip import microsoft, nested
 
-cab = Cabriolet::Cabinet.open('example.cab')
-cab.files.each do |file|
-  puts file.name
-  content = file.read
-end
+# Codecs and archives
+blob = omnizip.compress(b'hello', 'zstd')
+assert omnizip.decompress(blob, 'zstd') == b'hello'
 
-# Read CHM help file
-chm = Cabriolet::Chm.open('documentation.chm')
-chm.entries.each do |entry|
-  puts entry.path
-end
+# Microsoft formats
+assert microsoft.detect(open('example.cab', 'rb').read()) == 'cab'
 
-# Extract from OAB (Offline Address Book)
-oab = Cabriolet::Oab.open('offline.oab')
-oab.extract_all('/output/directory/')`,
+# Nested extraction
+files = nested.extract(open('hello.zip', 'rb').read(), 'hello.zip')`,
 
-  excavate: `# Install the gem
-gem install omnizip
+  typescript: `// npm install omnizip
+import { readFileSync } from "node:fs";
+import {
+  initSync,
+  compress,
+  decompress,
+  detect_microsoft,
+  extract,
+} from "omnizip";
 
-# Extract an archive
-require 'omnizip'
+initSync({
+  module: readFileSync("node_modules/omnizip/omnizip_wasm_bg.wasm"),
+});
 
-Excavate::Archive.new('package.zip').extract
-
-# Extract recursively (nested archives)
-Excavate::Archive.new('installer.msi').extract(
-  recursive_packages: true
-)
-
-# Extract specific files
-Excavate::Archive.new('data.tar.gz').extract(
-  files: ['config/settings.json']
-)
-
-# Filter by pattern
-Excavate::Archive.new('fonts.zip').extract(
-  filter: '**/*.ttf'
-)`,
+const packed = compress(data, "zstd", 9);
+const cab = detect_microsoft(cabBytes); // "cab"
+const files = extract(zipBytes, "hello.zip");`,
 }
 
 const currentTab = computed(() => {

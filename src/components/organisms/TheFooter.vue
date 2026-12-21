@@ -28,18 +28,18 @@
               </a>
             </li>
             <li>
+              <a href="/ruby/formats" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Microsoft formats
+              </a>
+            </li>
+            <li>
+              <a href="/ruby/extraction" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Nested extraction
+              </a>
+            </li>
+            <li>
               <a href="/rust" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 omnizip-rs
-              </a>
-            </li>
-            <li>
-              <a href="/ruby/cabriolet" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
-                Cabriolet
-              </a>
-            </li>
-            <li>
-              <a href="/ruby/excavate" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
-                Excavate
               </a>
             </li>
           </ul>
@@ -59,11 +59,6 @@
             <li>
               <a :href="config.docs.omnizip" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 Omnizip Docs ↗
-              </a>
-            </li>
-            <li>
-              <a :href="config.docs.cabriolet" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
-                Cabriolet Docs ↗
               </a>
             </li>
             <li>

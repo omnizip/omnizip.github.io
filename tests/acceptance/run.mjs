@@ -74,17 +74,17 @@ const ROUTES = [
     ],
   },
   {
-    path: '/ruby/cabriolet',
+    path: '/ruby/formats',
     markers: [
-      'Ruby + Rust engine · Microsoft formats',
+      'Ruby + Rust engine · Omnizip::Formats',
       'Microsoft compression formats for Ruby, with every format reader running on a',
       'Seven formats are complete read/write; InstallShield cabinet sets are read and extracted.',
     ],
   },
   {
-    path: '/ruby/excavate',
+    path: '/ruby/extraction',
     markers: [
-      'Ruby + Rust engine · Recursive extraction',
+      'Ruby + Rust engine · Omnizip::Extraction',
       'Unified extraction for nested archives.',
       'the same signature, all the way down',
     ],
@@ -193,13 +193,23 @@ const ROUTES = [
       'One engine, four bindings',
     ],
   },
+  {
+    path: '/blog/2026-12-21-one-namespace',
+    markers: [
+      'One omnizip, one namespace — Microsoft formats and nested extraction become modules',
+      'Rust: one crate, 33 feature-gated modules',
+      'Ruby: Omnizip::Formats and Omnizip::Extraction',
+    ],
+  },
 ]
 
-// Legacy bare-repo paths that must resolve to their /ruby/* target.
+// Legacy bare-repo paths and retired product routes that must resolve to their target.
 const REDIRECTS = [
   { from: '/omnizip', to: '/ruby/omnizip' },
-  { from: '/cabriolet', to: '/ruby/cabriolet' },
-  { from: '/excavate', to: '/ruby/excavate' },
+  { from: '/cabriolet', to: '/ruby/formats' },
+  { from: '/excavate', to: '/ruby/extraction' },
+  { from: '/ruby/cabriolet', to: '/ruby/formats' },
+  { from: '/ruby/excavate', to: '/ruby/extraction' },
 ]
 
 const UNKNOWN_PATH = '/this-route-does-not-exist-acceptance-check'

@@ -39,7 +39,7 @@
 
         <FeatureCard
           title="Comprehensive Support"
-          description="Support for 15+ archive formats and 32 Rust crates on crates.io. More comprehensive than libarchive, libmspack, or 7-zip."
+          description="Support for 15+ archive formats and 33 feature-gated modules in one Rust crate. More comprehensive than libarchive, libmspack, or 7-zip."
           color="purple"
         >
           <template #icon>
@@ -63,7 +63,7 @@
 
         <FeatureCard
           title="Microsoft Formats"
-          description="Cabriolet provides complete read/write support for CAB, CHM, SZDD, KWAJ, HLP, LIT, and OAB, plus InstallShield cabinet sets — with a Rust engine in the gem."
+          description="Omnizip::Formats provides complete read/write support for CAB, CHM, SZDD, KWAJ, HLP, LIT, and OAB, plus InstallShield cabinet sets — with a Rust engine in the gem."
           color="teal"
         >
           <template #icon>

@@ -18,8 +18,8 @@ export default defineConfig({
   // These keep pre-existing in-app links working as real 200s.
   redirects: {
     '/omnizip': '/ruby/omnizip',
-    '/cabriolet': '/ruby/cabriolet',
-    '/excavate': '/ruby/excavate',
+    '/cabriolet': '/ruby/formats',
+    '/excavate': '/ruby/extraction',
   },
   integrations: [vue(), sitemap()],
   vite: {

@@ -48,6 +48,14 @@ Omnizip.compress_file('input.txt', 'output.zip')
 Omnizip.extract_archive('archive.zip', 'output/')
 entries = Omnizip.list_archive('archive.zip')
 
+# === Microsoft Formats (Omnizip::Formats) ===
+cab = Omnizip::Formats::CAB::Decompressor.new.open('setup.cab')
+cab.files.each { |file| puts file.filename }
+
+# === Nested Extraction (Omnizip::Extraction) ===
+Omnizip::Extraction::Archive.new('installer.msi')
+  .extract(recursive_packages: true)
+
 # === Rust engine (automatic where a platform gem exists) ===
 Omnizip::Implementations::Rust::Library.instance
   .compress('zstd', data, 6)   # OMNIZIP_NO_RUST=1 to force pure Ruby`

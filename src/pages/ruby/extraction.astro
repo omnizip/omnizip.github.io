@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import ExtractionPage from '../../views/ExtractionPage.vue'
+import CodeBlock from '../../components/molecules/CodeBlock.vue'
+
+// The code samples live here (not in the view) because the CodeBlocks
+// that render them hydrate as islands passed through the view's named slots.
+const codeExample = `# Installation
+gem install omnizip
+
+# Basic usage
+require 'omnizip'
+
+# Just extract it
+Omnizip::Extraction::Archive.new('package.zip').extract
+
+# An installer with archives inside archives
+Omnizip::Extraction::Archive.new('installer.msi').extract(
+  recursive_packages: true
+)
+
+# Only what you need
+Omnizip::Extraction::Archive.new('fonts.7z').extract(
+  filter: '**/*.ttf'
+)
+
+Omnizip::Extraction::Archive.new('data.tar.gz').extract(
+  files: ['config/settings.json']
+)`
+---
+
+<BaseLayout title="Nested extraction — Omnizip" path="/ruby/extraction">
+  <ExtractionPage>
+    <CodeBlock client:visible slot="code" language="ruby">{codeExample}</CodeBlock>
+  </ExtractionPage>
+</BaseLayout>

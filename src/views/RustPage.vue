@@ -14,12 +14,14 @@
             <span class="gradient-text">Every codec. Every format.</span> Pure Rust. Zero unsafe.
           </p>
           <p class="text-lg text-light-muted dark:text-dark-muted max-w-2xl mx-auto mb-10">
-            35 crates on crates.io in a 44-package workspace: the codec family ported line by line
-            from the Ruby reference, the Microsoft formats in <span class="font-mono text-base">cabriolet</span>,
-            recursive extraction in <span class="font-mono text-base">excavate-rs</span>, the full
-            archive-container layer and <span class="font-mono text-base">ozip</span>, one deterministic
-            binary for them all &mdash; verified byte-identical against the Ruby and the reference tools
-            on every fixture, on every release.
+            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.137
+            &mdash; with 33 feature-gated modules: the codec family ported line by line from the
+            Ruby reference, the archive-container layer, Microsoft formats
+            (<span class="font-mono text-base">omnizip::microsoft</span>) and recursive extraction
+            (<span class="font-mono text-base">omnizip::nested</span>), plus the
+            <span class="font-mono text-base">ozip</span> CLI and
+            <span class="font-mono text-base">omnizip-ffi</span> cdylib &mdash; verified
+            byte-identical against the Ruby and the reference tools on every fixture, on every release.
           </p>
 
           <!-- Signature: the compression strip — hydrates as a RustStrip island
@@ -91,17 +93,17 @@
     <section class="section-padding">
       <div class="container-wide">
         <div class="text-center mb-12">
-          <span class="eyebrow">The family</span>
+          <span class="eyebrow">The crate</span>
           <h2 class="text-3xl sm:text-4xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
-            One crate per job
+            One crate, every module
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
-            The 32 core crates are on crates.io at v0.21.136 &mdash; codecs, containers,
-            checksums, crypto and the <span class="font-mono text-sm">omnizip-ffi</span> C ABI
-            &mdash; alongside <span class="font-mono text-sm">cabriolet</span> and
-            <span class="font-mono text-sm">excavate-rs</span>, now in the same workspace
-            &mdash; dual licensed MIT OR Apache-2.0. The <span class="font-mono text-sm">ozip</span>
-            CLI ships from the repository. Add exactly what you need.
+            The whole engine is one published crate, <span class="font-mono text-sm">omnizip</span>
+            0.21.137 &mdash; 33 modules, each a Cargo feature. The default feature set is everything;
+            trim the build with <span class="font-mono text-sm">default-features = false</span> and
+            just the modules you need. The <span class="font-mono text-sm">ozip</span> CLI,
+            <span class="font-mono text-sm">omnizip-ffi</span> cdylib and the test harnesses are the
+            unpublished workspace members. Dual licensed MIT OR Apache-2.0.
           </p>
         </div>
 
@@ -114,13 +116,13 @@
             <a
               v-for="crate in group.crates"
               :key="crate.name"
-              :href="'https://crates.io/crates/' + crate.name"
+              :href="'https://docs.rs/omnizip/latest/omnizip/' + crate.name + '/'"
               target="_blank"
               rel="noopener"
               class="crate-card glass-card p-5 block group"
             >
               <div class="flex items-center justify-between mb-2">
-                <span class="font-mono font-semibold text-accent-purple dark:text-accent-purple">{{ crate.name }}</span>
+                <span class="font-mono font-semibold text-accent-purple dark:text-accent-purple">omnizip::{{ crate.name }}</span>
                 <svg class="w-4 h-4 text-light-muted dark:text-dark-muted opacity-0 group-hover:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
@@ -293,7 +295,7 @@
         <slot name="usage-code" />
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center mt-12">
-          <BaseButton as="a" :href="config.docsrs.lzma" target="_blank" rel="noopener" variant="primary" size="lg">
+          <BaseButton as="a" :href="config.docsrs.omnizip" target="_blank" rel="noopener" variant="primary" size="lg">
             API docs on docs.rs
           </BaseButton>
           <BaseButton as="a" :href="config.github.rust" target="_blank" rel="noopener" variant="secondary" size="lg">
@@ -311,10 +313,10 @@ import FormatBadge from '../components/atoms/FormatBadge.vue'
 import config from '../config'
 
 const stats = [
-  { value: '35', label: 'crates on crates.io' },
-  { value: '0', label: 'unsafe blocks in the codec crates' },
+  { value: '33', label: 'modules in one crate' },
+  { value: '0', label: 'unsafe blocks in the crate' },
   { value: '100%', label: 'deterministic encodes' },
-  { value: 'v0.21.136', label: 'live on crates.io' },
+  { value: 'v0.21.137', label: 'live on crates.io' },
   { value: '565k+', label: 'crate downloads' },
   { value: 'MIT/Apache', label: 'dual licensed' },
 ]
@@ -339,68 +341,56 @@ const pipeline = [
 
 const crateGroups = [
   {
-    name: 'General-purpose codecs',
+    name: 'Codecs',
     crates: [
-      { name: 'omnizip-lzma', description: 'LZMA / LZMA2 / XZ / lzip encoder + decoder, ported from the Ruby reference.', formats: ['.xz', '.lzma', '.lz'] },
-      { name: 'omnizip-zstd', description: 'Zstandard frames with FSE, Huffman, sequences and dictionary support.', formats: ['.zst'] },
-      { name: 'omnizip-brotli', description: 'From-spec RFC 7932 implementation with the full quality 0-11 range.', formats: ['.br'] },
-      { name: 'omnizip-deflate', description: 'DEFLATE (RFC 1951) with zlib / gzip / raw output formats.', formats: ['zlib', 'gzip', 'raw'] },
-      { name: 'omnizip-deflate64', description: 'Microsoft\'s DEFLATE64 extension — a true 64 KB window for ZIP method 9.', formats: ['ZIP m9'] },
-      { name: 'omnizip-libdeflate', description: 'In-house libdeflate-compatible DEFLATE, tuned for speed.', formats: ['deflate'] },
-      { name: 'omnizip-bzip2', description: 'BWT + MTF + RLE + Huffman, the classic block sorter in safe Rust.', formats: ['.bz2'] },
-      { name: 'omnizip-lz4', description: 'LZ4 block + frame formats, fast and HC variants.', formats: ['.lz4'] },
-      { name: 'omnizip-snappy', description: 'From-spec Snappy, the fixed-parameter format done exactly.', formats: ['snappy'] },
-    ],
-  },
-  {
-    name: 'Ratio hunters & text specialists',
-    crates: [
-      { name: 'omnizip-ppmd', description: 'PPMd7 + PPMd8 prediction by partial matching with user-tunable memory budgets.', formats: ['PPMd7', 'PPMd8'] },
-      { name: 'omnizip-zpaq', description: 'ZPAQ context mixing with a 7-model portfolio — the archival ratio ceiling.', formats: ['.zpaq'] },
-      { name: 'omnizip-glza', description: 'GLZA grammar-based compression: it learns a grammar for the input, then emits it.', formats: ['GLZA'] },
-      { name: 'omnizip-fsst', description: 'FSST — Fast Static Symbol Table, string preprocessing built for text and CSV.', formats: ['FSST'] },
-      { name: 'omnizip-ricepp', description: 'Rice++ for integer-pixel data: FITS images and sensor streams.', formats: ['ricepp'] },
-    ],
-  },
-  {
-    name: 'Domain codecs',
-    crates: [
-      { name: 'omnizip-flac', description: 'Lossless audio: verbatim, FIXED and full LPC prediction with Rice coding.', formats: ['.flac'] },
-      { name: 'omnizip-blosc', description: 'BLOSC2 multi-codec container — byte/bit shuffle plus LZ4 for scientific arrays.', formats: ['BLOSC2'] },
+      { name: 'lzma', description: 'LZMA / LZMA2 / XZ / lzip encoder + decoder, ported from the Ruby reference.', formats: ['.xz', '.lzma', '.lz'] },
+      { name: 'zstd', description: 'Zstandard frames with FSE, Huffman, sequences and dictionary support.', formats: ['.zst'] },
+      { name: 'brotli', description: 'From-spec RFC 7932 implementation with the full quality 0-11 range.', formats: ['.br'] },
+      { name: 'deflate', description: 'DEFLATE (RFC 1951) with zlib / gzip / raw output formats.', formats: ['zlib', 'gzip', 'raw'] },
+      { name: 'deflate64', description: 'Microsoft\'s DEFLATE64 extension — a true 64 KB window for ZIP method 9.', formats: ['ZIP m9'] },
+      { name: 'libdeflate', description: 'In-house libdeflate-compatible DEFLATE, tuned for speed.', formats: ['deflate'] },
+      { name: 'bzip2', description: 'BWT + MTF + RLE + Huffman, the classic block sorter in safe Rust.', formats: ['.bz2'] },
+      { name: 'lz4', description: 'LZ4 block + frame formats, fast and HC variants.', formats: ['.lz4'] },
+      { name: 'snappy', description: 'From-spec Snappy, the fixed-parameter format done exactly.', formats: ['snappy'] },
+      { name: 'ppmd', description: 'PPMd7 + PPMd8 prediction by partial matching with user-tunable memory budgets.', formats: ['PPMd7', 'PPMd8'] },
+      { name: 'zpaq', description: 'ZPAQ context mixing with a 7-model portfolio — the archival ratio ceiling.', formats: ['.zpaq'] },
+      { name: 'glza', description: 'GLZA grammar-based compression: it learns a grammar for the input, then emits it.', formats: ['GLZA'] },
+      { name: 'fsst', description: 'FSST — Fast Static Symbol Table, string preprocessing built for text and CSV.', formats: ['FSST'] },
+      { name: 'ricepp', description: 'Rice++ for integer-pixel data: FITS images and sensor streams.', formats: ['ricepp'] },
+      { name: 'flac', description: 'Lossless audio: verbatim, FIXED and full LPC prediction with Rice coding.', formats: ['.flac'] },
+      { name: 'blosc', description: 'BLOSC2 multi-codec container — byte/bit shuffle plus LZ4 for scientific arrays.', formats: ['BLOSC2'] },
     ],
   },
   {
     name: 'Archive containers',
     crates: [
-      { name: 'omnizip-archive-core', description: 'The ArchiveReader/ArchiveWriter traits, Entry model, format sniffing, and the extraction security boundary.', formats: ['core'] },
-      { name: 'omnizip-zip', description: 'ZIP with ZIP64 — verified past 4 GiB and 65,535 entries.', formats: ['ZIP rw'] },
-      { name: 'omnizip-tar', description: 'TAR with POSIX/pax extensions, deterministic creation.', formats: ['TAR rw'] },
-      { name: 'omnizip-sevenzip', description: '7z with the full coder mapping, solid archives and 7zAES.', formats: ['7z rw'] },
-      { name: 'omnizip-rar', description: 'RAR5 read/write with AES-256, encrypted headers, multi-volume; RAR4 read with LZSS, PPMd and VM filters.', formats: ['RAR5 rw', 'RAR4 r'] },
-      { name: 'omnizip-iso', description: 'ISO 9660 dual-tree writer — Rock Ridge and Joliet, full metadata in both trees.', formats: ['ISO rw'] },
-      { name: 'omnizip-xar', description: 'XAR packages with XML TOC and per-file checksums.', formats: ['XAR r'] },
-      { name: 'omnizip-cpio', description: 'cpio (newc/CRC) — and the payload container inside RPMs.', formats: ['cpio rw'] },
-      { name: 'omnizip-rpm', description: 'RPM read/write with payloads over our codecs.', formats: ['RPM rw'] },
-      { name: 'omnizip-par2', description: 'PAR2 parity volumes — Reed-Solomon verification and repair.', formats: ['PAR2 rw'] },
-      { name: 'omnizip-ole', description: 'OLE compound documents — the substrate for MSI and legacy Office formats.', formats: ['OLE rw'] },
-      { name: 'omnizip-crypto', description: 'Pure-Rust AES, SHA-2, HMAC, PBKDF2, BLAKE2sp — the crypto the encrypted formats need.', formats: ['crypto'] },
-    ],
-  },
-  {
-    name: 'Infrastructure',
-    crates: [
-      { name: 'omnizip-codecs', description: 'The shared Codec trait, CodecRegistry, CompressionLevel and error types.', formats: ['trait'] },
-      { name: 'omnizip-filters', description: 'BCJ executable-code filters (x86, ARM, ARM64, PPC, SPARC, IA-64) and delta.', formats: ['BCJ', 'delta'] },
-      { name: 'omnizip-checksum', description: 'CRC-32, CRC-64-XZ and CRC-64-ECMA checksums behind one registry.', formats: ['CRC32', 'CRC64'] },
-      { name: 'omnizip-ffi', description: 'The stable C ABI cdylib the Ruby gem rides — codecs, whole-archive reads, MSI install paths.', formats: ['C ABI', 'cdylib'] },
-      { name: 'omnizip', description: 'Umbrella crate re-exporting every codec, container, format, and extraction crate in the workspace.', formats: ['all'] },
+      { name: 'archive_core', description: 'The ArchiveReader/ArchiveWriter traits, Entry model, format sniffing, and the extraction security boundary.', formats: ['core'] },
+      { name: 'zip', description: 'ZIP with ZIP64 — verified past 4 GiB and 65,535 entries.', formats: ['ZIP rw'] },
+      { name: 'tar', description: 'TAR with POSIX/pax extensions, deterministic creation.', formats: ['TAR rw'] },
+      { name: 'sevenzip', description: '7z with the full coder mapping, solid archives and 7zAES.', formats: ['7z rw'] },
+      { name: 'rar', description: 'RAR5 read/write with AES-256, encrypted headers, multi-volume; RAR4 read with LZSS, PPMd and VM filters.', formats: ['RAR5 rw', 'RAR4 r'] },
+      { name: 'iso', description: 'ISO 9660 dual-tree writer — Rock Ridge and Joliet, full metadata in both trees.', formats: ['ISO rw'] },
+      { name: 'xar', description: 'XAR packages with XML TOC and per-file checksums.', formats: ['XAR r'] },
+      { name: 'cpio', description: 'cpio (newc/CRC) — and the payload container inside RPMs.', formats: ['cpio rw'] },
+      { name: 'rpm', description: 'RPM read/write with payloads over our codecs.', formats: ['RPM rw'] },
+      { name: 'par2', description: 'PAR2 parity volumes — Reed-Solomon verification and repair.', formats: ['PAR2 rw'] },
+      { name: 'ole', description: 'OLE compound documents — the substrate for MSI and legacy Office formats.', formats: ['OLE rw'] },
     ],
   },
   {
     name: 'Formats & extraction',
     crates: [
-      { name: 'cabriolet', description: 'Microsoft formats — CAB (none/MSZIP/LZX/Quantum/LZSS), CHM, HLP, LIT, KWAJ, SZDD, OAB, InstallShield — complete read/write.', formats: ['CAB', 'CHM', 'HLP', 'LIT'] },
-      { name: 'excavate-rs', description: 'Recursive nested-archive extraction over zip, tar, gzip, xz, cpio, rpm, xar, OLE, CAB and 7z.', formats: ['ZIP', '7z', 'TAR', 'CAB'] },
+      { name: 'microsoft', description: 'Microsoft formats — CAB (none/MSZIP/LZX/Quantum/LZSS), CHM, HLP, LIT, KWAJ, SZDD, OAB, InstallShield — complete read/write.', formats: ['CAB', 'CHM', 'HLP', 'LIT'] },
+      { name: 'nested', description: 'Recursive nested-archive extraction over zip, tar, gzip, xz, cpio, rpm, xar, OLE, CAB and 7z.', formats: ['ZIP', '7z', 'TAR', 'CAB'] },
+    ],
+  },
+  {
+    name: 'Infrastructure',
+    crates: [
+      { name: 'codecs', description: 'The shared Codec trait, CodecRegistry, CompressionLevel and error types.', formats: ['trait'] },
+      { name: 'filters', description: 'BCJ executable-code filters (x86, ARM, ARM64, PPC, SPARC, IA-64) and delta.', formats: ['BCJ', 'delta'] },
+      { name: 'checksum', description: 'CRC-32, CRC-64-XZ and CRC-64-ECMA checksums behind one registry.', formats: ['CRC32', 'CRC64'] },
+      { name: 'crypto', description: 'Pure-Rust AES, SHA-2, HMAC, PBKDF2, BLAKE2sp — the crypto the encrypted formats need.', formats: ['crypto'] },
     ],
   },
 ]
@@ -412,15 +402,15 @@ const architecturePoints = [
   },
   {
     title: 'Registry dispatch, open for extension',
-    description: 'Adding a codec is one new crate and one register() call. Dispatch code never changes — the open/closed principle applied to codecs.',
+    description: 'Adding a codec is one new module, one Cargo feature and one register() call. Dispatch code never changes — the open/closed principle applied to codecs.',
   },
   {
     title: 'Strict downward layers',
-    description: 'Codecs depend on omnizip-codecs only and never reach into each other. Consumers pick codecs via the registry, never codec internals.',
+    description: 'Codec modules depend on the codecs module only and never reach into each other. Consumers pick codecs via the registry, never codec internals.',
   },
   {
     title: 'Shared utilities, not copy-paste',
-    description: 'The binary arithmetic coder and FNV-1a/DJB2 hashes live in omnizip-codecs and are reused by every codec that needs them.',
+    description: 'The binary arithmetic coder and FNV-1a/DJB2 hashes live in the codecs module and are reused by every codec that needs them.',
   },
 ]
 

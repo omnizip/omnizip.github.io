@@ -10,9 +10,10 @@
           </h1>
           <p class="text-lg text-light-muted dark:text-dark-muted">
             Comprehensive compression library for Ruby — pure Ruby at the core, with the
-            Rust engine (omnizip-rs) accelerating codecs, whole-archive reads and format-reader
-            extraction through the same API. Supports more formats than libarchive, libmspack,
-            7-zip, and xz combined.
+            Rust engine (omnizip-rs) accelerating codecs, whole-archive reads, Microsoft
+            formats (Omnizip::Formats), nested extraction (Omnizip::Extraction) and
+            format-reader extraction through the same API. Supports more formats than
+            libarchive, libmspack, 7-zip, and xz combined.
           </p>
         </div>
         <div class="sig-wall" aria-label="File signature magic numbers of supported formats">
@@ -37,10 +38,10 @@
         </div>
         <div class="stat-card">
           <div class="stat-value">8 + 16</div>
-          <div class="stat-label">Algorithms (Ruby core + Rust codec crates)</div>
+          <div class="stat-label">Algorithms (Ruby core + Rust engine)</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">3800+</div>
+          <div class="stat-value">5900+</div>
           <div class="stat-label">Tests (100% pass)</div>
         </div>
         <div class="stat-card">
@@ -96,6 +97,14 @@
             <FormatBadge format="GZIP" variant="rw" />
             <FormatBadge format="BZIP2" variant="rw" />
             <FormatBadge format="PAR2" variant="rw" tooltip="Reed-Solomon error correction" />
+            <FormatBadge format="CAB" variant="rw" tooltip="Microsoft Cabinet — Omnizip::Formats" />
+            <FormatBadge format="CHM" variant="rw" tooltip="Compiled HTML Help — Omnizip::Formats" />
+            <FormatBadge format="SZDD" variant="rw" tooltip="Single-file LZSS — Omnizip::Formats" />
+            <FormatBadge format="KWAJ" variant="rw" tooltip="Microsoft setup packages — Omnizip::Formats" />
+            <FormatBadge format="HLP" variant="rw" tooltip="QuickHelp &amp; WinHelp — Omnizip::Formats" />
+            <FormatBadge format="LIT" variant="rw" tooltip="Microsoft Reader eBook — Omnizip::Formats" />
+            <FormatBadge format="OAB" variant="rw" tooltip="Offline Address Book — Omnizip::Formats" />
+            <FormatBadge format="InstallShield" variant="read" tooltip="InstallShield 5+ cabinet sets — Omnizip::Formats" />
           </div>
         </div>
       </div>
@@ -172,6 +181,8 @@ const features = [
   { title: 'Pure Ruby', description: 'No native dependencies. Works on MRI, JRuby, TruffleRuby' },
   { title: 'Prebuilt Rust Engine', description: 'Platform gems ship the omnizip-rs cdylib — codecs, whole-archive reads, format-reader extraction and MSI install paths run on Rust with zero compilation; OMNIZIP_NO_RUST=1 forces pure Ruby' },
   { title: 'Rust Archive Tier', description: 'Format-reader extraction — ZIP, 7z, TAR, cpio, ISO, XAR, RAR — routes through the cdylib archive tier (ozip_arch_read_entry), with the pure-Ruby readers as the fallback' },
+  { title: 'Microsoft Formats', description: 'Omnizip::Formats — CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield, complete read/write, with every reader on the in-gem Rust engine' },
+  { title: 'Nested Extraction', description: 'Omnizip::Extraction::Archive walks nested archives (ZIP, 7z, TAR, GZIP, XZ, CAB, RPM, CPIO) recursively — a native engine pass with the pure-Ruby extractors as the fallback' },
   { title: '7-Zip Format', description: 'Full read/write with solid compression, multi-volume' },
   { title: 'XZ Format', description: 'Complete LZMA2 support with XZ Utils compatibility' },
   { title: 'RAR Support', description: 'RAR4 read all/write some, RAR5 full read/write' },
