@@ -57,6 +57,11 @@
               </a>
             </li>
             <li>
+              <a href="/benchmarks" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Benchmarks
+              </a>
+            </li>
+            <li>
               <a :href="config.docs.omnizip" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 Omnizip Docs ↗
               </a>

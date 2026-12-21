@@ -128,6 +128,7 @@ const rubyItems = [
 
 const rustItems = [
   { label: 'omnizip-rs', href: '/rust', hint: '33 modules in one Rust crate' },
+  { label: 'Benchmarks', href: '/benchmarks', hint: 'Every codec vs the reference tools' },
   { divider: true },
   { label: 'Crate on crates.io', href: config.crates.omnizip, external: true },
   { label: 'API docs on docs.rs', href: config.docsrs.omnizip, external: true },
@@ -144,7 +145,9 @@ const isActiveRoute = (path) => {
 const rubyActive = computed(() =>
   ['/ruby/omnizip', '/ruby/formats', '/ruby/extraction'].some((p) => props.currentPath.startsWith(p))
 )
-const rustActive = computed(() => props.currentPath === '/rust')
+const rustActive = computed(() =>
+  ['/rust', '/benchmarks'].includes(props.currentPath)
+)
 
 const closeMobileMenu = () => {
   isMobileMenuOpen.value = false

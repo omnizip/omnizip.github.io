@@ -98,6 +98,15 @@ const ROUTES = [
     ],
   },
   {
+    path: '/benchmarks',
+    markers: [
+      'Every codec against the',
+      'reference tools',
+      'All codecs vs the competition',
+      'Audio: FLAC vs libFLAC',
+    ],
+  },
+  {
     path: '/blog',
     markers: [
       'compression workshop',
@@ -199,6 +208,14 @@ const ROUTES = [
       'One omnizip, one namespace — Microsoft formats and nested extraction become modules',
       'Rust: one crate, 33 feature-gated modules',
       'Ruby: Omnizip::Formats and Omnizip::Extraction',
+    ],
+  },
+  {
+    path: '/blog/2026-12-21-all-codec-benchmarks',
+    markers: [
+      'Every codec against the competition: the 2026-12-21 all-codec benchmark',
+      'Audio: FLAC vs libFLAC',
+      'The honest gaps',
     ],
   },
 ]
