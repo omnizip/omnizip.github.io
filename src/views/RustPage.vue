@@ -14,7 +14,7 @@
             <span class="gradient-text">Every codec. Every format.</span> Pure Rust. Zero unsafe.
           </p>
           <p class="text-lg text-light-muted dark:text-dark-muted max-w-2xl mx-auto mb-10">
-            34 crates on crates.io in a 43-package workspace: the codec family ported line by line
+            35 crates on crates.io in a 44-package workspace: the codec family ported line by line
             from the Ruby reference, the Microsoft formats in <span class="font-mono text-base">cabriolet</span>,
             recursive extraction in <span class="font-mono text-base">excavate-rs</span>, the full
             archive-container layer and <span class="font-mono text-base">ozip</span>, one deterministic
@@ -96,7 +96,7 @@
             One crate per job
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
-            The 32 core crates are on crates.io at v0.21.135 &mdash; codecs, containers,
+            The 32 core crates are on crates.io at v0.21.136 &mdash; codecs, containers,
             checksums, crypto and the <span class="font-mono text-sm">omnizip-ffi</span> C ABI
             &mdash; alongside <span class="font-mono text-sm">cabriolet</span> and
             <span class="font-mono text-sm">excavate-rs</span>, now in the same workspace
@@ -311,10 +311,10 @@ import FormatBadge from '../components/atoms/FormatBadge.vue'
 import config from '../config'
 
 const stats = [
-  { value: '34', label: 'crates on crates.io' },
+  { value: '35', label: 'crates on crates.io' },
   { value: '0', label: 'unsafe blocks in the codec crates' },
   { value: '100%', label: 'deterministic encodes' },
-  { value: 'v0.21.135', label: 'live on crates.io' },
+  { value: 'v0.21.136', label: 'live on crates.io' },
   { value: '565k+', label: 'crate downloads' },
   { value: 'MIT/Apache', label: 'dual licensed' },
 ]
@@ -393,6 +393,7 @@ const crateGroups = [
       { name: 'omnizip-filters', description: 'BCJ executable-code filters (x86, ARM, ARM64, PPC, SPARC, IA-64) and delta.', formats: ['BCJ', 'delta'] },
       { name: 'omnizip-checksum', description: 'CRC-32, CRC-64-XZ and CRC-64-ECMA checksums behind one registry.', formats: ['CRC32', 'CRC64'] },
       { name: 'omnizip-ffi', description: 'The stable C ABI cdylib the Ruby gem rides — codecs, whole-archive reads, MSI install paths.', formats: ['C ABI', 'cdylib'] },
+      { name: 'omnizip', description: 'Umbrella crate re-exporting every codec, container, format, and extraction crate in the workspace.', formats: ['all'] },
     ],
   },
   {
