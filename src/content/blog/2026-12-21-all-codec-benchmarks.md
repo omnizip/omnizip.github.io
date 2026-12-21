@@ -101,8 +101,9 @@ samples.
 ## The honest gaps
 
 1. **PPMd7 is 26–68% behind 7-Zip's PPMd** (0.3245 vs 0.2579 at L6; 0.4118 vs
-   0.2452 at L9). Level 9 is *worse* than level 6 — a level-mapping bug, not
-   just a missing optimization. Decode is an order of magnitude slower
+   0.2452 at L9). Level 9 (order 6) is *worse* than level 6 (order 4), while
+   7-Zip's order-6 PPMd is its best result — a defect in the higher-order model
+   path, not just a missing optimization. Decode is an order of magnitude slower
    (0.3–0.5 vs 4.1–4.4 MiB/s). PPMd8 has the same shape and no reference CLI.
 2. **Deflate64 is 13.5–14.6% larger than 7-Zip's Deflate64** (0.3451 vs
    0.3040/0.3011). Note the 7zz size includes the zip container, so the real
@@ -122,8 +123,9 @@ samples.
 
 ## Follow-up
 
-The PPMd7 level-9 regression and the PPMd model order mapping are the first
-fix; Deflate64 and FLAC encoder speed are next. The harness code is in
+The PPMd7 higher-order model path (its order-6 result at L9 is worse than
+order-4 at L6) is the first fix; Deflate64 and FLAC encoder speed are next.
+The harness code is in
 `omnizip-bench` (`--compare`, `--max-bytes`, `--synthetic-name`) and the raw
 dataset behind these tables is published with the
 [benchmarks page](/benchmarks).
