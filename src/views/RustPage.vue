@@ -269,7 +269,12 @@
         </p>
 
         <p class="text-center mt-6">
-          <a href="/blog/2026-12-21-all-codec-benchmarks" class="text-brand-primary font-medium hover:underline">
+          <a href="/blog/2026-12-22-codec-gaps-closed" class="text-brand-primary font-medium hover:underline">
+            Closing the codec gaps (2026-12-22): PPMd, Deflate64, FLAC and GLZA fixes &rarr;
+          </a>
+        </p>
+        <p class="text-center mt-2">
+          <a href="/blog/2026-12-21-all-codec-benchmarks" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
             All codecs vs the competition: the full 2026-12-21 table &rarr;
           </a>
         </p>

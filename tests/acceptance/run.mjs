@@ -218,6 +218,14 @@ const ROUTES = [
       'The honest gaps',
     ],
   },
+  {
+    path: '/blog/2026-12-22-codec-gaps-closed',
+    markers: [
+      'Closing the codec gaps: PPMd trie repair, Deflate64 64K/lazy, FLAC validity and 1.6% of libFLAC',
+      'the trie stored contexts backwards',
+      'FLAC: valid stereo streams',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
