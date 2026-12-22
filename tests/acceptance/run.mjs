@@ -226,6 +226,14 @@ const ROUTES = [
       'FLAC: valid stereo streams',
     ],
   },
+  {
+    path: '/blog/2026-12-22-ractor-safe-ruby',
+    markers: [
+      'Ractor-safe Ruby: per-Ractor state, frozen constants and a spec suite that proves it',
+      'What was blocking Ractors',
+      'Omnizip.preload_for_ractor!',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
