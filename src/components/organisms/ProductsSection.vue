@@ -18,7 +18,7 @@
         <ProductCard
           title="Omnizip"
           subtitle="Ruby — one gem, one namespace"
-          description="One gem with everything: 15+ archive formats, 7z, ZIP, RAR4/5, TAR, ISO, XAR, RPM, OLE, XZ, GZIP, BZIP2, CPIO, PAR2 — Microsoft formats via Omnizip::Formats and nested extraction via Omnizip::Extraction, all backed by the in-gem Rust engine."
+          description="One gem with everything: 15+ archive formats, 7z, ZIP, RAR4/5, TAR, ISO, XAR, RPM, OLE, XZ, GZIP, BZIP2, CPIO, PAR2 — Microsoft formats via Omnizip::Formats and nested extraction via Omnizip::Extraction, all backed by the in-gem Rust engine. Ractor-safe registries and configuration."
           emoji="📦"
           accent-color="#c5505c"
           :formats="['7z', 'ZIP', 'RAR4', 'RAR5', 'TAR', 'ISO', 'XAR', 'RPM', 'OLE', 'XZ', 'GZIP', 'BZIP2']"
@@ -42,7 +42,7 @@
         <ProductCard
           title="Omnizip for Python"
           subtitle="Wheels — No Compiler Needed"
-          description="One abi3 wheel package: omnizip.microsoft for Microsoft container formats and omnizip.nested for nested-archive extraction. Precompiled for twelve targets across Linux, macOS and Windows."
+          description="One abi3 wheel package: omnizip.microsoft for Microsoft container formats and omnizip.nested for nested-archive extraction. Precompiled for fifteen targets: manylinux2014, musllinux_1_2, macOS universal2 (x86_64 + arm64) and Windows (win32, amd64, arm64)."
           emoji="🐍"
           accent-color="#3776ab"
           :formats="['CAB', 'CHM', 'HLP', 'LIT', 'ZIP', '7z', 'TAR', 'RPM', 'CPIO']"
