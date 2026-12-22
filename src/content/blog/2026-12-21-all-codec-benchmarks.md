@@ -21,6 +21,10 @@ reference CLI that exists for it. The output is now also a permanent page:
 [omnizip.org/benchmarks](/benchmarks), with the raw table, speeds, tool
 versions and reproduce commands.
 
+> **Update 2026-12-22:** the PPMd7/PPMd8, Deflate64 and FLAC gaps below are
+> fixed (and the numbers refreshed) — see
+> [Closing the codec gaps](/blog/2026-12-22-codec-gaps-closed).
+
 ## Method
 
 - Corpus: the 18 Calgary files (3,251,493 bytes) concatenated into one stream,
