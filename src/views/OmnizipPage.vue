@@ -192,7 +192,7 @@ const features = [
   { title: 'PAR2 Archives', description: 'Reed-Solomon error correction and recovery' },
   { title: 'AES-256 Encryption', description: 'Password protection with PBKDF2 key derivation' },
   { title: 'Parallel Processing', description: 'Multi-threaded parallel compression and extraction using Ractors' },
-  { title: 'Ractor-Safe', description: 'Registries, caches and configuration are per-Ractor; codecs run in Ractors on the pure-Ruby tier (FFI stays main-Ractor only), and the parallel pools switch to inline work inside a Ractor. Call Omnizip.preload_for_ractor! first on Ruby 3.3.' },
+  { title: 'Ractor-Safe', description: 'Registries, caches and configuration live on a per-Ractor Omnizip::Context while global read-only tables stay shared. Codecs run in Ractors on the pure-Ruby tier (FFI stays main-Ractor only), and the parallel pools switch to inline work inside a Ractor. Call Omnizip.preload_for_ractor! first on Ruby 3.3.' },
   { title: 'Compression Profiles', description: 'Content-class detection picks the codec automatically' },
   { title: 'Format Converter', description: 'Convert archives between formats, single or batch' },
   { title: 'Verify & Repair', description: 'Archive verification, structural repair, PAR2 create/verify/repair' },
