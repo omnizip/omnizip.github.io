@@ -75,7 +75,7 @@
 
         <FeatureCard
           title="Enterprise Ready"
-          description="5900+ tests with 100% pass rate. Ractor-safe registries, caches and configuration, PAR2 error correction, AES-256 encryption, multi-volume archives, and parallel processing."
+          description="6000+ tests with 100% pass rate. Ractor-safe registries, caches and configuration, PAR2 error correction, AES-256 encryption, multi-volume archives, and parallel processing."
           color="purple"
         >
           <template #icon>

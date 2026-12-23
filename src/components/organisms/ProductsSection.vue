@@ -18,7 +18,7 @@
         <ProductCard
           title="Omnizip"
           subtitle="Ruby — one gem, one namespace"
-          description="One gem with everything: 15+ archive formats, 7z, ZIP, RAR4/5, TAR, ISO, XAR, RPM, OLE, XZ, GZIP, BZIP2, CPIO, PAR2 — Microsoft formats via Omnizip::Formats and nested extraction via Omnizip::Extraction, all backed by the in-gem Rust engine. Ractor-safe registries and configuration."
+          description="One gem with everything: 15+ archive formats, 7z, ZIP, RAR4/5, TAR, ISO, XAR, RPM, OLE, XZ, GZIP, BZIP2, CPIO, PAR2 — Microsoft formats via Omnizip::Formats and nested extraction via Omnizip::Extraction, all backed by the in-gem Rust engine. Ractor-safe registries and configuration; platform gems for Ruby 3.2–4.1."
           emoji="📦"
           accent-color="#c5505c"
           :formats="['7z', 'ZIP', 'RAR4', 'RAR5', 'TAR', 'ISO', 'XAR', 'RPM', 'OLE', 'XZ', 'GZIP', 'BZIP2']"

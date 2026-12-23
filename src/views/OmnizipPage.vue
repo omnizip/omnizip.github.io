@@ -41,7 +41,7 @@
           <div class="stat-label">Algorithms (Ruby core + Rust engine)</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">5900+</div>
+          <div class="stat-value">6000+</div>
           <div class="stat-label">Tests (100% pass)</div>
         </div>
         <div class="stat-card">
@@ -179,7 +179,7 @@ import config from '../config'
 
 const features = [
   { title: 'Pure Ruby', description: 'No native dependencies. Works on MRI, JRuby, TruffleRuby' },
-  { title: 'Prebuilt Rust Engine', description: 'Platform gems ship the omnizip-rs cdylib — codecs, whole-archive reads, format-reader extraction and MSI install paths run on Rust with zero compilation; OMNIZIP_NO_RUST=1 forces pure Ruby' },
+  { title: 'Prebuilt Rust Engine', description: 'Platform gems ship the omnizip-rs cdylib — codecs, whole-archive reads, format-reader extraction and MSI install paths run on Rust with zero compilation; prebuilt for Ruby 3.2–4.1. OMNIZIP_NO_RUST=1 forces pure Ruby' },
   { title: 'Rust Archive Tier', description: 'Format-reader extraction — ZIP, 7z, TAR, cpio, ISO, XAR, RAR — routes through the cdylib archive tier (ozip_arch_read_entry), with the pure-Ruby readers as the fallback' },
   { title: 'Microsoft Formats', description: 'Omnizip::Formats — CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield, complete read/write, with every reader on the in-gem Rust engine' },
   { title: 'Nested Extraction', description: 'Omnizip::Extraction::Archive walks nested archives (ZIP, 7z, TAR, GZIP, XZ, CAB, RPM, CPIO) recursively — a native engine pass with the pure-Ruby extractors as the fallback' },
@@ -192,7 +192,7 @@ const features = [
   { title: 'PAR2 Archives', description: 'Reed-Solomon error correction and recovery' },
   { title: 'AES-256 Encryption', description: 'Password protection with PBKDF2 key derivation' },
   { title: 'Parallel Processing', description: 'Multi-threaded parallel compression and extraction using Ractors' },
-  { title: 'Ractor-Safe', description: 'Registries, caches and configuration are per-Ractor; codecs run in Ractors on the pure-Ruby tier (FFI stays main-Ractor only). Call Omnizip.preload_for_ractor! first on Ruby 3.3.' },
+  { title: 'Ractor-Safe', description: 'Registries, caches and configuration are per-Ractor; codecs run in Ractors on the pure-Ruby tier (FFI stays main-Ractor only), and the parallel pools switch to inline work inside a Ractor. Call Omnizip.preload_for_ractor! first on Ruby 3.3.' },
   { title: 'Compression Profiles', description: 'Content-class detection picks the codec automatically' },
   { title: 'Format Converter', description: 'Convert archives between formats, single or batch' },
   { title: 'Verify & Repair', description: 'Archive verification, structural repair, PAR2 create/verify/repair' },

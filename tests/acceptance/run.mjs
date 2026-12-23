@@ -234,6 +234,14 @@ const ROUTES = [
       'Omnizip.preload_for_ractor!',
     ],
   },
+  {
+    path: '/blog/2026-12-23-ruby-4-1-platform-gems',
+    markers: [
+      'Ruby 4.1 platform gems and Ractor-safe parallel pools',
+      'docker-rake-compiler-dock-1.13',
+      'Ractor-safe parallel pools',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
