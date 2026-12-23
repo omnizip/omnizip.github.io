@@ -42,6 +42,8 @@ working unchanged; two environment limits are documented below.
 
 `Omnizip::RactorState` stores mutable state in the current Ractor's local
 storage (shared by threads inside that Ractor, isolated across Ractors).
+It was later generalized into the per-Ractor `Omnizip::Context`
+(see the [Context architecture](/blog/2026-12-23-context-architecture) post).
 Registries resolve built-ins from frozen constant tables on demand, so a
 fresh Ractor sees every built-in algorithm/checksum/filter without the
 main Ractor's registrations. All constants touched from Ractor code are

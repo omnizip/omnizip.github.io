@@ -242,6 +242,14 @@ const ROUTES = [
       'Ractor-safe parallel pools',
     ],
   },
+  {
+    path: '/blog/2026-12-23-context-architecture',
+    markers: [
+      'One Context per Ractor',
+      'Omnizip.context',
+      'Global read-only data',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
