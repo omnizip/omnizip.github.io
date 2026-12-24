@@ -67,8 +67,10 @@ archives into memory:
 - `omnizip` 0.21.141 on crates.io (0.21.140 shipped the same features; 0.21.141
   fixes a trimmed-feature build regression by moving `RawDeflateStreamingDecoder`
   under `libdeflate` so the wasm feature set compiles without the `deflate`
-  feature); `omnizip-ffi-v0.21.141` carries the platform cdylib tarballs.
-- Ruby gem 0.4.40 — ruby plus 11 platform gems on RubyGems.
+  feature); `omnizip-ffi-v0.21.141` tagged the cdylib line, with the complete
+  platform tarball set following in `omnizip-ffi-v0.21.142`.
+- Ruby gem 0.4.40 — ruby platform gem on RubyGems; the 11 platform gems shipped
+  with 0.4.41 on the 0.21.142 engine.
 - `omnizip` 0.21.141 on PyPI and npm (wheels and wasm built against the
   new crate).
 

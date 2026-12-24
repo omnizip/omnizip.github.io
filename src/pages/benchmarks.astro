@@ -163,8 +163,8 @@ const notes = [...new Set(rows.map((r) => r.note).filter(Boolean))]
         <ul class="list-disc pl-5 space-y-1">
           {notes.map((n) => <li>{n}</li>)}
           <li>Reference rows compare the same algorithm, not always the same container: 7zz Deflate64/PPMd outputs include the zip/7z container; omnizip emits the raw coded stream (plus its small header). LZ4 compares a raw block + 4-byte length prefix against the LZ4 CLI's frame format.</li>
-          <li>Where a delta is positive, omnizip's output is larger than the reference at the same level. Deflate64 is now at parity (−0.89% at L6, +0.05% at L9); PPMd7 (+8.3%/+11.6%) remains a measurable gap; libdeflate is +0.8%/+1.3%. Bzip2, LZMA, Zstd, Brotli, Deflate and Deflate64 are at or within a fraction of a percent of the reference.</li>
-          <li>Updated 2026-12-24: Deflate64 rows refreshed after the adaptive-block BT4 optimal parser (Calgary L6/L9 0.3013; 7zz L6 0.3040, L9 0.3011) with fresh encode/decode timings. PPMd and FLAC throughput columns remain directional measurements on this shared machine.</li>
+          <li>Where a delta is positive, omnizip's output is larger than the reference at the same level. FLAC is now −2.08% vs flac -5 and −0.83% vs flac -8; Deflate64 is at parity (−0.89% at L6, +0.05% at L9); PPMd7 (+8.3%/+11.6%) remains a measurable gap; libdeflate is +0.8%/+1.3%. Bzip2, LZMA, Zstd, Brotli, Deflate, Deflate64 and FLAC are at, below, or within a fraction of a percent of the reference.</li>
+          <li>Updated 2026-12-24: FLAC rows refreshed after LPC windowing and the right/side layout fix (Calgary 0.5031 at 22.8 MiB/s encode / 127.8 MiB/s decode; streams pass flac -t and decode bit-identically with flac -d). Deflate64 rows refreshed after the adaptive-block BT4 optimal parser (Calgary L6/L9 0.3013; 7zz L6 0.3040, L9 0.3011). PPMd throughput columns remain directional measurements on this shared machine.</li>
         </ul>
       </div>
     </div>
