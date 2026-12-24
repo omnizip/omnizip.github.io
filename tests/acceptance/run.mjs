@@ -250,6 +250,14 @@ const ROUTES = [
       'Global read-only data',
     ],
   },
+  {
+    path: '/blog/2026-12-24-xz-dictionary-property',
+    markers: [
+      'XZ dictionary sizes honoured',
+      'lzma2_dict_size_from_prop',
+      '0.21.139',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
