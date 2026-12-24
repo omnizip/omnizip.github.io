@@ -457,6 +457,7 @@ const benchHighlights = [
   { codec: 'bzip2', level: '9', ratio: '0.2738', reference: 'bzip2 -9', referenceRatio: '0.2737', delta: '+0.03%' },
   { codec: 'deflate', level: '9', ratio: '0.3254', reference: 'gzip -9', referenceRatio: '0.3256', delta: '−0.04%' },
   { codec: 'brotli', level: '11', ratio: '0.2649', reference: 'brotli -q 11', referenceRatio: '0.2649', delta: '−0.02%' },
+  { codec: 'deflate64', level: '9', ratio: '0.3013', reference: '7zz Deflate64 -9', referenceRatio: '0.3011', delta: '+0.05%' },
   { codec: 'lz4hc', level: '9', ratio: '0.3890', reference: 'lz4 -9', referenceRatio: '0.3811', delta: '+2.05%' },
 ]
 
