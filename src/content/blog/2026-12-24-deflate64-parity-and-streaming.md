@@ -68,9 +68,9 @@ archives into memory:
   fixes a trimmed-feature build regression by moving `RawDeflateStreamingDecoder`
   under `libdeflate` so the wasm feature set compiles without the `deflate`
   feature); `omnizip-ffi-v0.21.141` tagged the cdylib line, with the complete
-  platform tarball set following in `omnizip-ffi-v0.21.142`.
+  platform tarball set following in `omnizip-ffi-v0.21.143`.
 - Ruby gem 0.4.40 — ruby platform gem on RubyGems; the 11 platform gems shipped
-  with 0.4.41 on the 0.21.142 engine.
+  with 0.4.41 on the 0.21.143 engine.
 - `omnizip` 0.21.141 on PyPI and npm (wheels and wasm built against the
   new crate).
 

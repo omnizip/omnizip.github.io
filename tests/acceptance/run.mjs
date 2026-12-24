@@ -274,6 +274,14 @@ const ROUTES = [
       'Right/side streams are now spec-exact',
     ],
   },
+  {
+    path: '/blog/2026-12-24-brotli-truncated-stream-fix',
+    markers: [
+      'Brotli truncation guard',
+      'mlen = 45057',
+      'dictionary_lookup',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
