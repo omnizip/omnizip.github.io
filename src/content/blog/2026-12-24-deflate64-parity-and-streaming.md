@@ -1,23 +1,23 @@
 ---
 title: "Deflate64 matches 7-Zip, plus resumable DEFLATE and streaming readers"
 date: 2026-12-24
-excerpt: "Omnizip 0.21.140 brings Deflate64 creation to parity with 7-Zip 26.00 (Calgary 0.3013 at L6/L9), adds checkpointable raw-DEFLATE decoding for zran-style random access, and exposes streaming TAR, ZIP, gzip and raw-DEFLATE readers over Read/Seek without loading whole archives. Ruby 0.4.40 ships the same engine."
+excerpt: "Omnizip 0.21.141 brings Deflate64 creation to parity with 7-Zip 26.00 (Calgary 0.3013 at L6/L9), adds checkpointable raw-DEFLATE decoding for zran-style random access, and exposes streaming TAR, ZIP, gzip and raw-DEFLATE readers over Read/Seek without loading whole archives. Ruby 0.4.40 ships the same engine."
 stats:
-  - value: "0.21.140"
+  - value: "0.21.141"
     label: "Rust crate — Deflate64 parity, resumable DEFLATE, streaming readers"
   - value: "0.3013"
     label: "Deflate64 Calgary ratio at L6/L9 (7zz L6: 0.3040, L9: 0.3011)"
   - value: "−7.9%"
     label: "Deflate64 L9 size on Calgary vs 0.21.139 (1,063,580 → 979,662 bytes)"
   - value: "0.4.40"
-    label: "Ruby gem — ruby plus 11 platform gems with the 0.21.140 engine"
+    label: "Ruby gem — ruby plus 11 platform gems with the 0.21.141 engine"
 ---
 
 ## Deflate64 reaches 7-Zip parity (#898)
 
 On the 3,251,493-byte concatenated Calgary corpus:
 
-| level | omnizip 0.21.139 | omnizip 0.21.140 | 7-Zip 26.00 |
+| level | omnizip 0.21.139 | omnizip 0.21.141 | 7-Zip 26.00 |
 |---|---|---|---|
 | L1 | 1,091,112 (0.3356) | 1,061,214 (0.3264) | 1,087,506 (0.3345) |
 | L6 | 1,063,983 (0.3272) | 979,662 (0.3013) | 988,470 (0.3040) |
@@ -64,10 +64,12 @@ archives into memory:
 
 ## Releases
 
-- `omnizip` 0.21.140 on crates.io; `omnizip-ffi-v0.21.140` carries the
-  platform cdylib tarballs.
+- `omnizip` 0.21.141 on crates.io (0.21.140 shipped the same features; 0.21.141
+  fixes a trimmed-feature build regression by moving `RawDeflateStreamingDecoder`
+  under `libdeflate` so the wasm feature set compiles without the `deflate`
+  feature); `omnizip-ffi-v0.21.141` carries the platform cdylib tarballs.
 - Ruby gem 0.4.40 — ruby plus 11 platform gems on RubyGems.
-- `omnizip` 0.21.140 on PyPI and npm (wheels and wasm built against the
+- `omnizip` 0.21.141 on PyPI and npm (wheels and wasm built against the
   new crate).
 
 The next SOTA gaps tracked from the benchmark dataset are filed as
