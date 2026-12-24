@@ -266,6 +266,14 @@ const ROUTES = [
       'Streaming readers over Read/Read+Seek',
     ],
   },
+  {
+    path: '/blog/2026-12-24-flac-parity',
+    markers: [
+      'FLAC reaches libFLAC parity',
+      'smoothstep Tukey(0.5)',
+      'Right/side streams are now spec-exact',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.

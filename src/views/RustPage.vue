@@ -14,7 +14,7 @@
             <span class="gradient-text">Every codec. Every format.</span> Pure Rust. Zero unsafe.
           </p>
           <p class="text-lg text-light-muted dark:text-dark-muted max-w-2xl mx-auto mb-10">
-            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.141
+            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.142
             &mdash; with 33 feature-gated modules: the codec family ported line by line from the
             Ruby reference, the archive-container layer, Microsoft formats
             (<span class="font-mono text-base">omnizip::microsoft</span>) and recursive extraction
@@ -99,7 +99,7 @@
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
             The whole engine is one published crate, <span class="font-mono text-sm">omnizip</span>
-            0.21.141 &mdash; 33 modules, each a Cargo feature. The default feature set is everything;
+            0.21.142 &mdash; 33 modules, each a Cargo feature. The default feature set is everything;
             trim the build with <span class="font-mono text-sm">default-features = false</span> and
             just the modules you need. The <span class="font-mono text-sm">ozip</span> CLI,
             <span class="font-mono text-sm">omnizip-ffi</span> cdylib and the test harnesses are the
@@ -331,7 +331,7 @@ const stats = [
   { value: '33', label: 'modules in one crate' },
   { value: '0', label: 'unsafe blocks in the crate' },
   { value: '100%', label: 'deterministic encodes' },
-  { value: 'v0.21.141', label: 'live on crates.io' },
+  { value: 'v0.21.142', label: 'live on crates.io' },
   { value: '565k+', label: 'crate downloads' },
   { value: 'MIT/Apache', label: 'dual licensed' },
 ]
@@ -372,7 +372,7 @@ const crateGroups = [
       { name: 'glza', description: 'GLZA grammar-based compression: it learns a grammar for the input, then emits it.', formats: ['GLZA'] },
       { name: 'fsst', description: 'FSST — Fast Static Symbol Table, string preprocessing built for text and CSV.', formats: ['FSST'] },
       { name: 'ricepp', description: 'Rice++ for integer-pixel data: FITS images and sensor streams.', formats: ['ricepp'] },
-      { name: 'flac', description: 'Lossless audio: verbatim, FIXED and full LPC prediction with Rice coding.', formats: ['.flac'] },
+      { name: 'flac', description: 'Lossless audio: windowed LPC prediction with Rice coding, right/side stereo layout, 0.5031 Calgary ratio at 22.8 MiB/s encode / 127.8 MiB/s decode.', formats: ['.flac'] },
       { name: 'blosc', description: 'BLOSC2 multi-codec container — byte/bit shuffle plus LZ4 for scientific arrays.', formats: ['BLOSC2'] },
     ],
   },
@@ -458,6 +458,7 @@ const benchHighlights = [
   { codec: 'deflate', level: '9', ratio: '0.3254', reference: 'gzip -9', referenceRatio: '0.3256', delta: '−0.04%' },
   { codec: 'brotli', level: '11', ratio: '0.2649', reference: 'brotli -q 11', referenceRatio: '0.2649', delta: '−0.02%' },
   { codec: 'deflate64', level: '9', ratio: '0.3013', reference: '7zz Deflate64 -9', referenceRatio: '0.3011', delta: '+0.05%' },
+  { codec: 'flac', level: '5', ratio: '0.5031', reference: 'flac -5', referenceRatio: '0.5138', delta: '−2.08%' },
   { codec: 'lz4hc', level: '9', ratio: '0.3890', reference: 'lz4 -9', referenceRatio: '0.3811', delta: '+2.05%' },
 ]
 
