@@ -282,6 +282,14 @@ const ROUTES = [
       'dictionary_lookup',
     ],
   },
+  {
+    path: '/blog/2026-12-25-ractor-deep-audit',
+    markers: [
+      'Ractor deep audit',
+      'Context.share!',
+      'RustBackendRequiredError',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
