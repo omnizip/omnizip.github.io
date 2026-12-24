@@ -258,6 +258,14 @@ const ROUTES = [
       '0.21.139',
     ],
   },
+  {
+    path: '/blog/2026-12-24-deflate64-parity-and-streaming',
+    markers: [
+      'Deflate64 matches 7-Zip',
+      'Resumable raw-DEFLATE decoding',
+      'Streaming readers over Read/Read+Seek',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
