@@ -269,28 +269,23 @@
         </p>
 
         <p class="text-center mt-6">
-          <a href="/blog/2026-12-22-codec-gaps-closed" class="text-brand-primary font-medium hover:underline">
-            Closing the codec gaps (2026-12-22): PPMd, Deflate64, FLAC and GLZA fixes &rarr;
+          <a href="/blog/2026-12-21-all-codec-benchmarks" class="text-brand-primary font-medium hover:underline">
+            Benchmarks: every codec against the reference tools &rarr;
           </a>
         </p>
         <p class="text-center mt-2">
-          <a href="/blog/2026-12-21-all-codec-benchmarks" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
-            All codecs vs the competition: the full 2026-12-21 table &rarr;
+          <a href="/blog/2026-12-24-flac-parity" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
+            FLAC reaches libFLAC parity: 0.5031 ratio, 22.8 / 127.8 MiB/s &rarr;
           </a>
         </p>
         <p class="text-center mt-2">
-          <a href="/blog/2026-12-19-sota-parity" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
-            Reference-tool parity: the last gaps close (2026-12-19) &rarr;
-          </a>
-        </p>
-        <p class="text-center mt-2">
-          <a href="/blog/2026-12-18-compression-benchmarks" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
-            The full Calgary table, the encoder speedups and the honest caveats &rarr;
+          <a href="/blog/2026-12-24-deflate64-parity-and-streaming" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
+            Deflate64 matches 7-Zip, plus resumable DEFLATE and streaming readers &rarr;
           </a>
         </p>
         <p class="text-center mt-2">
           <a href="/blog/2026-08-23-omnizip-rs-announcement" class="text-sm text-light-muted dark:text-dark-muted hover:underline">
-            The enwik8 launch benchmarks (lzma/9 24.9%, zstd/16 222.8 MiB/s decode) &rarr;
+            The omnizip crate: 33 feature-gated modules, zero unsafe code &rarr;
           </a>
         </p>
       </div>

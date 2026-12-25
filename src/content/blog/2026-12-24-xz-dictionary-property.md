@@ -52,7 +52,15 @@ support.
 ## Releases
 
 - `omnizip` 0.21.139 on crates.io; `omnizip-ffi-v0.21.139` carries all
-  11 platform tarballs.
-- Ruby gem 0.4.39 — ruby plus 11 platform gems on RubyGems.
+  11 platform tarballs. The fix is in every later release (current 0.21.143).
+- Ruby gem 0.4.39 — ruby plus 11 platform gems on RubyGems; current 0.4.43.
 - The LimniFS downstream pin moved to `2bce047e` (limnifs#480), whose XZ
   dictionary test accepts the fixed decoder.
+
+## Get it
+
+- `cargo add omnizip` — [omnizip.org/rust](/rust)
+- `gem install omnizip` 0.4.43 · `pip install omnizip` 0.21.143 ·
+  `npm install omnizip` 0.21.143
+- Benchmark context: [every codec against the reference tools](/blog/2026-12-21-all-codec-benchmarks) ·
+  [omnizip.org/benchmarks](/benchmarks)

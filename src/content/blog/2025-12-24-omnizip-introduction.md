@@ -1,111 +1,122 @@
 ---
-title: Introducing Omnizip — pure Ruby compression, zero dependencies
+title: "Introducing Omnizip: one compression engine for every runtime"
 date: 2025-12-24
-excerpt: "Five releases in three days: pure Ruby LZMA, PPMd, Zstandard and friends, reading and writing 7z, ZIP, TAR, ISO, XZ, BZIP2 — and now RAR4 and RAR5. No C extensions, no system libraries, every platform Ruby runs on."
+excerpt: "Omnizip began as a pure-Ruby compression library and grew into a pure-Rust engine that Rust, Ruby, Python and TypeScript all bind to. Here is what it covers, how the tiers fit together, and how to install it."
 stats:
-  - value: 10+
-    label: archive formats read & write
-  - value: 8+
-    label: compression algorithms
-  - value: 0
-    label: native dependencies
-  - value: 5
-    label: releases in 3 days
+  - value: "4"
+    label: "runtimes — Rust, Ruby, Python, TypeScript"
+  - value: "0"
+    label: "unsafe blocks in the engine"
+  - value: "33"
+    label: "feature-gated modules in one Rust crate"
+  - value: "100%"
+    label: "deterministic encodes"
 ---
 
 ## The problem we kept hitting
 
-Want to read a 7z file from Ruby? You shell out to `7z` and parse text.
-Want to create a RAR archive? You pray the binary exists on the container image.
-Every serious Ruby compression option is either a pipe to a system tool or a C
-binding over libarchive, zlib, or xz.
+Want to read a 7z file from Ruby? Shell out to `7z` and parse text. Create a
+RAR archive? Hope the binary exists on the container image. Every serious
+compression option outside a native app is a pipe to a system tool or a C
+binding over libarchive, zlib or xz — portable only as far as your deployment
+target, and a compiled supply chain in places you would rather not have one.
 
-That means your compression layer is only as portable as your deployment
-target. It breaks on JRuby and TruffleRuby. It drags a compiled supply chain
-into places — document toolchains, CI runners, locked-down appliances — where
-you really don't want it.
+Omnizip started as an answer in pure Ruby: a complete reference
+implementation of the codecs and archive formats with no native dependencies.
+It then became a pure-Rust engine with zero `unsafe` code, and one package per
+runtime binding to it — while the Ruby reference stays byte-identical as the
+portable fallback.
 
-So we wrote the compression layer in Ruby. All of it.
+## What it covers
 
-## What shipped this week
+**Archive containers** — ZIP/ZIP64, 7z (solid archives, 7zAES), TAR
+(POSIX/pax), cpio, ISO 9660 (Rock Ridge + Joliet), XAR, RPM, RAR5 (AES-256,
+encrypted headers, multi-volume), RAR4 read, PAR2 (verify + repair), OLE
+compound documents and MSI installs.
 
-Omnizip went from first commit to five releases in three days, and the
-launch-week feature set is already the broadest pure-Ruby compression library
-we know of:
+**Codecs** — LZMA/LZMA2/XZ/lzip, Zstandard, Brotli (q0–11), bzip2, PPMd7,
+PPMd8, DEFLATE (zlib, gzip, raw, resumable snapshots), libdeflate, Deflate64,
+LZ4/LZ4HC, Snappy, ZPAQ, GLZA, FSST, FLAC, rice++, BLOSC2.
 
-**Archive formats** — full read *and* write:
+**Microsoft formats** — CAB, CHM, HLP, LIT, SZDD, KWAJ, OAB and InstallShield
+cabinets, complete read/write — see
+[Microsoft formats in Omnizip](/blog/2026-01-15-cabriolet-availability).
 
-- **7z** with solid compression, multi-volume support and AES-256
-- **ZIP** including ZIP64 and WinZip AES encryption
-- **TAR** with POSIX extensions
-- **ISO 9660** with Rock Ridge and Joliet
-- **XZ**, **GZIP**, **BZIP2** single-file compression
-- **RAR4** — read all compression methods, write STORE/FASTEST/NORMAL
-- **RAR5** — full read/write with STORE and LZMA, multi-volume, solid
-  archives, AES-256 encryption, and PAR2 recovery records
-- **PAR2** parity volumes for detecting and *repairing* corruption using
-  Reed-Solomon codes
+**Nested extraction** — archives inside archives, recursively, behind one
+call — see
+[Nested archive extraction](/blog/2026-02-25-excavate-adoption).
 
-**Compression algorithms** — LZMA and LZMA2 (SDK-compatible, decodable by
-XZ Utils and 7-Zip), BZip2, PPMd7 and PPMd8, Deflate, Deflate64,
-Zstandard, and Store.
+## One engine, four bindings
 
-**Preprocessing filters** — the BCJ family for executable code (x86, ARM,
-ARM64, PPC, SPARC, IA-64), BCJ2, and Delta — so binaries and tabular data
-compress like they should.
+The Rust crate `omnizip` is the engine. Every runtime wraps the same engine
+and ships precompiled artifacts, so installing needs no compiler:
 
-There's a command-line interface (`omnizip archive create …`) and a clean
-object API, and every archive and result class is Enumerable, because this
-is still Ruby and it should feel like it.
-
-## The honest tradeoff
-
-Pure Ruby is 10–60x slower than the native libraries. We're not going to
-pretend otherwise. Omnizip is built for the cases where *portable, auditable
-and dependency-free* beats *fast*: document pipelines, archival tooling,
-cross-platform packaging, anywhere you'd rather not compile C.
-
-If you need every last megabyte per second, bind the C library. If you need
-compression that goes everywhere Ruby goes — MRI, JRuby, TruffleRuby, no
-compiler in sight — that's what this is.
-
-## It reads like Ruby
+| Runtime | Install | Package |
+|---|---|---|
+| Rust | `cargo add omnizip` | the crate itself |
+| Ruby | `gem install omnizip` | precompiled platform gems |
+| Python | `pip install omnizip` | abi3 wheels |
+| TypeScript | `npm install omnizip` | WebAssembly |
 
 ```ruby
-gem install omnizip
+require "omnizip"
+
+Omnizip.compress_file("input.txt", "output.zip")
+Omnizip.extract_archive("archive.zip", "output/")
+entries = Omnizip.list_archive("archive.zip")
 ```
 
-```ruby
-require 'omnizip'
+```python
+import omnizip
 
-# Create a 7z archive
-Omnizip::Formats::SevenZip::Writer.create('archive.7z') do |sz|
-  sz.add_file('document.pdf')
-  sz.add_directory('photos/')
-end
+blob = omnizip.compress(b"hello " * 1000, "zstd", level=3)
+assert omnizip.decompress(blob, "zstd") == b"hello " * 1000
 
-# Read it back
-Omnizip::Formats::SevenZip::Reader.open('archive.7z') do |sz|
-  sz.extract_all('output/')
-  sz.entries.each { |e| puts e.name }
-end
-
-# One-liners
-Omnizip.compress_file('input.txt', 'output.zip')
-Omnizip.extract_archive('archive.zip', 'output/')
-entries = Omnizip.list_archive('archive.zip')
+omnizip.extract_archive("archive.zip", "output/")
 ```
 
-## Built to grow
+```js
+// npm install omnizip
+import init, { compress, decompress } from "omnizip";
 
-Formats register themselves into a registry; algorithms implement a shared
-contract. Adding a format is adding a class, not editing a switch statement
-somewhere in the core. That architecture is why this week could move this
-fast — and why there's more coming.
+await init();
+const blob = compress(new TextEncoder().encode("hello"), "zstd", 3);
+```
 
-The repository, documentation and RubyGems page are live. Pull it down,
-throw your weirdest archive at it, and tell us what breaks.
+```rust
+use omnizip::zstd::{compress, ZstdLevel};
 
-- Documentation: <https://www.omnizip.org/ruby/omnizip>
-- Source: <https://github.com/omnizip/omnizip>
-- Gem: <https://rubygems.org/gems/omnizip>
+let packed = compress(data, ZstdLevel::Default)?;
+```
+
+There is also a command-line front end, `ozip`:
+
+```sh
+ozip xz -6 file               # compress
+ozip -d file.xz               # decompress
+ozip x archive.zip -C out/    # extract (format auto-detected)
+ozip t archive.7z             # list entries
+ozip verify ARCHIVE           # structural + checksum verification
+```
+
+## What we hold ourselves to
+
+- **Zero unsafe.** `#![forbid(unsafe_code)]` is enforced across the engine
+  workspace.
+- **Deterministic.** Same input and options give the same output bytes on
+  every run and platform — the property content-addressed storage depends on.
+- **No compiler at install.** Platform gems, wheels and wasm are published per
+  target; source installs fall back to the pure-Ruby reference when no Rust
+  toolchain is present.
+- **One implementation of each algorithm.** Rust is the fast path; Ruby is
+  the portable, readable reference, verified against it byte-for-byte.
+
+## Get started
+
+- Ruby: [omnizip.org/ruby/omnizip](/ruby/omnizip) ·
+  [RubyGems](https://rubygems.org/gems/omnizip)
+- Rust: [omnizip.org/rust](/rust) ·
+  [crates.io](https://crates.io/crates/omnizip)
+- Benchmarks: [omnizip.org/benchmarks](/benchmarks)
+- Source: [github.com/omnizip/omnizip-rs](https://github.com/omnizip/omnizip-rs) ·
+  [github.com/omnizip/omnizip](https://github.com/omnizip/omnizip)
