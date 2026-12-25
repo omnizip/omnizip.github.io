@@ -119,13 +119,15 @@ that matter for anyone content-addressing compressed output:
 - **The engine ships everywhere.** Platform gems carry the precompiled binary
   for eleven targets — Linux glibc and musl on x86_64/aarch64/arm, macOS
   arm64/x86_64, Windows ucrt x64/arm64 and mingw32 — with native bundles for
-  Ruby 3.2 through 4.1 in every gem. Ruby 4.1 is in the CI matrix and the
-  platform ABI set.
+  Ruby 3.2 through 4.0 in every gem. The 4.1 bundle is held back until the
+  cross-build image carries a released Ruby 4.1.0 (the current image's
+  4.1.0-preview1 ABI is rejected by Ruby 4.1.0); on 4.1 the cdylib tier and
+  the pure-Ruby readers carry the load, and the extension compiles from
+  source given a toolchain.
 - **Ruby 4.1.0 final (0.4.44).** With Ruby 4.1.0 released on 2026-12-25, the
   gem floors `lutaml` at 0.12.47 — the first release with Ruby 4.1 platform
-  gems — so a Ruby 4.1 install compiles nothing, and the shipped-artifact
-  audit now also proves the published platform gem loads its 4.1 native
-  bundle on 4.1.
+  gems — so a Ruby 4.1 install compiles no dependencies, and the
+  shipped-artifact audit now includes Ruby 4.1 legs.
 
 ## Where the numbers live
 
