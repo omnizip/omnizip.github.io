@@ -10,7 +10,7 @@ stats:
   - value: "127.8 MiB/s"
     label: "FLAC decode throughput (was 72.6 MiB/s; libFLAC -5 126.2, -8 111.1)"
   - value: "0.21.143"
-    label: "Rust crate — FLAC parity in 0.21.142, brotli fuzz fix in 0.21.143; Ruby 0.4.41, PyPI and npm bindings on the same engine"
+    label: "Rust crate — FLAC parity in 0.21.142, brotli fuzz fix in 0.21.143; Ruby 0.4.43 (ruby + 11 platform gems), PyPI and npm on the same engine"
 ---
 
 ## LPC analysis needed a window
@@ -62,8 +62,8 @@ locks all three stereo layouts.
 
 - `omnizip` 0.21.142 on crates.io (FLAC parity); 0.21.143 adds the brotli
   truncated-stream fix; `omnizip-ffi-v0.21.143` carries the cdylib tarballs.
-- Ruby gem 0.4.41 (ruby + platform gems on the 0.21.143 engine), PyPI and
-  npm `omnizip` 0.21.143.
+- Ruby gem 0.4.43 — ruby plus 11 precompiled platform gems on the 0.21.143
+  engine (FLAC parity shipped in 0.4.41), plus PyPI and npm `omnizip` 0.21.143.
 - New tests cover the ratio/determinism contract, reference `flac -t`
   stream validity (skips when the CLI is absent), a release-mode throughput
   budget (≥10 MiB/s encode, ≥100 MiB/s decode), partition-tree equivalence
@@ -72,3 +72,11 @@ locks all three stereo layouts.
 The determinism recording for `flac/binary_short` was refreshed for the
 intentional encoder-output change; all other recorded codec hashes are
 unchanged.
+
+## Get it
+
+- `cargo add omnizip` — [omnizip.org/rust](/rust)
+- `gem install omnizip` 0.4.43 · `pip install omnizip` 0.21.143 ·
+  `npm install omnizip` 0.21.143
+- Benchmark context: [every codec against the reference tools](/blog/2026-12-21-all-codec-benchmarks) ·
+  [omnizip.org/benchmarks](/benchmarks)

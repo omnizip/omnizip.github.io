@@ -44,5 +44,13 @@ including multi-metablock and reference-encoded streams) passes.
 
 - `omnizip` 0.21.143 on crates.io; `omnizip-ffi-v0.21.143` carries the
   platform cdylib tarballs.
-- Ruby gem 0.4.41 platform gems, PyPI and npm `omnizip` 0.21.143 ship the
-  same engine.
+- Ruby gem 0.4.43 — ruby plus 11 precompiled platform gems — and PyPI/npm
+  `omnizip` 0.21.143 ship the same engine (the guard shipped in Ruby 0.4.41).
+
+## Get it
+
+- `cargo add omnizip` — [omnizip.org/rust](/rust)
+- `gem install omnizip` 0.4.43 · `pip install omnizip` 0.21.143 ·
+  `npm install omnizip` 0.21.143
+- Benchmark context: [every codec against the reference tools](/blog/2026-12-21-all-codec-benchmarks) ·
+  [omnizip.org/benchmarks](/benchmarks)

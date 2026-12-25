@@ -117,137 +117,60 @@ const ROUTES = [
   {
     path: '/blog/2025-12-24-omnizip-introduction',
     markers: [
-      'Introducing Omnizip — pure Ruby compression, zero dependencies',
-      'Five releases in three days',
-      'So we wrote the compression layer in Ruby. All of it.',
+      'Introducing Omnizip: one compression engine for every runtime',
+      'The problem we kept hitting',
+      'One engine, four bindings',
     ],
   },
   {
     path: '/blog/2026-01-15-cabriolet-availability',
     markers: [
-      'Cabriolet — every Microsoft compression format, in pure Ruby',
+      'Microsoft formats in Omnizip: CAB, CHM, HLP, LIT and the rest',
       'The formats everyone forgot',
-      'complete bidirectional support for all seven formats',
+      'What is covered',
+      'Who needs this?',
     ],
   },
   {
     path: '/blog/2026-02-25-excavate-adoption',
     markers: [
-      'Excavate joins the Omnizip family',
+      'Nested archive extraction with Omnizip::Extraction',
       'Born in Fontist',
-      'The extractor that grew there was called Excavate',
+      'What it does',
+      'Where it lives',
     ],
   },
   {
     path: '/blog/2026-08-23-omnizip-rs-announcement',
     markers: [
-      'omnizip-rs is here — 18 pure Rust compression crates, verified against Ruby, live on crates.io',
-      'The short version',
-      'Ruby gave us correctness and portability.',
-    ],
-  },
-  {
-    path: '/blog/2026-08-24-omnizip-vs-system-tools',
-    markers: [
-      'Same bytes, three speeds — Omnizip versus the system tools',
-      'The question we keep getting',
-      'it deserves numbers instead of adjectives',
-    ],
-  },
-  {
-    path: '/blog/2026-08-28-omnizip-rs-0-21',
-    markers: [
-      'omnizip-rs 0.21 — the container layer, ozip, and the parity march',
-      'What happened since the launch',
-      'This post covers everything since',
+      'The omnizip crate: pure-Rust compression, zero unsafe code',
+      'One crate, every module',
+      'Why determinism is the headline, not the footnote',
     ],
   },
   {
     path: '/blog/2026-12-12-rust-accelerated-gems',
     markers: [
-      'Every gem now carries a Rust engine',
-      'The architecture',
-      'The release train',
-    ],
-  },
-  {
-    path: '/blog/2026-12-18-full-rust-parity',
-    markers: [
-      'Full Rust parity — every reader in the Omnizip suite now runs on the Rust engine',
-      'Cabriolet 0.3.9: all eight format readers on cabriolet 0.1.5',
-      'The fallback is the contract',
-    ],
-  },
-  {
-    path: '/blog/2026-12-18-compression-benchmarks',
-    markers: [
-      'Calgary against the reference tools',
-      '1,059,219',
-      'Honest caveats',
-    ],
-  },
-  {
-    path: '/blog/2026-12-18-magnus-seam-and-flac-fix',
-    markers: [
-      'The magnus seam',
-      'The FLAC bug that proved the gate',
-      'Errors are the seam',
+      'Rust engines inside the packages: precompiled platform gems, wheels and wasm',
+      'The tier rule',
+      'Three real bugs benchmarks exposed',
     ],
   },
   {
     path: '/blog/2026-12-20-one-omnizip',
     markers: [
-      'One omnizip, one repository per language',
-      'The short version',
-      'One engine, four bindings',
-    ],
-  },
-  {
-    path: '/blog/2026-12-21-one-namespace',
-    markers: [
-      'One omnizip, one namespace — Microsoft formats and nested extraction become modules',
-      'Rust: one crate, 33 feature-gated modules',
-      'Ruby: Omnizip::Formats and Omnizip::Extraction',
+      'One omnizip package for every runtime — and how to migrate',
+      'Migrating existing code',
+      'What happens to the old packages',
     ],
   },
   {
     path: '/blog/2026-12-21-all-codec-benchmarks',
     markers: [
-      'Every codec against the competition: the 2026-12-21 all-codec benchmark',
+      'Benchmarks: every codec against the reference tools',
       'Audio: FLAC vs libFLAC',
-      'The honest gaps',
-    ],
-  },
-  {
-    path: '/blog/2026-12-22-codec-gaps-closed',
-    markers: [
-      'Closing the codec gaps: PPMd trie repair, Deflate64 64K/lazy, FLAC validity and 1.6% of libFLAC',
-      'the trie stored contexts backwards',
-      'FLAC: valid stereo streams',
-    ],
-  },
-  {
-    path: '/blog/2026-12-22-ractor-safe-ruby',
-    markers: [
-      'Ractor-safe Ruby: per-Ractor state, frozen constants and a spec suite that proves it',
-      'What was blocking Ractors',
-      'Omnizip.preload_for_ractor!',
-    ],
-  },
-  {
-    path: '/blog/2026-12-23-ruby-4-1-platform-gems',
-    markers: [
-      'Ruby 4.1 platform gems and Ractor-safe parallel pools',
-      'docker-rake-compiler-dock-1.13',
-      'Ractor-safe parallel pools',
-    ],
-  },
-  {
-    path: '/blog/2026-12-23-context-architecture',
-    markers: [
-      'One Context per Ractor',
-      'Omnizip.context',
-      'Global read-only data',
+      'Per-file Calgary: the everyday codecs',
+      'The remaining gaps',
     ],
   },
   {
@@ -280,14 +203,6 @@ const ROUTES = [
       'Brotli truncation guard',
       'mlen = 45057',
       'dictionary_lookup',
-    ],
-  },
-  {
-    path: '/blog/2026-12-25-ractor-deep-audit',
-    markers: [
-      'Ractor deep audit',
-      'Context.share!',
-      'RustBackendRequiredError',
     ],
   },
   {

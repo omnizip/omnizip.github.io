@@ -1,81 +1,75 @@
 ---
-title: "Every gem now carries a Rust engine — and the numbers behind it"
+title: "Rust engines inside the packages: precompiled platform gems, wheels and wasm"
 date: 2026-12-12
-excerpt: "The Omnizip suite's Ruby gems are no longer pure Ruby with a native option — they ship Rust engines inside the gem itself, precompiled per platform. This post is the full account: the in-gem extension architecture, the release train, the engine work it forced (including three real bugs benchmarking against cabextract exposed), and the measured results."
+excerpt: "Install omnizip and the Rust engine comes with it — precompiled for eleven Ruby platform targets (ABIs 3.2–4.1), fifteen Python wheels, and WebAssembly on npm. When the engine cannot load, the pure-language reference takes over with the same API and the same bytes."
 stats:
-  - value: 30×
+  - value: "30×"
     label: "faster MSI extraction than the pure-Ruby path"
-  - value: 1.5s
+  - value: "1.5s"
     label: "for a 40 MB installer the pure-Ruby path cannot extract"
-  - value: 12
-    label: "platform gems per release, installed without a compiler"
-  - value: 3
-    label: "gems carrying in-gem engines: omnizip, cabriolet, excavate"
+  - value: "11 + 15"
+    label: "precompiled Ruby platform gems, Python abi3 wheels — no compiler at install"
+  - value: "5"
+    label: "Ruby ABIs in every platform gem — 3.2 through 4.1"
 ---
 
-Every Ruby gem in the Omnizip suite — [Omnizip](/ruby/omnizip),
-[Cabriolet](/ruby/cabriolet), and [Excavate](/ruby/excavate) — now ships
-its Rust engine **inside the gem**. Not as a companion gem you opt into:
-the extension is part of the package, compiled at install when a
-toolchain is present, precompiled per platform when it is not, and
-transparently absent when the runtime cannot load it. The Ruby code you
-call is the same; the bytes that come back are the same; the speed is
-not.
+## What changed
 
-## The architecture
+Every Omnizip package now ships the Rust engine **precompiled inside the
+package**:
 
-Each gem carries an `ext/` crate built with [rb-sys] and [magnus], bound
-to the engine crates on crates.io:
+- **Ruby** — `gem install omnizip` picks the platform gem for your target:
+  Linux glibc and musl on x86_64 / aarch64 / arm, macOS arm64 and x86_64, and
+  Windows `x64-mingw-ucrt`, `aarch64-mingw-ucrt` and `x64-mingw32`. Each gem
+  carries native bundles for Ruby ABIs 3.2, 3.3, 3.4, 4.0 and 4.1
+  (requirement `>= 3.2, < 4.2.dev`).
+- **Python** — `pip install omnizip` gets one of fifteen `cp310-abi3` wheels:
+  manylinux and musllinux (x86_64, aarch64, armv7l, i686, plus ppc64le, s390x
+  and riscv64 on glibc), macOS universal2, Windows win32 / amd64 / arm64.
+- **TypeScript / JavaScript** — `npm install omnizip` gets one prebuilt
+  WebAssembly module.
+- **Rust** — `cargo add omnizip` is the engine itself.
 
-- **cabriolet** → `cabriolet` (the CAB engine): listing, extraction,
-  multi-cabinet search, bulk decode.
-- **excavate** → `excavate-rs` (the recursive walker): one-pass
-  single-level extraction for every engine-covered format.
-- **omnizip** → the `omnizip-ffi` cdylib: codec-level compression and
-  whole-archive reads, plus the new MSI install-level surface
-  (`ozip_msi_*`).
+No compiler, no system libraries, no build step on install. And when no
+prebuilt artifact matches — JRuby, TruffleRuby, an unusual target, a source
+install without a Rust toolchain — the package still installs and runs on the
+pure-language reference implementation. On Ruby, a source install's extconf
+falls back to a no-op Makefile when there is no Rust toolchain rather than
+failing the install.
 
-The tier switch follows one rule everywhere: **the engine takes the
-first pass, and the Ruby implementation is the fallback.** An older
-cdylib, a JRuby, a machine without the extension — every path degrades
-to the pure-Ruby reader without a code change. `CABRIOLET_PURE_RUBY=1`,
-`EXCAVATE_PURE_RUBY=1`, and `OMNIZIP_NO_RUST=1` force it explicitly.
+## The tier rule
 
-Installing is deliberately boring: the platform gems (six platforms ×
-four Ruby versions for cabriolet and excavate; twelve platforms for
-omnizip) carry the compiled extension, and the source gem's extconf
-**falls back to the no-op Makefile when no Rust toolchain exists**
-rather than failing the install — a regression the 0.4.18 arm smoke
-legs caught and 0.3.6/1.1.6 fixed.
+Engine first pass, pure-language fallback, same API, same output:
 
-## What benchmarking against cabextract exposed
+- The Rust engine runs first when its extension is loaded — on Ruby, the
+  `omnizip-ffi` cdylib plus the in-gem magnus extensions
+  `Omnizip::Formats::Native` and `Omnizip::Extraction::Native`; on Python,
+  `omnizip._native`; on npm, WebAssembly.
+- Any engine error hands the same operation to the pure implementation.
+- Force the pure tier: `OMNIZIP_NO_RUST=1` (codecs and archives),
+  `OMNIZIP_MICROSOFT_PURE_RUBY=1` (Microsoft formats),
+  `OMNIZIP_NESTED_PURE_RUBY=1` (nested extraction); `OMNIZIP_BACKEND=ruby|rust|auto`
+  pins the codec tier. `OMNIZIP_FFI_DYLIB=/path/to/libomnizip_ffi` loads a
+  specific cdylib build.
 
-"Beat the incumbents" starts with running the same files through the
-incumbents. On the lessmsi corpus — the installers the Ruby suite has
-always been verified against — three real defects surfaced:
+On Ruby the cdylib binds through stdlib Fiddle on MRI and the `ffi` gem
+elsewhere (JRuby, TruffleRuby), including inside worker Ractors.
 
-1. **MSI table streams are column-major.** The engine's parser read
-   them row-major, corrupting every cell past the third column of every
-   table. The Ruby parser had it right all along; the port did not.
-2. **MS-CFB sector offsets.** The compound-file reader placed sector
-   *n* at `512 + n × sector_size`. The spec places it at
-   `(n + 1) << sector_shift` — the header occupies a full sector unit.
-   Only 512-byte-sector files coincide; Apple's 40 MB installer (4 KB
-   sectors) read a garbage FAT and aborted with "fat loop".
-3. **Quadratic bulk extraction.** Per-file extraction re-decoded the
-   file's whole folder on every call. Apple's installer — one folder,
-   912 blocks, hundreds of files — took 27.9 s. A single-pass
-   `extract_all` (one decode per folder, cabriolet 0.1.2) took the same
-   run to 1.2 s.
+## What runs on the engine
 
-All three are fixed, regression-tested against the corpus, and
-released: cabriolet 0.1.2 / omnizip 0.21.122 on crates.io; cabriolet
-0.3.7, excavate 1.1.7, and omnizip 0.4.20 on RubyGems.
+- **All codecs** — LZMA/LZMA2/XZ, zstd, brotli, bzip2, DEFLATE, Deflate64,
+  PPMd7/PPMd8, LZ4, Snappy, ZPAQ, GLZA, FSST, FLAC, rice++, BLOSC2. Rust is
+  the authority for codec output; the pure-Ruby port mirrors it byte for byte
+  (PPMd7 included).
+- **Archive readers and extraction** — ZIP, 7z, TAR, cpio, ISO, XAR, RAR, MSI
+  install paths, and listing metadata.
+- **Microsoft formats** — CAB, CHM, HLP, LIT, SZDD, KWAJ, OAB, InstallShield.
+- **Nested extraction** — `extract_recursive` in one engine pass.
 
 ## The numbers
 
-Measured on this machine (Apple M-series, release builds, warm cache),
-extracting to resolved install paths:
+Measured on an Apple M-series machine, release builds, warm cache, extracting
+to resolved install paths:
 
 | Workload | Pure Ruby | Rust engine | Speedup |
 |---|---|---|---|
@@ -84,31 +78,36 @@ extracting to resolved install paths:
 | Apple 40 MB MSI — 360 unique paths | **fails** (decoder error) | **1.53 s** | — |
 | Apple cabinet raw — 499 files | **fails** | **1.21 s** | — |
 
-Against the native tools, honestly: `cabextract` decodes the raw Apple
-cabinet in 0.63 s and 7-Zip in 0.62 s — their LZX decoders are
-hand-tuned C and faster at raw byte decode. But neither resolves MSI
-install paths (they dump cabinet-internal names), neither recurses
-into nested archives, and neither is embeddable in a Ruby or Python
-process without shelling out. The pure-Ruby path — the same code
-Fontist ships — could not extract the 40 MB installer at all.
+Against the native tools, honestly: `cabextract` decodes the raw Apple cabinet
+in 0.63 s and 7-Zip in 0.62 s — their LZX decoders are hand-tuned C and faster
+at raw byte decode. But neither resolves MSI install paths, neither recurses
+into nested archives, and neither embeds in a Ruby or Python process without
+shelling out. The pure-Ruby path — the same code Fontist ships — could not
+extract the 40 MB installer at all.
 
-## The release train
+## Three real bugs benchmarks exposed
 
-All of this shipped through the pipelines the suite now shares with
-[parsanol]: cross-gem builds (oxidize-rb, six platforms plus source),
-per-platform smoke installs, Trusted Publishing to RubyGems and
-crates.io, token-authenticated wheel uploads to PyPI. Current state:
+Running the same installers through `cabextract` surfaced defects that unit
+fixtures had missed:
 
-- **RubyGems**: omnizip 0.4.20, cabriolet 0.3.7, excavate 1.1.7 — every
-  platform gem live.
-- **crates.io**: `cabriolet` 0.1.2, `excavate-rs` 0.1.0,
-  `omnizip-*` 0.21.122 (MSI engine + FFI surface included).
-- **PyPI**: `cabriolet` and `excavate-rs` 0.1.x wheels (macOS arm64
-  now; the CI matrix adds the rest).
+1. **MSI table streams are column-major.** The engine's parser read them
+   row-major, corrupting every cell past the third column of every table.
+2. **MS-CFB sector offsets.** Sector *n* sits at `(n + 1) << sector_shift`,
+   not `512 + n × sector_size` — the header occupies a full sector unit. Only
+   512-byte-sector files coincide; Apple's 40 MB installer (4 KB sectors)
+   aborted with "fat loop".
+3. **Quadratic bulk extraction.** Per-file extraction re-decoded the file's
+   whole folder on every call: 27.9 s for one folder of 912 blocks. A
+   single-pass `extract_all` — one decode per folder — took the same run to
+   1.2 s.
 
-One engine per format, one implementation to fix, and Ruby that gets
-out of the way.
+All three are fixed and regression-tested against the corpus.
 
-[rb-sys]: https://github.com/oxidize-rb/rb-sys
-[magnus]: https://github.com/matsadler/magnus
-[parsanol]: https://github.com/parsanol/parsanol-ruby
+## Get it
+
+- Ruby: `gem install omnizip` — [omnizip.org/ruby/omnizip](/ruby/omnizip)
+- Python: `pip install omnizip`
+- TypeScript: `npm install omnizip`
+- Rust: `cargo add omnizip` — [omnizip.org/rust](/rust)
+- Source: [github.com/omnizip/omnizip-rs](https://github.com/omnizip/omnizip-rs) ·
+  [github.com/omnizip/omnizip](https://github.com/omnizip/omnizip)

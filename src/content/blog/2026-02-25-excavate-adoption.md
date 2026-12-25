@@ -1,88 +1,99 @@
 ---
-title: Excavate joins the Omnizip family
+title: "Nested archive extraction with Omnizip::Extraction"
 date: 2026-02-25
-excerpt: "The recursive-extraction engine born inside the Fontist project five years ago is now a first-class Omnizip suite member — 100% pure Ruby, rebuilt on Omnizip and Cabriolet, and shipping 1.0 today."
+excerpt: "Hand Omnizip::Extraction::Archive an archive — or an installer with archives inside it — and it unpacks to the bottom: recursive extraction, selective filters, and one interface over a dozen formats across Ruby, Python, TypeScript and Rust."
 stats:
-  - value: 5 years
-    label: in production inside Fontist
-  - value: 100%
-    label: pure Ruby, zero compiled deps
-  - value: 1.0
-    label: released today
-  - value: ∞
-    label: nesting depth (within reason)
+  - value: "5 years"
+    label: "in production inside Fontist"
+  - value: "13"
+    label: "archive formats behind one interface"
+  - value: "1"
+    label: "call to extract archives inside archives"
+  - value: "∞"
+    label: "nesting depth (within reason)"
 ---
 
 ## Born in Fontist
 
 If you've ever installed a font programmatically, you know the real problem
 isn't the font — it's the packaging. Fonts arrive as ZIP and 7z and TAR.GZ
-and MSI and RPM, and then *inside* those archives, more archives. In 2021
-the [Fontist](https://github.com/fontist/fontist) project — the font
-installer used by document toolchains — needed something that could unpack
-whatever it was handed, recursively, without a committee of format-specific
-handlers. The extractor that grew there was called Excavate, and today we're
-adopting it into the Omnizip family.
+and MSI and RPM, and then *inside* those archives, more archives. In 2021 the
+[Fontist](https://github.com/fontist/fontist) project needed something that
+could unpack whatever it was handed, recursively, without a committee of
+format-specific handlers. The extractor that grew there was called Excavate,
+and five years of font packages, installers and weird nested distributions
+hammered it into exactly the tool this job needs.
 
-Five years of font packages, installers and weird nested distributions have
-hammered Excavate into exactly the tool this job needs. It's earned its own
-home.
+## What it does
 
-## Went pure Ruby, then went 1.0
+- **Recursive extraction** — archives inside archives, expanded in place under
+  their own paths, with multi-level nesting handled automatically
+- **One interface for every format** — ZIP, 7z, TAR, GZIP, XZ, BZIP2, CAB,
+  MSI, RPM, PKG, CPIO, XAR, OLE — all behind the same `extract` call
+- **Selective extraction** — by file list, glob filter, or arbitrary predicate
+- **A CLI** — `omnizip-nested` — for when you just want the files out
 
-Two things happened on the way here:
+## Where it lives
 
-First, Excavate shed its compiled dependencies. As of 0.3.9 it is **100%
-pure Ruby with zero native code** — the format and compression engines were
-replaced by [Omnizip](/ruby/omnizip) and [Cabriolet](/ruby/cabriolet), our pure Ruby
-compression libraries. One dependency decision eliminated an entire class
-of "doesn't build on this platform" issues.
-
-Then today, with its new home and its new foundations, Excavate 1.0 ships:
-
-- **Recursive extraction** — archives inside archives, with multi-level
-  nested path support and recursion auto-enabled
-- **One interface for every format** — ZIP, 7z, TAR, GZIP, XZ, BZIP2,
-  CAB, MSI, RPM, PKG, CPIO…, all behind the same `extract` call
-- **Selective extraction** — by file list, glob filter, or arbitrary
-  predicate
-- **A CLI**, for when you just want the files out
+| Runtime | API |
+|---|---|
+| Ruby | `Omnizip::Extraction::Archive` (engine: `Omnizip::Extraction::Native`) |
+| Rust | `omnizip::nested` (the `nested` Cargo feature) |
+| Python | `omnizip.nested` — `extract`, `extract_recursive`, `detect` |
+| TypeScript | `detect_archive`, `extract`, `extract_recursive` from `omnizip` |
 
 ```ruby
-gem install excavate
-```
-
-```ruby
-require 'excavate'
+require "omnizip"
 
 # Just extract it
-Excavate::Archive.new('package.zip').extract
+Omnizip::Extraction::Archive.new("package.zip").extract
 
 # An installer with archives inside archives
-Excavate::Archive.new('installer.msi').extract(
-  recursive_packages: true
-)
+Omnizip::Extraction::Archive.new("installer.msi").extract(recursive_packages: true)
 
 # Only what you need
-Excavate::Archive.new('fonts.7z').extract(
-  filter: '**/*.ttf'
-)
-Excavate::Archive.new('data.tar.gz').extract(
-  files: ['config/settings.json']
-)
+Omnizip::Extraction::Archive.new("fonts.7z").extract(filter: "**/*.ttf")
+Omnizip::Extraction::Archive.new("data.tar.gz").extract(files: ["config/settings.json"])
 ```
 
-## The suite is complete
+```python
+from omnizip import nested
 
-With Excavate in place, the Omnizip family now covers the whole story in
-pure Ruby:
+files = nested.extract(open("hello.zip", "rb").read(), "hello.zip")
+files = nested.extract_recursive(open("installer.zip", "rb").read(), "installer.zip")
+for name, data in files:
+    print(name, len(data))
+```
 
-- **Omnizip** — read and write every major archive and compression format
-- **Cabriolet** — the Microsoft formats, bidirectionally
-- **Excavate** — the glue that unpacks anything, recursively
+```js
+import init, { extract_recursive } from "omnizip";
 
-Point Excavate at whatever you downloaded. It'll get to the bottom of it.
+await init();
+const files = extract_recursive(nestedBytes, "fonts.zip");
+for (const file of files) console.log(file.path, file.content.length);
+```
 
-- Documentation: <https://omnizip.github.io/excavate>
-- Source: <https://github.com/omnizip/excavate>
-- Gem: <https://rubygems.org/gems/excavate>
+```rust
+// Cargo feature: omnizip = { version = "0.21", features = ["nested"] }
+// omnizip::nested — recursive walker plus file-list and glob selection
+```
+
+```sh
+omnizip-nested installer.msi --recursive       # also unpack archives inside it
+omnizip-nested fonts.7z --filter '**/*.ttf'    # only matching files
+```
+
+## Fast path and fallback
+
+On Ruby the recursive walk runs in the in-gem Rust extension
+`Omnizip::Extraction::Native` (magnus over `omnizip::nested`): nested archives
+are detected by content and expanded in place, and a sub-archive the engine
+cannot parse stays a leaf file. Any engine error falls back to the pure-Ruby
+extractors, unchanged; `OMNIZIP_NESTED_PURE_RUBY=1` forces pure Ruby. The same
+Rust walker backs the Python, TypeScript and CLI entry points.
+
+## Get started
+
+- Product page: [Omnizip::Extraction](/ruby/extraction)
+- Source: [github.com/omnizip/omnizip-rs](https://github.com/omnizip/omnizip-rs) ·
+  [github.com/omnizip/omnizip](https://github.com/omnizip/omnizip)
