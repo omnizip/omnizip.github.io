@@ -291,11 +291,12 @@ const ROUTES = [
     ],
   },
   {
-    path: '/blog/2026-12-25-ractor-complete',
+    path: '/blog/2026-12-25-december-roundup',
     markers: [
-      'Every tier inside a Ractor',
-      'Ractor::UnsafeError',
-      'rb_ext_ractor_safe',
+      'December roundup',
+      'matching 7-Zip 26.00',
+      'byte for byte',
+      'RawDeflateDecoder',
     ],
   },
 ]
