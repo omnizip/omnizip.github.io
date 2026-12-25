@@ -290,6 +290,14 @@ const ROUTES = [
       'RustBackendRequiredError',
     ],
   },
+  {
+    path: '/blog/2026-12-25-ractor-complete',
+    markers: [
+      'Every tier inside a Ractor',
+      'Ractor::UnsafeError',
+      'rb_ext_ractor_safe',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
