@@ -14,8 +14,8 @@ stats:
 ---
 
 Two weeks of releases landed across the engine and every binding: Rust
-`omnizip` 0.21.139 through 0.21.143, Ruby 0.4.39 through 0.4.43 (the `ruby`
-gem plus precompiled platform gems), and PyPI/npm 0.21.143. This is the
+`omnizip` 0.21.139 through 0.21.144, Ruby 0.4.39 through 0.4.44 (the `ruby`
+gem plus precompiled platform gems), and PyPI/npm 0.21.144. This is the
 roundup — what each release gained, with the numbers behind it.
 
 ## FLAC: below libFLAC -5, and fast
@@ -87,7 +87,7 @@ in [Deflate64 matches 7-Zip](/blog/2026-12-24-deflate64-parity-and-streaming).
   the central directory (ZIP64 included), gzip handles multi-member streams
   with CRC32/ISIZE verification.
 
-## Robustness: a fuzz find, closed
+## Robustness: a fuzz find and two reader fixes, closed
 
 The nightly fuzzer's brotli target reported a timeout rather than a crash: an
 11-byte artifact declared a 45,057-byte Huffman metablock, and once the
@@ -95,6 +95,14 @@ bitstream ran out, zero-filled reads kept decoding zero-length dictionary
 transforms forever. 0.21.143 rejects consumed bits past the input in the
 metablock header and both command loops, and the exact artifact is pinned as a
 regression test. [Brotli truncation guard](/blog/2026-12-24-brotli-truncated-stream-fix).
+
+Two reader defects reported by the tebako `tfs` backend migration are fixed
+in 0.21.144: ZIP64 entries whose local header carries the `0xFFFFFFFF`
+placeholder sizes now take their length from the central directory (both
+`ZipReader` and `ZipStreamReader`), and pax extended-header values drop the
+`key=` prefix — `path=…` is the entry name again and `linkpath=…` the symlink
+target — in both TAR readers. Each fix carries a hand-built fixture as a
+regression test (#913, #914).
 
 ## The Ruby tier: the same bytes, with or without the engine
 
@@ -113,6 +121,11 @@ that matter for anyone content-addressing compressed output:
   arm64/x86_64, Windows ucrt x64/arm64 and mingw32 — with native bundles for
   Ruby 3.2 through 4.1 in every gem. Ruby 4.1 is in the CI matrix and the
   platform ABI set.
+- **Ruby 4.1.0 final (0.4.44).** With Ruby 4.1.0 released on 2026-12-25, the
+  gem floors `lutaml` at 0.12.47 — the first release with Ruby 4.1 platform
+  gems — so a Ruby 4.1 install compiles nothing, and the shipped-artifact
+  audit now also proves the published platform gem loads its 4.1 native
+  bundle on 4.1.
 
 ## Where the numbers live
 
@@ -127,8 +140,8 @@ encoder throughput (#901), and a warm-start LZMA match finder for dedup groups
 
 ## Releases
 
-- `omnizip` 0.21.143 on crates.io; `omnizip-ffi-v0.21.143` carries the
+- `omnizip` 0.21.144 on crates.io; `omnizip-ffi-v0.21.144` carries the
   platform cdylib tarballs.
-- Ruby gem 0.4.43 — ruby plus 11 precompiled platform gems on the 0.21.143
+- Ruby gem 0.4.44 — ruby plus 11 precompiled platform gems on the 0.21.144
   engine.
-- `omnizip` 0.21.143 on PyPI (15 abi3 wheels) and npm.
+- `omnizip` 0.21.144 on PyPI (15 abi3 wheels) and npm.

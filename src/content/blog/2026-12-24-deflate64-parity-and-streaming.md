@@ -10,7 +10,7 @@ stats:
   - value: "−7.9%"
     label: "Deflate64 L9 size on Calgary vs 0.21.139 (1,063,580 → 979,662 bytes)"
   - value: "0.4.40"
-    label: "Ruby gem — ruby platform gem with the 0.21.141 engine; platform gems from 0.4.41 (current 0.4.43)"
+    label: "Ruby gem — ruby platform gem with the 0.21.141 engine; platform gems from 0.4.41"
 ---
 
 ## Deflate64 reaches 7-Zip parity (#898)
@@ -68,12 +68,12 @@ archives into memory:
   fixes a trimmed-feature build regression by moving `RawDeflateStreamingDecoder`
   under `libdeflate` so the wasm feature set compiles without the `deflate`
   feature); `omnizip-ffi-v0.21.141` tagged the cdylib line, with the complete
-  platform tarball set following in `omnizip-ffi-v0.21.143`. The current crate
-  is 0.21.143.
+  platform tarball set following in `omnizip-ffi-v0.21.143` and every later
+  release.
 - Ruby gem 0.4.40 — ruby platform gem on RubyGems; the 11 platform gems shipped
-  with 0.4.41 on the 0.21.143 engine, and 0.4.43 is the current gem.
-- `omnizip` 0.21.143 on PyPI and npm — the same Deflate64, resumable-DEFLATE
-  and streaming-reader code.
+  with 0.4.41 on the 0.21.143 engine and every later gem.
+- `omnizip` 0.21.143 and later on PyPI and npm — the same Deflate64,
+  resumable-DEFLATE and streaming-reader code.
 
 The SOTA gaps still tracked from the benchmark dataset are #897 (PPMd7),
 #900 (standard ZPAQ), #901 (GLZA encoder speed), and #902 (LZMA/xz warm-start
@@ -82,7 +82,7 @@ seeded match finder); #899 (FLAC) closed in 0.21.142.
 ## Get it
 
 - `cargo add omnizip` — [omnizip.org/rust](/rust)
-- `gem install omnizip` 0.4.43 · `pip install omnizip` 0.21.143 ·
-  `npm install omnizip` 0.21.143
+- `gem install omnizip` · `pip install omnizip` · `npm install omnizip` —
+  the current releases carry the fix
 - Benchmark context: [every codec against the reference tools](/blog/2026-12-21-all-codec-benchmarks) ·
   [omnizip.org/benchmarks](/benchmarks)
