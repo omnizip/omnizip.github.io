@@ -14,7 +14,7 @@ stats:
 ---
 
 Two weeks of releases landed across the engine and every binding: Rust
-`omnizip` 0.21.139 through 0.21.144, Ruby 0.4.39 through 0.4.44 (the `ruby`
+`omnizip` 0.21.139 through 0.21.144, Ruby 0.4.39 through 0.4.45 (the `ruby`
 gem plus precompiled platform gems), and PyPI/npm 0.21.144. This is the
 roundup — what each release gained, with the numbers behind it.
 
@@ -102,7 +102,9 @@ placeholder sizes now take their length from the central directory (both
 `ZipReader` and `ZipStreamReader`), and pax extended-header values drop the
 `key=` prefix — `path=…` is the entry name again and `linkpath=…` the symlink
 target — in both TAR readers. Each fix carries a hand-built fixture as a
-regression test (#913, #914).
+regression test (#913, #914). The pure-Ruby TAR reader also learned to
+consume pax extended headers and GNU long names the same way the Rust reader
+does (#231).
 
 ## The Ruby tier: the same bytes, with or without the engine
 
@@ -119,15 +121,20 @@ that matter for anyone content-addressing compressed output:
 - **The engine ships everywhere.** Platform gems carry the precompiled binary
   for eleven targets — Linux glibc and musl on x86_64/aarch64/arm, macOS
   arm64/x86_64, Windows ucrt x64/arm64 and mingw32 — with native bundles for
-  Ruby 3.2 through 4.0 in every gem. The 4.1 bundle is held back until the
-  cross-build image carries a released Ruby 4.1.0 (the current image's
-  4.1.0-preview1 ABI is rejected by Ruby 4.1.0); on 4.1 the cdylib tier and
-  the pure-Ruby readers carry the load, and the extension compiles from
-  source given a toolchain.
-- **Ruby 4.1.0 final (0.4.44).** With Ruby 4.1.0 released on 2026-12-25, the
-  gem floors `lutaml` at 0.12.47 — the first release with Ruby 4.1 platform
-  gems — so a Ruby 4.1 install compiles no dependencies, and the
-  shipped-artifact audit now includes Ruby 4.1 legs.
+  Ruby 3.2 through 4.1 on every non-Windows gem (the Windows gems carry 3.2
+  through 4.0; 4.1 is withheld there until magnus handles the 64-bit
+  `rb_len_t` ABI).
+- **Ruby 4.1.0 final (0.4.45).** Ruby 4.1.0 shipped on 2026-12-25 and two
+  traps surfaced the same day, both fixed in 0.4.45. First: a release Ruby
+  compiles no native ABI gate, so a bundle cross-built from the dock image's
+  4.1.0-preview1 (ABI 5) loads silently on 4.1.0 final and then aborts. The
+  `4.1/` bundles are now built on the rake-compiler-dock 1.13.0.rc2 base,
+  whose 4.1.0-preview2 cross rubies share 4.1.0 final's ABI 8. Second:
+  `lutaml` 0.12.44 and 0.12.47 shipped exactly such preview1-built 4.1
+  gems (segfault in `register_plan`), so `lutaml` is floored at 0.12.48 —
+  the first release built without the preview1 Ruby 4.1 platform leg. The
+  shipped-artifact audit now includes Ruby 4.1 legs and asserts the native
+  engines only for the ABIs the installed gem actually ships.
 
 ## Where the numbers live
 
@@ -144,6 +151,6 @@ encoder throughput (#901), and a warm-start LZMA match finder for dedup groups
 
 - `omnizip` 0.21.144 on crates.io; `omnizip-ffi-v0.21.144` carries the
   platform cdylib tarballs.
-- Ruby gem 0.4.44 — ruby plus 11 precompiled platform gems on the 0.21.144
-  engine.
+- Ruby gem 0.4.45 — ruby plus 11 precompiled platform gems on the 0.21.144
+  engine, with working Ruby 4.1 native bundles on non-Windows targets.
 - `omnizip` 0.21.144 on PyPI (15 abi3 wheels) and npm.
