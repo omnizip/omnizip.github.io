@@ -1,7 +1,7 @@
 ---
 title: "Rust engines inside the packages: precompiled platform gems, wheels and wasm"
 date: 2026-12-12
-excerpt: "Install omnizip and the Rust engine comes with it — precompiled for eleven Ruby platform targets (ABIs 3.2–4.0), fifteen Python wheels, and WebAssembly on npm. When the engine cannot load, the pure-language reference takes over with the same API and the same bytes."
+excerpt: "Install omnizip and the Rust engine comes with it — precompiled for eleven Ruby platform targets (ABIs 3.2–4.1), fifteen Python wheels, and WebAssembly on npm. When the engine cannot load, the pure-language reference takes over with the same API and the same bytes."
 stats:
   - value: "30×"
     label: "faster MSI extraction than the pure-Ruby path"
@@ -10,7 +10,7 @@ stats:
   - value: "11 + 15"
     label: "precompiled Ruby platform gems, Python abi3 wheels — no compiler at install"
   - value: "5"
-    label: "Ruby ABIs in every platform gem — 3.2 through 4.0"
+    label: "Ruby ABIs in every platform gem — 3.2 through 4.1 (4.1 withheld on Windows)"
 ---
 
 ## What changed
@@ -21,8 +21,9 @@ package**:
 - **Ruby** — `gem install omnizip` picks the platform gem for your target:
   Linux glibc and musl on x86_64 / aarch64 / arm, macOS arm64 and x86_64, and
   Windows `x64-mingw-ucrt`, `aarch64-mingw-ucrt` and `x64-mingw32`. Each gem
-  carries native bundles for Ruby ABIs 3.2, 3.3, 3.4 and 4.0 (the 4.1
-  bundle returns once the cross-build image carries a released Ruby 4.1.0).
+  carries native bundles for Ruby ABIs 3.2 through 4.1 on Linux and macOS
+  and 3.2 through 4.0 on Windows (4.1 is withheld there until magnus
+  handles the 64-bit `rb_len_t` ABI).
 - **Python** — `pip install omnizip` gets one of fifteen `cp310-abi3` wheels:
   manylinux and musllinux (x86_64, aarch64, armv7l, i686, plus ppc64le, s390x
   and riscv64 on glibc), macOS universal2, Windows win32 / amd64 / arm64.
