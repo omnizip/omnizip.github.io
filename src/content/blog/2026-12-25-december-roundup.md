@@ -14,8 +14,8 @@ stats:
 ---
 
 Two weeks of releases landed across the engine and every binding: Rust
-`omnizip` 0.21.139 through 0.21.144, Ruby 0.4.39 through 0.4.45 (the `ruby`
-gem plus precompiled platform gems), and PyPI/npm 0.21.144. This is the
+`omnizip` 0.21.139 through 0.21.145, Ruby 0.4.39 through 0.4.47 (the `ruby`
+gem plus precompiled platform gems), and PyPI/npm 0.21.145. This is the
 roundup — what each release gained, with the numbers behind it.
 
 ## FLAC: below libFLAC -5, and fast
@@ -147,10 +147,31 @@ and decode speed versus 7-Zip (#897), a standard ZPAQ wire format (#900), GLZA
 encoder throughput (#901), and a warm-start LZMA match finder for dedup groups
 (#902).
 
+## Minimal dependencies: a feature pulls only what it calls
+
+`omnizip = { default-features = false, features = ["lzma"] }` resolved 30
+crates — 13 of them never called by the lzma module. 0.21.145 gates every
+dependency behind the feature that uses it (`omnizip-rs#917`): `flate2` is
+optional behind `nested`, and the container-crypto stack splits into
+`crypto` (the sha2 base the xz container needs), `crypto-sha1`,
+`crypto-aes` and `crypto-md5`, pulled in by the containers that call them.
+An lzma-only build now resolves sixteen crates: the crate, `thiserror` and
+the sha2 chain. The default feature set is unchanged, and the prebuilt
+bindings ship every feature as before.
+
+## Ruby 4.1.0 final on the stable dock
+
+rake-compiler-dock v1.13.0 shipped with Ruby 4.1.0 final cross rubies, so
+0.4.46's platform gems are cross-built on the official 1.13.0 image instead
+of the rc2 rebuild — still ABI 8 throughout, Windows 4.1 withheld until
+magnus handles the 64-bit `rb_len_t`. 0.4.47 carries the 0.21.145 engine.
+
 ## Releases
 
-- `omnizip` 0.21.144 on crates.io; `omnizip-ffi-v0.21.144` carries the
+- `omnizip` 0.21.145 on crates.io; `omnizip-ffi-v0.21.145` carries the
   platform cdylib tarballs.
-- Ruby gem 0.4.45 — ruby plus 11 precompiled platform gems on the 0.21.144
-  engine, with working Ruby 4.1 native bundles on non-Windows targets.
-- `omnizip` 0.21.144 on PyPI (15 abi3 wheels) and npm.
+- Ruby gem 0.4.47 — ruby plus 11 precompiled platform gems on the 0.21.145
+  engine, with working Ruby 4.1 native bundles on non-Windows targets
+  (0.4.46 moved the 4.1 bundles to the stable rake-compiler-dock 1.13.0
+  image).
+- `omnizip` 0.21.145 on PyPI (15 abi3 wheels) and npm.
