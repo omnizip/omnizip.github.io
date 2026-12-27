@@ -14,7 +14,7 @@
             <span class="gradient-text">Every codec. Every format.</span> Pure Rust. Zero unsafe.
           </p>
           <p class="text-lg text-light-muted dark:text-dark-muted max-w-2xl mx-auto mb-10">
-            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.145
+            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.147
             &mdash; with 33 feature-gated modules: the codec family ported line by line from the
             Ruby reference, the archive-container layer, Microsoft formats
             (<span class="font-mono text-base">omnizip::microsoft</span>) and recursive extraction
@@ -99,7 +99,7 @@
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
             The whole engine is one published crate, <span class="font-mono text-sm">omnizip</span>
-            0.21.145 &mdash; 33 modules, each a Cargo feature. The default feature set is everything;
+            0.21.147 &mdash; 33 modules, each a Cargo feature. The default feature set is everything;
             trim the build with <span class="font-mono text-sm">default-features = false</span> and
             just the modules you need. Every dependency is optional behind the feature that calls
             it, so a trimmed build carries nothing it does not use &mdash; <span class="font-mono text-sm">features = ["lzma"]</span>
@@ -276,6 +276,11 @@
           </a>
         </p>
         <p class="text-center mt-2">
+          <a href="/blog/2026-12-28-bounded-memory-streaming" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
+            Bounded-memory streaming: a gzip writer that matches the one-shot encoder, a zstd reader that never holds the frame &rarr;
+          </a>
+        </p>
+        <p class="text-center mt-2">
           <a href="/blog/2026-12-24-flac-parity" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
             FLAC reaches libFLAC parity: 0.5031 ratio, 22.8 / 127.8 MiB/s &rarr;
           </a>
@@ -328,7 +333,7 @@ const stats = [
   { value: '33', label: 'modules in one crate' },
   { value: '0', label: 'unsafe blocks in the crate' },
   { value: '100%', label: 'deterministic encodes' },
-  { value: 'v0.21.145', label: 'live on crates.io' },
+  { value: 'v0.21.147', label: 'live on crates.io' },
   { value: '565k+', label: 'crate downloads' },
   { value: 'MIT/Apache', label: 'dual licensed' },
 ]
@@ -356,9 +361,9 @@ const crateGroups = [
     name: 'Codecs',
     crates: [
       { name: 'lzma', description: 'LZMA / LZMA2 / XZ / lzip encoder + decoder, ported from the Ruby reference.', formats: ['.xz', '.lzma', '.lz'] },
-      { name: 'zstd', description: 'Zstandard frames with FSE, Huffman, sequences and dictionary support.', formats: ['.zst'] },
+      { name: 'zstd', description: 'Zstandard frames with FSE, Huffman, sequences and dictionary support, plus a block-level streaming decoder with a bounded back-reference window.', formats: ['.zst'] },
       { name: 'brotli', description: 'From-spec RFC 7932 implementation with the full quality 0-11 range.', formats: ['.br'] },
-      { name: 'deflate', description: 'DEFLATE (RFC 1951) with zlib / gzip / raw output formats, resumable decoder snapshots and streaming readers.', formats: ['zlib', 'gzip', 'raw'] },
+      { name: 'deflate', description: 'DEFLATE (RFC 1951) with zlib / gzip / raw output formats, resumable decoder snapshots, streaming readers and a streaming gzip writer byte-identical to the one-shot encoder.', formats: ['zlib', 'gzip', 'raw'] },
       { name: 'deflate64', description: 'Microsoft\'s DEFLATE64 extension — a true 64 KB window for ZIP method 9, with adaptive-block optimal parsing at 7-Zip parity.', formats: ['ZIP m9'] },
       { name: 'libdeflate', description: 'In-house libdeflate-compatible DEFLATE, tuned for speed.', formats: ['deflate'] },
       { name: 'bzip2', description: 'BWT + MTF + RLE + Huffman, the classic block sorter in safe Rust.', formats: ['.bz2'] },
@@ -378,7 +383,7 @@ const crateGroups = [
     crates: [
       { name: 'archive_core', description: 'The ArchiveReader/ArchiveWriter traits, Entry model, format sniffing, and the extraction security boundary.', formats: ['core'] },
       { name: 'zip', description: 'ZIP with ZIP64 — verified past 4 GiB and 65,535 entries.', formats: ['ZIP rw'] },
-      { name: 'tar', description: 'TAR with POSIX/pax extensions, deterministic creation.', formats: ['TAR rw'] },
+      { name: 'tar', description: 'TAR with POSIX/pax extensions, deterministic creation, streaming reader with entry data offsets.', formats: ['TAR rw'] },
       { name: 'sevenzip', description: '7z with the full coder mapping, solid archives and 7zAES.', formats: ['7z rw'] },
       { name: 'rar', description: 'RAR5 read/write with AES-256, encrypted headers, multi-volume; RAR4 read with LZSS, PPMd and VM filters.', formats: ['RAR5 rw', 'RAR4 r'] },
       { name: 'iso', description: 'ISO 9660 dual-tree writer — Rock Ridge and Joliet, full metadata in both trees.', formats: ['ISO rw'] },
