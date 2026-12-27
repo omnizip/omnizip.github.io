@@ -42,6 +42,15 @@ needs:
 omnizip = { version = "0.21", default-features = false, features = ["zstd", "lzma", "zip"] }
 ```
 
+Cross-module needs are pulled in automatically, so a feature never asks you to
+remember its dependencies. The accelerator features — `simd-lpc`, `fft-acf`,
+`simd-delta`, `simd-huffman` — are off by default and each implies its module.
+The container-crypto stack is split by what actually calls it: `crypto` is the
+sha2 base the xz container needs, while `crypto-sha1`, `crypto-aes` and
+`crypto-md5` add SHA-1, the AES/HMAC/PBKDF2 stack and MD5, and the containers
+that use them pull them in. A build that asks for `features = ["lzma"]` alone
+resolves sixteen crates: the crate itself, `thiserror` and the sha2 chain.
+
 ## Using it
 
 ```rust
@@ -76,7 +85,18 @@ let opts = LzmaOptions {
 let best = xz_compress_with_options(data, &opts)?;
 ```
 
-The crate also ships a command-line front end, `ozip`:
+The shape is deliberate. `compress(level)` covers the 90% case, and
+`compress_with_options(...)` exposes the per-codec tunables with real types
+rather than a `&dyn Any` bag. Adding a codec is one new module, one Cargo
+feature and one `register()` call; the dispatch code never changes. Codec
+modules depend on the `codecs` module only and never reach into each other,
+and the utilities they share — the binary arithmetic coder, the FNV-1a and
+DJB2 hashes — live in `codecs` and are reused rather than copied.
+
+## The `ozip` command line
+
+The crate also ships a command-line front end, `ozip` — one binary over every
+format, built from the repository with `cargo build --release -p ozip`:
 
 ```text
 ozip xz -6 file            compress (xz/zstd/gzip/bzip2/lzip/lzma)
@@ -88,6 +108,16 @@ ozip verify ARCHIVE        structural + checksum verification
 ozip parity create|verify|repair   PAR2 recovery sets
 ```
 
+Archive operations — create, extract, list, verify, convert, metadata — cover
+TAR and every compressed TAR, ZIP, cpio, 7z, RPM, ISO and RAR5, plus RAR4 and
+XAR read, with the format taken from the extension or `-f`. Single-file codecs
+(xz, zstd, gzip, bzip2, lzip, lzma-alone) take `gzip(1)`-style flags with
+stdin/stdout and level ranges read from the registry. `-p` carries passwords for
+7z encrypted streams and headers and for RAR4/RAR5, `--volume` splits 7z output
+into parts, and `--threads` gets byte-identical parallel ZIP. On the repair
+side there are PAR2 parity sets (create, verify, repair), a RAR repair audit,
+structural archive verification and named compression profiles.
+
 ## Why determinism is the headline, not the footnote
 
 Every codec produces **byte-identical output for the same input and
@@ -97,10 +127,15 @@ content-addressed storage depends on: our first consumer,
 `BLAKE3(plaintext)`, so two different byte streams for the same input would
 silently break dedup.
 
-Determinism is enforced, not hoped for: tests compress twice and assert
-equality, no hash-map iteration is allowed in encode paths, no time-seeded
-randomness exists to leak in, and the benchmark harness asserts the same
-double-encode on every case.
+Determinism is enforced, not hoped for. Tests compress twice and assert
+equality, no hash-map iteration is allowed in encode paths (ordered maps
+everywhere deterministic order matters), no time-seeded randomness exists to
+leak in, and the benchmark harness asserts the same double-encode on every
+case. The audit behind that claim is a document, not a vibe: every source of
+cross-platform risk in the workspace — floating-point behaviour, hash
+iteration order, seeding, sort stability, filesystem and locale dependence —
+is listed with its mitigation, and encoders operate on byte slices rather than
+files so the filesystem cannot get involved at all.
 
 ## Why it stays safe
 
@@ -113,13 +148,53 @@ double-encode on every case.
 - **No C libraries underneath.** Each module is pure Rust on stable, with no
   build-time code generation.
 
+## The workspace around the crate
+
+The published crate is the library; everything else in the repository is
+tooling that never reaches crates.io:
+
+| Path | What it is |
+|---|---|
+| `omnizip/` | The single published library crate (all modules above) |
+| `omnizip-ffi/` | C-ABI cdylib (`libomnizip_ffi`) for the Ruby gem's Fiddle layer |
+| `ozip/` | CLI (not published) |
+| `omnizip-bench/` | Benchmark suite (not published) |
+| `tests/` | Differential, determinism, property, conformance, security, fuzz-smoke harnesses |
+
+Conformance is a gate, not a claim. A divergence between Rust and the Ruby
+reference — or between Rust and the `xz`, `zstd` and `7zz` CLI oracles — fails
+the release. CI runs the differential harness over every codec in both decode
+and encode directions, the determinism harness over archive creation, property
+and fuzz passes over malformed input across all decoders (including the
+extraction-security corpus), the LimniFS consumer's suite against every PR, and
+a per-codec, per-level performance board that gates regressions.
+
 ## Benchmarks
 
 The engine is measured against the reference CLIs on every release — LZMA,
-zstd, Brotli, Deflate, libdeflate, bzip2, LZ4, PPMd, Deflate64 and FLAC —
-with the full tables on the
-[benchmarks page](/benchmarks) and the write-up in
+zstd, Brotli, Deflate, libdeflate, bzip2, LZ4, PPMd, Deflate64 and FLAC. The
+method is the same each time: the 18-file Calgary corpus (3,251,493 bytes)
+concatenated into one stream so every codec sees the same bytes, one run per
+case with a byte-identical double-encode and a clean round trip asserted, on a
+single machine and thread in a release build.
+
+| Codec | Level | omnizip | Reference | Reference ratio | Delta |
+|---|---:|---:|---|---:|---:|
+| lzma (xz) | 9 | 0.2623 | xz -9e | 0.2616 | +0.26% |
+| zstd | 19 | 0.2745 | zstd -19 | 0.2745 | +0.01% |
+| bzip2 | 9 | 0.2738 | bzip2 -9 | 0.2737 | +0.03% |
+| deflate | 9 | 0.3254 | gzip -9 | 0.3256 | −0.04% |
+| brotli | 11 | 0.2649 | brotli -q 11 | 0.2649 | −0.02% |
+| deflate64 | 9 | 0.3013 | 7zz Deflate64 -9 | 0.3011 | +0.05% |
+| flac | — | 0.5031 | flac -5 | 0.5138 | −2.08% |
+| lz4hc | 9 | 0.3890 | lz4 -9 | 0.3811 | +2.05% |
+
+Ratios are `compressed / original`, so lower is better. The full tables — every
+level, both throughput columns, per-file results and the caveats that go with
+the codecs that have no reference CLI — live on the
+[benchmarks page](/benchmarks), with the write-up in
 [Benchmarks: every codec against the reference tools](/blog/2026-12-21-all-codec-benchmarks).
+The gaps that remain are tracked as work rather than accepted.
 
 ## Get it
 

@@ -1,4 +1,7 @@
 ---
+# ARCHIVED — not in the blog collection. This note was folded into
+# /blog/2026-12-20-one-omnizip ("The Rust engine comes inside the package");
+# the original URL redirects there. Kept verbatim, never deleted.
 title: "Rust engines inside the packages: precompiled platform gems, wheels and wasm"
 date: 2026-12-12
 excerpt: "Install omnizip and the Rust engine comes with it — precompiled for eleven Ruby platform targets (ABIs 3.2–4.1), fifteen Python wheels, and WebAssembly on npm. When the engine cannot load, the pure-language reference takes over with the same API and the same bytes."

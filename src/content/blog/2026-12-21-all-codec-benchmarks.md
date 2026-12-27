@@ -90,7 +90,8 @@ same samples.
 
 Windowed LPC analysis brought FLAC to parity and the encoder changes took it
 from 3.2 to 22.8 MiB/s; decoding at 127.8 MiB/s is now faster than libFLAC -5.
-Details in [FLAC reaches libFLAC parity](/blog/2026-12-24-flac-parity).
+Details in [FLAC reaches libFLAC
+parity](/blog/2026-12-24-codecs-reach-parity#flac-reaches-libflac-parity).
 
 ## Per-file Calgary: the everyday codecs
 
@@ -140,7 +141,7 @@ reference time.
   of `libdeflate-gzip`.
 - **bzip2** L6/L9 are +0.04% / +0.03%, at reference encode and decode speed.
 - **Deflate64** is 0.3013 at L6 and L9 against 7-Zip's 0.3040 / 0.3011 — see
-  [Deflate64 matches 7-Zip](/blog/2026-12-24-deflate64-parity-and-streaming).
+  [Deflate64 reaches 7-Zip parity](/blog/2026-12-24-codecs-reach-parity#deflate64-reaches-7-zip-parity).
 - **FLAC** is below both `flac -5` and `flac -8` with 22.8 / 127.8 MiB/s.
 - **LZ4** fast is +0.37% of `lz4 -1` and 1.7× faster to encode; LZ4HC is
   +2.05% of `lz4 -9`.
@@ -163,8 +164,8 @@ reference time.
 ## Get it
 
 - Benchmarks page: [omnizip.org/benchmarks](/benchmarks)
-- FLAC write-up: [FLAC reaches libFLAC parity](/blog/2026-12-24-flac-parity)
-- Deflate64 write-up:
-  [Deflate64 matches 7-Zip, plus streaming readers](/blog/2026-12-24-deflate64-parity-and-streaming)
+- Codec write-ups: [Omnizip codecs reach parity](/blog/2026-12-24-codecs-reach-parity)
+  — [FLAC](/blog/2026-12-24-codecs-reach-parity#flac-reaches-libflac-parity),
+  [Deflate64 and the streaming readers](/blog/2026-12-24-codecs-reach-parity#deflate64-reaches-7-zip-parity)
 - Engine: `cargo add omnizip` — [/rust](/rust)
 - Source: [github.com/omnizip/omnizip-rs](https://github.com/omnizip/omnizip-rs)

@@ -1,4 +1,7 @@
 ---
+# ARCHIVED — not in the blog collection. This note was folded into
+# /blog/2026-12-24-codecs-reach-parity ("A Brotli truncation guard from the
+# nightly fuzzer"); the original URL redirects there. Kept verbatim, never deleted.
 title: "Brotli truncation guard: stopping the nightly fuzz timeout"
 date: 2026-12-24
 excerpt: "Issue #908's 11-byte fuzz artifact declared a 45,057-byte Huffman metablock; once the bitstream ran out, zero-filled reads kept producing zero-length dictionary transforms and the decoder spun forever. Omnizip 0.21.143 rejects consumed bits past the input in the metablock and command loops and pins the exact artifact as a regression test."

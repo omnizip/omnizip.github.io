@@ -47,7 +47,8 @@ A spec bug fell out of the validation: right/side stereo streams (channel
 assignment 9) had the side and right channels swapped in both encoder and
 decoder, so `flac -t` rejected them. Fixed on both sides; `flac -d` now
 decodes our output bit-identically, and the reference decoder is part of the
-test suite. Details in [FLAC reaches libFLAC parity](/blog/2026-12-24-flac-parity).
+test suite. Details in [FLAC reaches libFLAC
+parity](/blog/2026-12-24-codecs-reach-parity#flac-reaches-libflac-parity).
 
 ## Deflate64: matching 7-Zip 26.00
 
@@ -65,7 +66,8 @@ depends on floating point.
 | L9 | 1,063,580 (0.3271) | 979,662 (0.3013) | 979,189 (0.3011) |
 
 7-Zip extracts the multi-block streams byte-for-byte. Read the full write-up
-in [Deflate64 matches 7-Zip](/blog/2026-12-24-deflate64-parity-and-streaming).
+in [Deflate64 reaches 7-Zip
+parity](/blog/2026-12-24-codecs-reach-parity#deflate64-reaches-7-zip-parity).
 
 ## LZMA and xz: correct headers, faster parsing, streaming access
 
@@ -75,7 +77,8 @@ in [Deflate64 matches 7-Zip](/blog/2026-12-24-deflate64-parity-and-streaming).
 - **Optimal parser (0.21.139, #890).** Inlining the hot loop and skipping
   impossible walk steps cut instructions retired by 3.8% (cycles −7.1%) on
   the 16 MiB source-tree benchmark, with byte-identical output. See
-  [XZ dictionary sizes honoured, and a faster optimal parser](/blog/2026-12-24-xz-dictionary-property).
+  [XZ dictionary sizes
+  honoured](/blog/2026-12-24-codecs-reach-parity#xz-dictionary-sizes-honoured).
 - **Resumable raw-DEFLATE (#894).** `RawDeflateDecoder` is an incremental
   RFC 1951 state machine with cloneable snapshots at any input/output
   offset — the zran pattern for gzip random access — and output matches
@@ -94,7 +97,8 @@ The nightly fuzzer's brotli target reported a timeout rather than a crash: an
 bitstream ran out, zero-filled reads kept decoding zero-length dictionary
 transforms forever. 0.21.143 rejects consumed bits past the input in the
 metablock header and both command loops, and the exact artifact is pinned as a
-regression test. [Brotli truncation guard](/blog/2026-12-24-brotli-truncated-stream-fix).
+regression test. [Brotli truncation
+guard](/blog/2026-12-24-codecs-reach-parity#a-brotli-truncation-guard-from-the-nightly-fuzzer).
 
 Two reader defects reported by the tebako `tfs` backend migration are fixed
 in 0.21.144: ZIP64 entries whose local header carries the `0xFFFFFFFF`
