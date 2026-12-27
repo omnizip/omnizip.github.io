@@ -1,4 +1,7 @@
 ---
+# ARCHIVED — not in the blog collection. This note was folded into
+# /blog/2026-12-24-codecs-reach-parity ("Deflate64 reaches 7-Zip parity");
+# the original URL redirects there. Kept verbatim, never deleted.
 title: "Deflate64 matches 7-Zip, plus resumable DEFLATE and streaming readers"
 date: 2026-12-24
 excerpt: "Omnizip 0.21.141 brings Deflate64 creation to parity with 7-Zip 26.00 (Calgary 0.3013 at L6/L9), adds checkpointable raw-DEFLATE decoding for zran-style random access, and exposes streaming TAR, ZIP, gzip and raw-DEFLATE readers over Read/Seek without loading whole archives. Ruby 0.4.40 ships the same engine."

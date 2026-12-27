@@ -36,6 +36,29 @@ md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
   return defaultLink(tokens, idx, options, env, self)
 }
 
+// Stable heading ids, so a folded post's redirect can land on the section of
+// the digest that now carries its content (`/blog/<slug>#<heading>`). GitHub
+// style: lowercase, punctuation dropped, spaces to hyphens, repeats numbered.
+const slugify = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .trim()
+    .replace(/\s+/g, '-')
+
+const headingSlugCounts = new Map()
+md.renderer.rules.heading_open = (tokens, idx, options, _env, self) => {
+  const inline = tokens[idx + 1]
+  const text = inline && inline.type === 'inline' ? inline.content : ''
+  const base = slugify(text)
+  if (base) {
+    const n = headingSlugCounts.get(base) ?? 0
+    headingSlugCounts.set(base, n + 1)
+    tokens[idx].attrSet('id', n === 0 ? base : `${base}-${n}`)
+  }
+  return self.renderToken(tokens, idx, options)
+}
+
 const rendered = md.render(entry.body)
 ---
 

@@ -1,4 +1,7 @@
 ---
+# ARCHIVED — not in the blog collection. This note was folded into
+# /blog/2026-12-24-codecs-reach-parity ("XZ dictionary sizes honoured");
+# the original URL redirects there. Kept verbatim, never deleted.
 title: "XZ dictionary sizes honoured, and a faster optimal parser"
 date: 2026-12-24
 excerpt: "Omnizip 0.21.139 fixes the XZ LZMA2 dictionary-size property in both encoder and decoder, so 32 MiB-dictionary streams round-trip and declare the right window to conformant decoders. The optimal parser also gets a byte-identical speedup, and Ruby 0.4.39 ships the new engine."

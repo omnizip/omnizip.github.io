@@ -1,4 +1,7 @@
 ---
+# ARCHIVED — not in the blog collection. This note was folded into
+# /blog/2026-12-24-codecs-reach-parity ("FLAC reaches libFLAC parity");
+# the original URL redirects there. Kept verbatim, never deleted.
 title: "FLAC reaches libFLAC parity: 0.5031 ratio and 20+ MiB/s encoding"
 date: 2026-12-24
 excerpt: "Omnizip 0.21.143 (FLAC parity landed in 0.21.142) closes issue #899: windowed LPC analysis cuts the Calgary FLAC ratio to 0.5031 (below libFLAC -5 at 0.5138 and -8 at 0.5073), encoder/decoder throughput reaches 22.8/127.8 MiB/s, and right/side stereo streams now pass reference flac -t and decode bit-identically."

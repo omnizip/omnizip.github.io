@@ -149,17 +149,12 @@ const ROUTES = [
     ],
   },
   {
-    path: '/blog/2026-12-12-rust-accelerated-gems',
-    markers: [
-      'Rust engines inside the packages: precompiled platform gems, wheels and wasm',
-      'The tier rule',
-      'Three real bugs benchmarks exposed',
-    ],
-  },
-  {
     path: '/blog/2026-12-20-one-omnizip',
     markers: [
-      'One omnizip package for every runtime — and how to migrate',
+      'One omnizip package for every runtime: the engine inside it, and how to migrate',
+      'The Rust engine comes inside the package',
+      'The tier rule',
+      'Three real bugs benchmarks exposed',
       'Migrating existing code',
       'What happens to the old packages',
     ],
@@ -174,33 +169,18 @@ const ROUTES = [
     ],
   },
   {
-    path: '/blog/2026-12-24-xz-dictionary-property',
+    path: '/blog/2026-12-24-codecs-reach-parity',
     markers: [
-      'XZ dictionary sizes honoured',
-      'lzma2_dict_size_from_prop',
-      '0.21.139',
-    ],
-  },
-  {
-    path: '/blog/2026-12-24-deflate64-parity-and-streaming',
-    markers: [
-      'Deflate64 matches 7-Zip',
+      'Omnizip codecs reach parity',
+      'Deflate64 reaches 7-Zip parity',
       'Resumable raw-DEFLATE decoding',
-      'Streaming readers over Read/Read+Seek',
-    ],
-  },
-  {
-    path: '/blog/2026-12-24-flac-parity',
-    markers: [
+      'Streaming readers over Read and Read+Seek',
       'FLAC reaches libFLAC parity',
       'smoothstep Tukey(0.5)',
       'Right/side streams are now spec-exact',
-    ],
-  },
-  {
-    path: '/blog/2026-12-24-brotli-truncated-stream-fix',
-    markers: [
-      'Brotli truncation guard',
+      'XZ dictionary sizes honoured',
+      'lzma2_dict_size_from_prop',
+      'A Brotli truncation guard from the nightly fuzzer',
       'mlen = 45057',
       'dictionary_lookup',
     ],
@@ -217,12 +197,35 @@ const ROUTES = [
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
+// The /blog entries are folded posts: the note now lives as a section of the post
+// that replaced it, and the old URL must keep serving a redirect to that section
+// (checked with its fragment below, so a stale anchor fails the suite).
 const REDIRECTS = [
   { from: '/omnizip', to: '/ruby/omnizip' },
   { from: '/cabriolet', to: '/ruby/formats' },
   { from: '/excavate', to: '/ruby/extraction' },
   { from: '/ruby/cabriolet', to: '/ruby/formats' },
   { from: '/ruby/excavate', to: '/ruby/extraction' },
+  {
+    from: '/blog/2026-12-12-rust-accelerated-gems',
+    to: '/blog/2026-12-20-one-omnizip#the-rust-engine-comes-inside-the-package',
+  },
+  {
+    from: '/blog/2026-12-24-brotli-truncated-stream-fix',
+    to: '/blog/2026-12-24-codecs-reach-parity#a-brotli-truncation-guard-from-the-nightly-fuzzer',
+  },
+  {
+    from: '/blog/2026-12-24-deflate64-parity-and-streaming',
+    to: '/blog/2026-12-24-codecs-reach-parity#deflate64-reaches-7-zip-parity',
+  },
+  {
+    from: '/blog/2026-12-24-flac-parity',
+    to: '/blog/2026-12-24-codecs-reach-parity#flac-reaches-libflac-parity',
+  },
+  {
+    from: '/blog/2026-12-24-xz-dictionary-property',
+    to: '/blog/2026-12-24-codecs-reach-parity#xz-dictionary-sizes-honoured',
+  },
 ]
 
 const UNKNOWN_PATH = '/this-route-does-not-exist-acceptance-check'
@@ -464,12 +467,26 @@ async function checkStaticRedirect(baseUrl, redirect) {
     // Redirect page (meta refresh / location.replace / canonical) pointing
     // at the target — follow it and require the target to serve.
     if (html.includes(redirect.to)) {
-      const targetRes = await fetch(`${baseUrl}${redirect.to}`)
+      const [targetPath, fragment] = redirect.to.split('#')
+      const targetRes = await fetch(`${baseUrl}${targetPath}`)
       if (targetRes.status !== 200) {
         recordFail(label, `page points at ${redirect.to}, but the target returned ${targetRes.status}`)
         return
       }
-      recordPass(label, `200, redirects to ${redirect.to} (target serves 200)`)
+      // A folded post redirects to a section of the post that replaced it:
+      // the anchor has to exist in the built target page, or the reader is
+      // silently dropped at the top instead of on the content they came for.
+      if (fragment) {
+        const targetHtml = await targetRes.text()
+        if (!targetHtml.includes(`id="${fragment}"`)) {
+          recordFail(label, `target page has no id="${fragment}" to scroll to`)
+          return
+        }
+      }
+      recordPass(
+        label,
+        `200, redirects to ${redirect.to} (target serves 200${fragment ? ', anchor present' : ''})`,
+      )
       return
     }
 
@@ -819,6 +836,38 @@ function runNewsmlChecks() {
     }
   } catch (err) {
     recordFail('newsml: deterministic re-emit', err.message)
+  }
+
+  // 5. Folded posts stay out of the feed and the sitemap: their content now
+  //    lives in the post that replaced them, and their URL is a redirect
+  //    (asserted by the redirect loop above), never a 404 and never a second
+  //    copy of the story.
+  try {
+    const feedXml = fs.readFileSync(feedPath, 'utf8')
+    const sitemapXml = fs
+      .readdirSync(DIST_DIR)
+      .filter((f) => /^sitemap-\d+\.xml$/.test(f))
+      .map((f) => fs.readFileSync(path.join(DIST_DIR, f), 'utf8'))
+      .join('\n')
+    const folded = REDIRECTS.filter((r) => r.from.startsWith('/blog/'))
+    const leaks = folded.flatMap((r) => {
+      const where = []
+      if (feedXml.includes(r.from)) where.push('newsml.xml')
+      if (sitemapXml.includes(r.from)) where.push('sitemap')
+      return where.length ? `${r.from} in ${where.join(' and ')}` : []
+    })
+    if (folded.length === 0) {
+      recordPass('newsml: folded posts absent', 'no folded posts declared')
+    } else if (leaks.length === 0) {
+      recordPass(
+        'newsml: folded posts absent',
+        `${folded.length} folded post URL(s) in neither the feed nor the sitemap`,
+      )
+    } else {
+      recordFail('newsml: folded posts absent', leaks.join('; '))
+    }
+  } catch (err) {
+    recordFail('newsml: folded posts absent', err.message)
   }
 }
 

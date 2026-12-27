@@ -55,6 +55,40 @@ engine.
 - **InstallShield 5+** — header, volume reader, multi-volume split files,
   MSZIP/LZX chunks and v6 MD5 verification
 
+The five compression methods are the part that makes the family hard. **None**
+is storage. **LZSS** is a 4 KB window with three modes. **MSZIP** is plain
+DEFLATE, RFC 1951, which is the one method every library gets right.
+**LZX** is the interesting one — a windowed LZ77 variant with Intel E8
+call-target preprocessing — and **Quantum** is adaptive arithmetic coding.
+Getting these right in both directions is what turns "read some archives" into
+a usable library.
+
+Seven of the eight formats are complete read/write; InstallShield cabinet sets
+are read and extracted. Each reader is a translation of the Ruby reference,
+so the behaviour you get from Ruby is the behaviour you get from Python,
+TypeScript and Rust.
+
+## The Rust engine behind it
+
+Every format reader runs on the Rust engine first — `omnizip::microsoft` is
+the Microsoft-formats module of the `omnizip` crate (Cargo feature
+`microsoft`), shared with the Python and TypeScript bindings. Eight of eight
+readers are on the engine, and the bulk CAB path is 25× faster there than on
+the pure-Ruby implementation.
+
+The Rust module carries more than readers. It has the CAB writer, with MSZIP,
+LZX and Quantum encoders that are byte-identical to the Ruby reference, plus a
+validator, a modifier, a repairer/salvage path and a streaming API. The
+validator reports at three depths — quick (magic bytes only), standard
+(structure plus checksums) and thorough (structure, checksums, full
+decompression and path checks). The modifier adds, updates, removes and
+renames files in place. The repairer rebuilds what it can; the salvage path
+extracts the recoverable files from a damaged cabinet without rebuilding it.
+
+Compatibility is measured rather than asserted: 73 parity tests against
+libmspack, with 100% compatible extraction. The command-line front end is
+`omnizip-microsoft`, with more than 30 commands covering the whole surface.
+
 ## Where it lives
 
 One implementation, exposed under the name each runtime uses:
@@ -96,6 +130,46 @@ for (const f of cab.files()) console.log(f.name, f.size);
 ```rust
 // Cargo feature: omnizip = { version = "0.21", features = ["microsoft"] }
 let kind = omnizip::microsoft::detect_bytes(&bytes);
+```
+
+The Ruby surface goes further than reading. A multi-part cabinet set is two
+decompressor calls and an append; creating a cabinet is a compressor you hand
+files to; an installer is a decompressor and a search for the cabinet embedded
+inside it:
+
+```ruby
+# Multi-part CABs
+cab1 = decompressor.open("disk1.cab")
+cab2 = decompressor.open("disk2.cab")
+decompressor.append(cab1, cab2)
+decompressor.extract_all(cab1, "output/")
+
+# Search for embedded CABs — an .exe is usually a cabinet in disguise
+cabinet = decompressor.search("installer.exe")
+while cabinet
+  puts "Cabinet at offset #{cabinet.base_offset}"
+  cabinet = cabinet.next
+end
+
+# Create a CAB
+compressor = Omnizip::Formats::CAB::Compressor.new
+compressor.add_file("README.txt")
+compressor.generate("output.cab", compression: :mszip)
+
+# Create a CHM from HTML
+chm = Omnizip::Formats::CHM::Compressor.new
+chm.add_file("index.html", "/index.html", section: :compressed)
+chm.generate("help.chm", window_bits: 16)
+```
+
+The same three operations exist on the other runtimes — `Cabinet.parse` for
+reading, `detect_microsoft` for sniffing a buffer before you commit to an
+API, and the CLI when you just want the files out:
+
+```sh
+omnizip-microsoft list documentation.chm        # format auto-detected
+omnizip-microsoft extract setup.cab output/
+omnizip-microsoft extract damaged.cab --salvage  # CAB only
 ```
 
 ## Fast path and fallback

@@ -276,13 +276,13 @@
           </a>
         </p>
         <p class="text-center mt-2">
-          <a href="/blog/2026-12-24-flac-parity" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
+          <a href="/blog/2026-12-24-codecs-reach-parity#flac-reaches-libflac-parity" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
             FLAC reaches libFLAC parity: 0.5031 ratio, 22.8 / 127.8 MiB/s &rarr;
           </a>
         </p>
         <p class="text-center mt-2">
-          <a href="/blog/2026-12-24-deflate64-parity-and-streaming" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
-            Deflate64 matches 7-Zip, plus resumable DEFLATE and streaming readers &rarr;
+          <a href="/blog/2026-12-24-codecs-reach-parity#deflate64-reaches-7-zip-parity" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
+            Deflate64 reaches 7-Zip parity, plus resumable DEFLATE and streaming readers &rarr;
           </a>
         </p>
         <p class="text-center mt-2">
