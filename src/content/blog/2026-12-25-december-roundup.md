@@ -106,8 +106,7 @@ TAR reader matches ([#231](https://github.com/omnizip/omnizip/issues/231)).
   engine decodes its. The same input gives the same hash whichever tier ran.
 - **The engine ships everywhere.** Platform gems carry the precompiled
   binary for eleven targets with native bundles for Ruby 3.2 through 4.1
-  (4.1 on non-Windows gems; the Windows gems carry 3.2 through 4.0 until
-  magnus handles the 64-bit `rb_len_t` ABI).
+  on every platform (Windows 4.1 since magnus 0.9.5, gem 0.4.53).
 - **Ruby 4.1.0 final, release-day rescue (0.4.45).** A release Ruby compiles
   no native ABI gate, so a bundle cross-built from a 4.1.0-preview1 image
   loads silently on 4.1.0 final and then aborts. The 4.1 bundles now come
