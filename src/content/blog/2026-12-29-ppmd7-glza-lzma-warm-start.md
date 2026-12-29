@@ -128,7 +128,7 @@ the ts smoke codec loop).
 | Runtime | Version | Install |
 |---|---|---|
 | Rust crate | **0.21.153** | `cargo add omnizip` — [crates.io](https://crates.io/crates/omnizip) |
-| Ruby gem | **0.4.53** | `gem install omnizip` — 12 platform gems, Ruby 3.2–4.1 native bundles on every platform, shipped-audit green |
+| Ruby gem | **0.4.53** | `gem install omnizip` — 12 platform gems, Ruby 3.2–4.1 native bundles on every platform |
 | Python | **0.21.153** | `pip install omnizip` — 15 wheels incl. macOS universal2 |
 | TypeScript | **0.21.153** | `npm install omnizip` |
 
