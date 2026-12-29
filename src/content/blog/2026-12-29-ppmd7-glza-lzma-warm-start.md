@@ -1,7 +1,7 @@
 ---
 title: "7-Zip PPMd7 parity, a faster GLZA grammar, and warm-start LZMA: the 0.21.148–0.21.153 line"
 date: 2026-12-29
-excerpt: "Five engine releases close the four open codec gaps: PPMd7 now matches 7zz byte for byte at ~14 MiB/s, GLZA encodes 32 KiB in milliseconds, and LZMA/xz gain warm-start preset dictionaries plus an output-identical max-ratio speedup — alongside the RustCrypto 0.11 stack and a PPMd7 container fix for every binding. Ruby 0.4.50–0.4.52, PyPI and npm 0.21.153 ship the same engine."
+excerpt: "Five engine releases close the four open codec gaps: PPMd7 now matches 7zz byte for byte at ~14 MiB/s, GLZA encodes 32 KiB in milliseconds, and LZMA/xz gain warm-start preset dictionaries plus an output-identical max-ratio speedup — alongside the RustCrypto 0.11 stack and a PPMd7 container fix for every binding. Ruby 0.4.50–0.4.53, PyPI and npm 0.21.153 ship the same engine."
 stats:
   - value: "0.21.153"
     label: "Rust crate — the latest in the 0.21.148–0.21.153 line"
@@ -9,8 +9,8 @@ stats:
     label: "Calgary PPMd7 packed size at o=4 / o=6 — equal to 7zz"
   - value: "~14 MiB/s"
     label: "PPMd7 encode and decode on 2.25 MB of text (was 0.3–0.5 MiB/s)"
-  - value: "0.4.52"
-    label: "Ruby gem — 12 platform gems with the 0.21.153 engine; PyPI and npm at 0.21.153"
+  - value: "0.4.53"
+    label: "Ruby gem — 12 platform gems with the 0.21.153 engine and Ruby 3.2–4.1 native bundles on every platform; PyPI and npm at 0.21.153"
 ---
 
 Five engine releases — 0.21.148 through 0.21.153 — closed all four gaps the
@@ -34,6 +34,9 @@ every binding.
   ([#900](https://github.com/omnizip/omnizip-rs/issues/900)).
 - **PPMd7 container fix** for the ffi layer and the py/ts bindings
   ([#939](https://github.com/omnizip/omnizip-rs/pull/939)).
+- **Windows Ruby 4.1 native gems (0.4.53)** — magnus 0.9.5 fixes the
+  64-bit `rb_len_t` build, so the Windows platform gems now carry the
+  Ruby 4.1 native bundle like Linux and macOS.
 
 ## PPMd7 is now 7-Zip's Ppmd7 (#897, 0.21.150)
 
@@ -125,7 +128,7 @@ the ts smoke codec loop).
 | Runtime | Version | Install |
 |---|---|---|
 | Rust crate | **0.21.153** | `cargo add omnizip` — [crates.io](https://crates.io/crates/omnizip) |
-| Ruby gem | **0.4.52** | `gem install omnizip` — 12 platform gems, shipped-audit green |
+| Ruby gem | **0.4.53** | `gem install omnizip` — 12 platform gems, Ruby 3.2–4.1 native bundles on every platform, shipped-audit green |
 | Python | **0.21.153** | `pip install omnizip` — 15 wheels incl. macOS universal2 |
 | TypeScript | **0.21.153** | `npm install omnizip` |
 

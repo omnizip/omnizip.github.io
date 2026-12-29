@@ -87,10 +87,9 @@ Every Omnizip package ships the Rust engine **precompiled inside**:
 
 - **Ruby** — `gem install omnizip` picks the platform gem for your target:
   Linux glibc and musl on x86_64 / aarch64 / arm, macOS arm64 and x86_64,
-  and Windows `x64-mingw-ucrt`, `aarch64-mingw-ucrt` and `x64-mingw32`. Each
-  gem carries native bundles for Ruby ABIs 3.2 through 4.1 on Linux and
-  macOS and 3.2 through 4.0 on Windows (4.1 is withheld there until magnus
-  handles the 64-bit `rb_len_t` ABI).
+  and Windows `x64-mingw-ucrt` and `aarch64-mingw-ucrt` (with a pure-Ruby
+  `x64-mingw32` stub). The cross-built gems carry native bundles for Ruby
+  ABIs 3.2 through 4.1.
 - **Python** — `pip install omnizip` gets one of fifteen `cp310-abi3`
   wheels: manylinux and musllinux (x86_64, aarch64, armv7l, i686, plus
   ppc64le, s390x and riscv64 on glibc), macOS universal2, Windows win32 /
