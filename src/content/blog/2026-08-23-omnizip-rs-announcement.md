@@ -15,10 +15,9 @@ stats:
 
 ## One crate, every module
 
-Omnizip began as a pure-Ruby reference implementation of its codecs and formats.
-The Rust engine is that reference ported line by line: every Rust module
-translates a Ruby file that already worked, and the Ruby stays the algorithmic
-oracle — CI runs both implementations over a shared fixture corpus and requires
+The Rust engine of Omnizip is that crate: a line-by-line port of the
+pure-Ruby reference implementation, with the Ruby kept as the algorithmic
+oracle — CI runs both over a shared fixture corpus and requires
 byte-identical output.
 
 `cargo add omnizip` installs the whole engine. It is one crate with 33
@@ -34,22 +33,16 @@ feature-gated modules:
 - **Infrastructure** — `codecs` (the shared `Codec` trait and registry),
   `filters` (BCJ + delta), `checksum`, `crypto`
 
-The default feature set is `all`. A trimmed build picks exactly the modules it
-needs:
+The default feature set is `all`. A trimmed build picks only what it needs:
 
 ```toml
 [dependencies]
 omnizip = { version = "0.21", default-features = false, features = ["zstd", "lzma", "zip"] }
 ```
 
-Cross-module needs are pulled in automatically, so a feature never asks you to
-remember its dependencies. The accelerator features — `simd-lpc`, `fft-acf`,
-`simd-delta`, `simd-huffman` — are off by default and each implies its module.
-The container-crypto stack is split by what actually calls it: `crypto` is the
-sha2 base the xz container needs, while `crypto-sha1`, `crypto-aes` and
-`crypto-md5` add SHA-1, the AES/HMAC/PBKDF2 stack and MD5, and the containers
-that use them pull them in. A build that asks for `features = ["lzma"]` alone
-resolves sixteen crates: the crate itself, `thiserror` and the sha2 chain.
+Cross-module needs come along automatically, so a feature never asks you to
+remember its dependencies. A build that asks for `features = ["lzma"]` alone
+resolves sixteen crates: the crate, `thiserror` and the sha2 chain.
 
 ## Using it
 
@@ -67,15 +60,14 @@ let compressed = registry.compress(CodecId::ZSTD, data, CompressionLevel::new(9)
 let original = registry.decompress(CodecId::ZSTD, &compressed, data.len() as u32)?;
 ```
 
-Every codec also has one-liners and fully typed power-user options — no
-type-erased escape hatches:
+Every codec also has one-liners and fully typed options — no type-erased
+escape hatches:
 
 ```rust
 use omnizip::zstd::{compress, ZstdLevel};
-use omnizip::lzma::{xz_compress, xz_compress_with_options, LzmaOptions};
+use omnizip::lzma::{xz_compress_with_options, LzmaOptions};
 
 let zst = compress(data, ZstdLevel::Default)?;
-let xz = xz_compress(data)?;
 
 let opts = LzmaOptions {
     dict_size: 1 << 24,             // 16 MB window
@@ -85,18 +77,15 @@ let opts = LzmaOptions {
 let best = xz_compress_with_options(data, &opts)?;
 ```
 
-The shape is deliberate. `compress(level)` covers the 90% case, and
-`compress_with_options(...)` exposes the per-codec tunables with real types
-rather than a `&dyn Any` bag. Adding a codec is one new module, one Cargo
-feature and one `register()` call; the dispatch code never changes. Codec
-modules depend on the `codecs` module only and never reach into each other,
-and the utilities they share — the binary arithmetic coder, the FNV-1a and
-DJB2 hashes — live in `codecs` and are reused rather than copied.
+`compress(level)` covers the common case; `compress_with_options(...)`
+exposes per-codec tunables with real types. Codec modules depend only on
+the shared `codecs` module — adding one is a new module, a Cargo feature
+and one `register()` call, and dispatch code never changes.
 
 ## The `ozip` command line
 
-The crate also ships a command-line front end, `ozip` — one binary over every
-format, built from the repository with `cargo build --release -p ozip`:
+The repository also ships a command-line front end, `ozip`
+(`cargo build --release -p ozip`):
 
 ```text
 ozip xz -6 file            compress (xz/zstd/gzip/bzip2/lzip/lzma)
@@ -108,34 +97,25 @@ ozip verify ARCHIVE        structural + checksum verification
 ozip parity create|verify|repair   PAR2 recovery sets
 ```
 
-Archive operations — create, extract, list, verify, convert, metadata — cover
-TAR and every compressed TAR, ZIP, cpio, 7z, RPM, ISO and RAR5, plus RAR4 and
-XAR read, with the format taken from the extension or `-f`. Single-file codecs
-(xz, zstd, gzip, bzip2, lzip, lzma-alone) take `gzip(1)`-style flags with
-stdin/stdout and level ranges read from the registry. `-p` carries passwords for
-7z encrypted streams and headers and for RAR4/RAR5, `--volume` splits 7z output
-into parts, and `--threads` gets byte-identical parallel ZIP. On the repair
-side there are PAR2 parity sets (create, verify, repair), a RAR repair audit,
-structural archive verification and named compression profiles.
+It covers TAR and every compressed TAR, ZIP, cpio, 7z, RPM, ISO and RAR5,
+plus RAR4 and XAR read. `-p` carries passwords for 7z and RAR4/RAR5
+encrypted content, `--volume` splits 7z output into parts, and `--threads`
+produces byte-identical parallel ZIP.
 
 ## Why determinism is the headline, not the footnote
 
 Every codec produces **byte-identical output for the same input and
-parameters** — across runs, machines, and Rust versions. That is the property
+parameters** — across runs, machines and Rust versions. That is the property
 content-addressed storage depends on: our first consumer,
 [LimniFS](https://github.com/limnifs/limnifs), derives every block ID as
 `BLAKE3(plaintext)`, so two different byte streams for the same input would
 silently break dedup.
 
 Determinism is enforced, not hoped for. Tests compress twice and assert
-equality, no hash-map iteration is allowed in encode paths (ordered maps
-everywhere deterministic order matters), no time-seeded randomness exists to
-leak in, and the benchmark harness asserts the same double-encode on every
-case. The audit behind that claim is a document, not a vibe: every source of
-cross-platform risk in the workspace — floating-point behaviour, hash
-iteration order, seeding, sort stability, filesystem and locale dependence —
-is listed with its mitigation, and encoders operate on byte slices rather than
-files so the filesystem cannot get involved at all.
+equality; encode paths use no hash-map iteration and no time-seeded
+randomness; encoders work on byte slices, so the filesystem cannot get
+involved. Every source of cross-platform risk — floating point, hash
+order, seeding, sort stability, locale — is listed with its mitigation.
 
 ## Why it stays safe
 
@@ -144,39 +124,35 @@ files so the filesystem cannot get involved at all.
   `#![deny(unsafe_code)]` and documents the `SAFETY` contract of every entry
   point.
 - **Two implementations, one truth.** The Rust engine and the Ruby reference
-  are checked against each other in CI; a divergence is a release blocker.
+  are checked against each other in CI; a divergence blocks the release.
 - **No C libraries underneath.** Each module is pure Rust on stable, with no
   build-time code generation.
 
-## The workspace around the crate
+## The repository around the crate
 
-The published crate is the library; everything else in the repository is
-tooling that never reaches crates.io:
+The published crate is the library; everything else is tooling that never
+reaches crates.io:
 
 | Path | What it is |
 |---|---|
 | `omnizip/` | The single published library crate (all modules above) |
-| `omnizip-ffi/` | C-ABI cdylib (`libomnizip_ffi`) for the Ruby gem's Fiddle layer |
+| `omnizip-ffi/` | C-ABI cdylib (`libomnizip_ffi`) bound by the Ruby gem through the `ffi` gem |
 | `ozip/` | CLI (not published) |
 | `omnizip-bench/` | Benchmark suite (not published) |
 | `tests/` | Differential, determinism, property, conformance, security, fuzz-smoke harnesses |
 
-Conformance is a gate, not a claim. A divergence between Rust and the Ruby
-reference — or between Rust and the `xz`, `zstd` and `7zz` CLI oracles — fails
-the release. CI runs the differential harness over every codec in both decode
-and encode directions, the determinism harness over archive creation, property
-and fuzz passes over malformed input across all decoders (including the
-extraction-security corpus), the LimniFS consumer's suite against every PR, and
-a per-codec, per-level performance board that gates regressions.
+Conformance is a gate, not a claim: a divergence between Rust and the Ruby
+reference — or between Rust and the `xz`, `zstd` and `7zz` CLI oracles —
+fails CI. The harness runs differential decode/encode checks over every
+codec, determinism checks over archive creation, fuzz passes over malformed
+input, the LimniFS consumer suite against every PR, and a per-codec
+performance board that gates regressions.
 
 ## Benchmarks
 
-The engine is measured against the reference CLIs on every release — LZMA,
-zstd, Brotli, Deflate, libdeflate, bzip2, LZ4, PPMd, Deflate64 and FLAC. The
-method is the same each time: the 18-file Calgary corpus (3,251,493 bytes)
-concatenated into one stream so every codec sees the same bytes, one run per
-case with a byte-identical double-encode and a clean round trip asserted, on a
-single machine and thread in a release build.
+Measured against the reference CLIs on every release, on the 18-file
+Calgary corpus (3,251,493 bytes) concatenated into one stream, on one
+machine and thread in a release build. Ratios are `compressed / original`:
 
 | Codec | Level | omnizip | Reference | Reference ratio | Delta |
 |---|---:|---:|---|---:|---:|
@@ -185,16 +161,11 @@ single machine and thread in a release build.
 | bzip2 | 9 | 0.2738 | bzip2 -9 | 0.2737 | +0.03% |
 | deflate | 9 | 0.3254 | gzip -9 | 0.3256 | −0.04% |
 | brotli | 11 | 0.2649 | brotli -q 11 | 0.2649 | −0.02% |
-| deflate64 | 9 | 0.3013 | 7zz Deflate64 -9 | 0.3011 | +0.05% |
 | flac | — | 0.5031 | flac -5 | 0.5138 | −2.08% |
-| lz4hc | 9 | 0.3890 | lz4 -9 | 0.3811 | +2.05% |
 
-Ratios are `compressed / original`, so lower is better. The full tables — every
-level, both throughput columns, per-file results and the caveats that go with
-the codecs that have no reference CLI — live on the
-[benchmarks page](/benchmarks), with the write-up in
+The full tables — every level, throughput, per-file results and caveats —
+are on the [benchmarks page](/benchmarks), with the write-up in
 [Benchmarks: every codec against the reference tools](/blog/2026-12-21-all-codec-benchmarks).
-The gaps that remain are tracked as work rather than accepted.
 
 ## Get it
 
@@ -202,5 +173,7 @@ The gaps that remain are tracked as work rather than accepted.
 - Crate: [crates.io/crates/omnizip](https://crates.io/crates/omnizip) ·
   [docs.rs/omnizip](https://docs.rs/omnizip)
 - Source: [github.com/omnizip/omnizip-rs](https://github.com/omnizip/omnizip-rs)
+- Changelog: [omnizip/CHANGELOG.md](https://github.com/omnizip/omnizip-rs/blob/main/omnizip/CHANGELOG.md)
 
-Dual-licensed MIT OR Apache-2.0. MSRV 1.75.
+Dual-licensed MIT OR Apache-2.0. MSRV 1.85 (the RustCrypto 0.11 floor,
+introduced in the 0.21.148 release).

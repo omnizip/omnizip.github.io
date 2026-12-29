@@ -120,6 +120,7 @@ const ROUTES = [
       'Introducing Omnizip: one compression engine for every runtime',
       'The problem we kept hitting',
       'One engine, four bindings',
+      'Why you can rely on it',
     ],
   },
   {
@@ -129,6 +130,7 @@ const ROUTES = [
       'The formats everyone forgot',
       'What is covered',
       'Who needs this?',
+      'One API on every runtime',
     ],
   },
   {
@@ -146,15 +148,15 @@ const ROUTES = [
       'The omnizip crate: pure-Rust compression, zero unsafe code',
       'One crate, every module',
       'Why determinism is the headline, not the footnote',
+      'MSRV 1.85',
     ],
   },
   {
     path: '/blog/2026-12-20-one-omnizip',
     markers: [
-      'One omnizip package for every runtime: the engine inside it, and how to migrate',
+      'One omnizip package for every runtime',
       'The Rust engine comes inside the package',
       'The tier rule',
-      'Three real bugs benchmarks exposed',
       'Migrating existing code',
       'What happens to the old packages',
     ],
@@ -166,18 +168,19 @@ const ROUTES = [
       'Audio: FLAC vs libFLAC',
       'Per-file Calgary: the everyday codecs',
       'The remaining gaps',
+      'Closed in 0.21.150',
     ],
   },
   {
     path: '/blog/2026-12-24-codecs-reach-parity',
     markers: [
-      'Omnizip codecs reach parity',
+      'Deflate64, FLAC, XZ and Brotli: parity with the reference tools',
       'Deflate64 reaches 7-Zip parity',
       'Resumable raw-DEFLATE decoding',
       'Streaming readers over Read and Read+Seek',
       'FLAC reaches libFLAC parity',
       'smoothstep Tukey(0.5)',
-      'Right/side streams are now spec-exact',
+      'right/side stereo streams',
       'XZ dictionary sizes honoured',
       'lzma2_dict_size_from_prop',
       'A Brotli truncation guard from the nightly fuzzer',
@@ -192,6 +195,26 @@ const ROUTES = [
       'matching 7-Zip 26.00',
       'byte for byte',
       'RawDeflateDecoder',
+    ],
+  },
+  {
+    path: '/blog/2026-12-28-bounded-memory-streaming',
+    markers: [
+      'Bounded-memory streaming',
+      'A gzip writer that matches the one-shot encoder (#924)',
+      'A zstd reader that never holds the frame (#923)',
+      'Tar entry offsets for mounted indices (#925)',
+      '0.21.147',
+    ],
+  },
+  {
+    path: '/blog/2026-12-29-ppmd7-glza-lzma-warm-start',
+    markers: [
+      'PPMd7 is now 7-Zip',
+      '(#897, 0.21.150)',
+      'GLZA encodes at ~1 MiB/s (#901, 0.21.149)',
+      'Warm-start LZMA2/xz and a faster max-ratio path (#902, 0.21.151)',
+      '0.21.153',
     ],
   },
 ]
