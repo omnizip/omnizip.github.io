@@ -52,29 +52,31 @@ carries the same data in tables.
 | bzip2 | 9 | 0.2738 | 0.2737 | +0.03% | 13.9 | 14.4 | 18.4 | 25.5 | bzip2 -9 |
 | lz4 | 1 | 0.5179 | 0.5160 | +0.37% | 343 | 199 | 466 | 210 | lz4 -1 |
 | lz4hc | 9 | 0.3890 | 0.3811 | +2.05% | 10.4 | 28.5 | 417 | 322 | lz4 -9 |
-| ppmd7 | 6 | **0.2794** | 0.2579 | +8.3% | — | 4.6 | — | 4.1 | 7zz PPMd |
-| ppmd7 | 9 | **0.2736** | 0.2452 | +11.6% | — | 5.2 | — | 4.4 | 7zz PPMd |
+| ppmd7 | 6 | **0.2579** | 0.2579 | −0.01% | 13.4 | 20.8 | 14.3 | 17.9 | 7zz PPMd |
+| ppmd7 | 9 | **0.2452** | 0.2452 | −0.01% | 9.7 | 6.9 | 4.9 | 9.3 | 7zz PPMd |
 | snappy | 1 | 0.4848 | — | — | 166 | — | 323 | — | — |
 | ppmd8 | 6 | **0.2855** | — | — | — | — | — | — | — |
 | ppmd8 | 9 | **0.2827** | — | — | — | — | — | — | — |
 | zpaq | 1 | 0.5964 | — | — | 0.37 | — | 0.48 | — | — |
 | zpaq | 3 | 0.5231 | — | — | 0.33 | — | 0.38 | — | — |
 | zpaq | 5 | 0.5231 | — | — | 0.33 | — | 0.39 | — | — |
-| glza | 1 | 0.4295 | — | — | **0.0044** | — | 40.1 | — | — |
+| glza | 1 | **0.4063** | — | — | 2.1 | — | 42.7 | — | — |
 | fsst | 1 | 1.0301 | — | — | 0.49 | — | 258 | — | — |
 | ricepp | 1 | 0.8992 | — | — | 225 | — | 209 | — | — |
 | blosc | 1 | 0.8009 | — | — | 409 | — | 560 | — | — |
 
 Ratios are `compressed / original`, so lower is better; speeds are MiB/s.
-Notes: glza was measured on the first 32 KiB of the stream (the encoder was
-too slow for the full corpus at the time); ricepp on the first 3,251,492
-bytes (an even length — the codec is a 16-bit pixel transform); fsst is a
-symbol-table transform rather than a standalone compressor; blosc is a
-BLOSC2 container. The 7zz Deflate64 ratio includes the zip container, so
-the Deflate64 rows at 0.3013 are effectively at parity or better.
+Notes: glza is measured on the first 32 KiB of the stream (the 2026-12-21
+dataset scope; the encoder now runs at ~1 MiB/s on full-size inputs);
+ricepp on the first 3,251,492 bytes (an even length — the codec is a 16-bit
+pixel transform); fsst is a symbol-table transform rather than a standalone
+compressor; blosc is a BLOSC2 container. The 7zz Deflate64 ratio includes
+the zip container, so the Deflate64 rows at 0.3013 are effectively at parity
+or better.
 
 > This is the 2026-12-21 run with rows fixed later in December refreshed:
-> Deflate64, PPMd7, PPMd8 and GLZA carry their post-fix ratios, and
+> Deflate64, PPMd7, PPMd8 and GLZA carry their post-fix ratios. PPMd7 and
+> GLZA throughput is the 2026-12-29 best-of-3 re-measurement; other
 > throughput cells marked `—` were not re-timed after the fixes.
 
 ## Audio: FLAC vs libFLAC
@@ -126,6 +128,9 @@ brotli 1.2.1.
   see [Deflate64 reaches 7-Zip
   parity](/blog/2026-12-24-codecs-reach-parity#deflate64-reaches-7-zip-parity).
 - **FLAC** is below both `flac -5` and `flac -8` with 22.8 / 127.8 MiB/s.
+- **PPMd7** matches 7-Zip's Ppmd7 packed sizes — 0.2579 at L6 and 0.2452 at
+  L9, −0.01% against 7zz (the difference is container overhead) — at
+  13.4 / 14.3 MiB/s encode/decode.
 - **LZ4** fast is +0.37% of `lz4 -1` and 1.7× faster to encode; LZ4HC is
   +2.05% of `lz4 -9`.
 
