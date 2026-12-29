@@ -16,7 +16,7 @@ stats:
 ## The formats everyone forgot
 
 Microsoft spent the 90s and 2000s shipping a parallel universe of compression
-formats, and almost none of it is readable by modern tooling:
+formats that modern tooling barely reads:
 
 - **CAB** — the cabinet files inside Windows installers and updates
 - **CHM** — compiled HTML Help, the documentation format of a thousand
@@ -28,70 +28,41 @@ formats, and almost none of it is readable by modern tooling:
 - **OAB** — Exchange Offline Address Books
 - **InstallShield 5+** — cabinet sets with v6 MD5 verification
 
-libmspack reads some of these. cabextract reads some of them. Almost nothing
-*writes* any of them — try generating a valid CHM or repairing a multi-part
-cabinet set with open tooling and you'll find the cupboard bare.
+`libmspack` reads some of these, `cabextract` reads some of them, and almost
+nothing *writes* any of them: try generating a valid CHM or rebuilding a
+multi-part cabinet set with open tooling and you will find the cupboard bare.
 
-Omnizip covers the features of libmspack *and* cabextract, then keeps going:
-complete bidirectional support for the family, in pure Ruby and in the Rust
-engine.
+Omnizip covers the full feature set of libmspack and cabextract — and then
+some: complete bidirectional support for the family, in pure Ruby and in
+the Rust engine.
 
 ## What is covered
 
-- **CAB** — multi-part cabinet sets, embedded cabinet search, and a salvage
-  mode for corrupted files, with all five methods: None, LZSS, MSZIP, LZX and
+- **CAB** — multi-part cabinet sets, embedded-cabinet search, and a salvage
+  mode for damaged files; all five methods: None, LZSS, MSZIP, LZX and
   Quantum
 - **CHM** — extraction *and* creation: rebuild the original HTML
-  documentation, or compile new CHM files from HTML sources with LZX
-  compression and indexing
+  documentation, or compile new CHM files from HTML sources
+- **HLP** — both WinHelp and QuickHelp, including a writer; as far as we
+  know the only library in any language that writes both
+- **LIT** — non-DRM eBooks
 - **SZDD** — including the QBasic variant, with automatic filename
   reconstruction (`.TX_` → `.TXT`)
 - **KWAJ** — every compression method, preserving or reconstructing original
   filenames
-- **HLP** — both WinHelp and QuickHelp; as far as we know, the only library in
-  any language that writes both
-- **LIT** — non-DRM eBooks
 - **OAB** — full and incremental containers, for Exchange migrations
 - **InstallShield 5+** — header, volume reader, multi-volume split files,
   MSZIP/LZX chunks and v6 MD5 verification
 
-The five compression methods are the part that makes the family hard. **None**
-is storage. **LZSS** is a 4 KB window with three modes. **MSZIP** is plain
-DEFLATE, RFC 1951, which is the one method every library gets right.
-**LZX** is the interesting one — a windowed LZ77 variant with Intel E8
-call-target preprocessing — and **Quantum** is adaptive arithmetic coding.
-Getting these right in both directions is what turns "read some archives" into
-a usable library.
+Seven of the eight formats are complete read/write; InstallShield cabinet
+sets are read and extracted. The five compression methods are what makes the
+family hard — from plain storage (None) and a 4 KiB-window LZSS to MSZIP
+(DEFLATE), LZX (a windowed LZ77 variant with x86 call-target preprocessing)
+and Quantum (adaptive arithmetic coding). Getting each one right in both
+directions is what turns "read some archives" into a library you can build
+on.
 
-Seven of the eight formats are complete read/write; InstallShield cabinet sets
-are read and extracted. Each reader is a translation of the Ruby reference,
-so the behaviour you get from Ruby is the behaviour you get from Python,
-TypeScript and Rust.
-
-## The Rust engine behind it
-
-Every format reader runs on the Rust engine first — `omnizip::microsoft` is
-the Microsoft-formats module of the `omnizip` crate (Cargo feature
-`microsoft`), shared with the Python and TypeScript bindings. Eight of eight
-readers are on the engine, and the bulk CAB path is 25× faster there than on
-the pure-Ruby implementation.
-
-The Rust module carries more than readers. It has the CAB writer, with MSZIP,
-LZX and Quantum encoders that are byte-identical to the Ruby reference, plus a
-validator, a modifier, a repairer/salvage path and a streaming API. The
-validator reports at three depths — quick (magic bytes only), standard
-(structure plus checksums) and thorough (structure, checksums, full
-decompression and path checks). The modifier adds, updates, removes and
-renames files in place. The repairer rebuilds what it can; the salvage path
-extracts the recoverable files from a damaged cabinet without rebuilding it.
-
-Compatibility is measured rather than asserted: 73 parity tests against
-libmspack, with 100% compatible extraction. The command-line front end is
-`omnizip-microsoft`, with more than 30 commands covering the whole surface.
-
-## Where it lives
-
-One implementation, exposed under the name each runtime uses:
+## One API on every runtime
 
 | Runtime | API |
 |---|---|
@@ -132,10 +103,10 @@ for (const f of cab.files()) console.log(f.name, f.size);
 let kind = omnizip::microsoft::detect_bytes(&bytes);
 ```
 
-The Ruby surface goes further than reading. A multi-part cabinet set is two
-decompressor calls and an append; creating a cabinet is a compressor you hand
-files to; an installer is a decompressor and a search for the cabinet embedded
-inside it:
+The Ruby API also writes. A multi-part cabinet set is two decompressor
+calls and an append; a cabinet is a compressor you hand files to; an
+installer is a decompressor with a search for the cabinet embedded inside
+it:
 
 ```ruby
 # Multi-part CABs
@@ -151,33 +122,34 @@ while cabinet
   cabinet = cabinet.next
 end
 
-# Create a CAB
-compressor = Omnizip::Formats::CAB::Compressor.new
-compressor.add_file("README.txt")
-compressor.generate("output.cab", compression: :mszip)
-
-# Create a CHM from HTML
-chm = Omnizip::Formats::CHM::Compressor.new
-chm.add_file("index.html", "/index.html", section: :compressed)
-chm.generate("help.chm", window_bits: 16)
+# Create a CAB and a CHM
+Omnizip::Formats::CAB::Compressor.new.tap { |c|
+  c.add_file("README.txt")
+  c.generate("output.cab", compression: :mszip)
+}
 ```
 
-The same three operations exist on the other runtimes — `Cabinet.parse` for
-reading, `detect_microsoft` for sniffing a buffer before you commit to an
-API, and the CLI when you just want the files out:
+## Under the hood: the Rust engine
 
-```sh
-omnizip-microsoft list documentation.chm        # format auto-detected
-omnizip-microsoft extract setup.cab output/
-omnizip-microsoft extract damaged.cab --salvage  # CAB only
-```
+Every format reader runs on the Rust engine first — `omnizip::microsoft`
+is a module of the `omnizip` crate, shared with the Python and TypeScript
+bindings. The engine carries the writers too (byte-identical to the Ruby
+reference), a validator at three depths (quick, standard, thorough), a
+modifier for adding/updating/removing files in place, and a repair and
+salvage path.
+
+Compatibility is measured rather than asserted: 73 parity tests against
+`libmspack`, with 100% compatible extraction. The command-line front end
+is `omnizip-microsoft`, with more than 30 commands covering the whole
+surface.
 
 ## Fast path and fallback
 
-The readers and writers run on the Rust engine first — the in-gem extension
-`Omnizip::Formats::Native` on Ruby, `omnizip._native` on Python, WebAssembly on
-npm — with the pure-Ruby implementation as the fallback. On the MSI corpus
-(Apple M-series, release build, extracting to resolved install paths):
+The readers and writers run on the Rust engine first — the in-gem
+extension `Omnizip::Formats::Native` on Ruby, `omnizip._native` on Python,
+WebAssembly on npm — with the pure-Ruby implementation as the fallback. On
+the MSI corpus (Apple M-series, release build, extracting to resolved
+install paths):
 
 | Workload | Pure Ruby | Rust engine | Speedup |
 |---|---|---|---|
@@ -186,24 +158,24 @@ npm — with the pure-Ruby implementation as the fallback. On the MSI corpus
 | Apple 40 MB MSI — 360 unique paths | **fails** | **1.53 s** | — |
 | Apple cabinet raw — 499 files | **fails** | **1.21 s** | — |
 
-Against the native tools, honestly: `cabextract` decodes the raw Apple cabinet
-in 0.63 s and 7-Zip in 0.62 s — their LZX decoders are hand-tuned C and faster
-at raw byte decode. But neither resolves MSI install paths, neither recurses
-into nested archives, and neither embeds in a Ruby or Python process without
-shelling out. The pure-Ruby path could not extract the 40 MB installer at all.
+Against the native tools, honestly: `cabextract` decodes the raw Apple
+cabinet in 0.63 s and 7-Zip in 0.62 s — their LZX decoders are hand-tuned C
+and faster at raw byte decode. But neither resolves MSI install paths,
+neither recurses into nested archives, and neither embeds in a Ruby or
+Python process without shelling out. The pure-Ruby path could not extract
+the 40 MB installer at all.
 
-`OMNIZIP_MICROSOFT_PURE_RUBY=1` forces the pure-Ruby readers; without it, an
-engine error falls back to the same files and the same API. The command-line
-front end is `omnizip-microsoft`.
+Set `OMNIZIP_MICROSOFT_PURE_RUBY=1` to force the pure-Ruby readers;
+without it, any engine error falls back to the same files and the same API.
 
 ## Who needs this?
 
 Digital preservation teams migrating legacy documentation. Forensics and
-malware research, where installers are the specimen. Packaging teams that need
-to *produce* these formats for older toolchains, not just read them. And anyone
-maintaining software that still, somehow, in 2026, receives an OAB.
+malware research, where installers are the specimen. Packaging teams that
+need to *produce* these formats for an older toolchain, not just read them.
+And anyone maintaining software that still, somehow, in 2026, receives an
+OAB.
 
 - Product page: [Omnizip::Formats](/ruby/formats)
-- Rust crate: [crates.io/crates/omnizip](https://crates.io/crates/omnizip)
 - Source: [github.com/omnizip/omnizip-rs](https://github.com/omnizip/omnizip-rs) ·
   [github.com/omnizip/omnizip](https://github.com/omnizip/omnizip)
