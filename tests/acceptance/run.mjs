@@ -227,6 +227,16 @@ const ROUTES = [
       '0.21.154',
     ],
   },
+  {
+    path: '/blog/2026-12-31-brotli-large-window-wasm-lzma',
+    markers: [
+      'Brotli large-window encoding (WBITS 25-30)',
+      'Fast LZMA warm start, exact bytes by default',
+      'Clock-free wasm32 timing',
+      '+0.32%',
+      '0.21.155',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
