@@ -110,6 +110,10 @@ accounts for GNU long-name blocks, pax extended headers and their padding,
 and stays correct when an entry's body is skipped unread — exactly what a
 lazily mounted filesystem needs to build its index in one pass.
 
+## Why the memory bound is the contract
+
+A streaming encoder that produces different bytes than the one-shot encoder is not a streaming version of it — it is a second encoder that happens to agree on some inputs, and a content-addressed store that keys blocks by digest will disagree with its own single-threaded path. The same holds on the read side: a decoder that holds the whole frame turns a bounded image into an unbounded allocation. Both pieces above are tested for the bound, not only for the bytes: the gzip suite pushes 100 MiB through the writer and reads it back through the reader without either side holding the plaintext, and the zstd large-frame test asserts the retained history never exceeds the declared window plus one block.
+
 ## How to get it
 
 - `cargo add omnizip` — **0.21.147** on

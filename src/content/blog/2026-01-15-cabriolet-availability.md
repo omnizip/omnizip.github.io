@@ -168,6 +168,8 @@ the 40 MB installer at all.
 Set `OMNIZIP_MICROSOFT_PURE_RUBY=1` to force the pure-Ruby readers;
 without it, any engine error falls back to the same files and the same API.
 
+The validation and repair halves are part of the same module rather than separate tooling. A cabinet set can be validated at three depths — quick, standard and thorough — a file can be added, updated or removed in place through the modifier, and a damaged archive can be handed to the repair and salvage path. That is what makes the reader usable in a preservation workflow: the same API that extracts a clean installer can tell you why a damaged one will not open.
+
 ## Who needs this?
 
 Digital preservation teams migrating legacy documentation. Forensics and

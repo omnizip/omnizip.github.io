@@ -148,6 +148,10 @@ codec, determinism checks over archive creation, fuzz passes over malformed
 input, the LimniFS consumer suite against every PR, and a per-codec
 performance board that gates regressions.
 
+## How a release is verified
+
+The conformance harness runs on every change, not at release time. It covers differential decode and encode checks over every codec against the Ruby reference, determinism checks over archive creation, property and fuzz passes over malformed input — including the extraction-security corpus — the LimniFS consumer suite against every pull request, and a per-codec performance board that gates regressions. The reference oracles are not only internal: the `xz`, `zstd` and `7zz` command-line tools are checked against the engine as well, so a codec that agrees with the Ruby reference but not with the reference tool is caught by the same gate.
+
 ## Benchmarks
 
 Measured against the reference CLIs on every release, on the 18-file

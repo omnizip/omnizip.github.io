@@ -47,6 +47,20 @@ first, and the language-native implementation takes over where no
 prebuilt binary matches. The same operation returns the same bytes either
 way.
 
+## Two implementations, one answer
+
+There are two implementations of the same specification, and the relationship between them is the design: the Ruby core is the reference — readable, dependency-free code that runs on MRI, JRuby and TruffleRuby alike — and the Rust engine is that reference ported line by line. The Ruby implementation is kept as the algorithmic oracle: CI runs both over a shared fixture corpus and requires byte-identical output in both directions, so a Rust codec that drifts from the reference fails the build rather than shipping as a second opinion. The C reference implementations — xz, zstd — were consulted for performance tuning only, never as the porting basis.
+
+Install one package for your runtime and you get both: the engine runs first, and the language-native implementation takes over where no prebuilt binary matches the target. The same operation returns the same bytes either way — the choice of path is an implementation detail, not a behavioural one.
+
+## Where the engine lives
+
+Everything published is the one crate, `omnizip`, with 33 feature-gated modules. The default feature set is `all`; a trimmed build names only what it needs, and cross-module needs come along automatically, so a feature never asks you to remember its dependencies. A build that asks for `features = ["lzma"]` alone resolves sixteen crates — the crate, `thiserror` and the sha2 chain.
+
+Around the crate sits tooling that never reaches crates.io. `omnizip-ffi` is the C-ABI cdylib (`libomnizip_ffi`) that the Ruby gem binds, and the in-gem native extensions are the direct C ABI path for speed. The `ozip` command line (`cargo build --release -p ozip`) covers TAR and compressed TARs, ZIP, cpio, 7z, RPM, ISO and RAR5, plus RAR4 and XAR read, with `-p` for encrypted 7z/RAR content, `--volume` for split 7z output and `--threads` for byte-identical parallel ZIP. `omnizip-bench` is the benchmark suite, and `tests/` carries the differential, determinism, property, conformance, security and fuzz-smoke harnesses.
+
+The codec surface is uniform because the registry is: every codec implements the shared `Codec` trait and registers with `CodecRegistry`, so dispatch by `CodecId` never branches per codec. Adding a codec is a new module, a Cargo feature and one `register()` call; the code that calls it does not change.
+
 ## What it covers
 
 - **Archive containers** — ZIP/ZIP64, 7z (solid archives, 7zAES), TAR
@@ -123,6 +137,12 @@ Omnizip::Buffer.create(:zip) { |archive| archive.add("readme.txt", "Hello World"
 That last call builds and reads an archive entirely in memory — the same
 API that serves a download handler or feeds a pipeline.
 
+## How the bindings meet the engine
+
+Each binding reaches the same engine through a different boundary, and each boundary is a deliberate choice. The Ruby gem ships precompiled platform gems with the `omnizip-ffi` cdylib inside, and the in-gem native extensions speak the C ABI directly for speed; where a platform has no prebuilt gem, the pure-Ruby core runs unchanged. The Python package ships abi3 wheels, so one wheel per platform serves the Python version range rather than one per interpreter release, with the engine compiled in. The TypeScript package compiles the engine to WebAssembly and loads it in-process, so a browser or an edge worker gets the same codecs without a server. The Rust crate is the engine itself: `cargo add omnizip` compiles only the modules the chosen features name.
+
+Because every binding is a binding and not a reimplementation, the API shapes mirror each other: `Omnizip.compress_file`, `extract_archive` and `list_archive` in Ruby, `omnizip.compress`, `decompress` and `extract_archive` in Python, `compress` and `decompress` from the npm package, and the typed codec modules in Rust. An archive created through one binding reads back through any other, and the bytes are the same because the encoder underneath is the same.
+
 ## Why you can rely on it
 
 - **Zero unsafe.** `#![forbid(unsafe_code)]` is enforced across the engine
@@ -144,6 +164,18 @@ Ruby's Ractors work too: each worker keeps its own `Omnizip::Context` for
 mutable state (registries, caches, FFI handles) while read-only tables are
 shared, and the parallel helpers switch to inline work inside a Ractor.
 
+## Determinism is a requirement, not a slogan
+
+Every codec produces byte-identical output for the same input and parameters — across runs, machines and Rust versions. That property is what content-addressed storage depends on: LimniFS derives every block ID as `BLAKE3(plaintext)`, so two different byte streams for the same input would silently break deduplication.
+
+So determinism is enforced rather than hoped for. Tests compress twice and assert equality; encode paths use no hash-map iteration and no time-seeded randomness; encoders work on byte slices, so the filesystem cannot get involved. Every source of cross-platform risk — floating point, hash order, seeding, sort stability, locale — is listed with its mitigation, and the archive-creation determinism checks run in CI.
+
+## How a release is verified
+
+Conformance is a gate, not a claim. A divergence between the Rust engine and the Ruby reference — or between the engine and the `xz`, `zstd` and `7zz` command-line oracles — fails CI. The harnesses run differential decode and encode checks over every codec, determinism checks over archive creation, property and fuzz passes over malformed input (including the extraction-security corpus), the LimniFS consumer suite against every pull request, and a per-codec performance board that gates regressions.
+
+Two structural promises back the safety claim. `#![forbid(unsafe_code)]` is workspace-wide — a hard error, not a lint to silence — and the C ABI shim in `omnizip-ffi` keeps its own `#![deny(unsafe_code)]` and documents the `SAFETY` contract of every entry point. And there are no C libraries underneath: each module is pure Rust on stable, with no build-time code generation.
+
 ## What the engine measures
 
 Benchmarks run on every release against the reference CLIs, on the 18-file
@@ -164,6 +196,19 @@ commands to reproduce them — live on the
 [benchmarks page](/benchmarks) and in
 [Benchmarks: every codec against the reference tools](/blog/2026-12-21-all-codec-benchmarks).
 
+## What the numbers do not say
+
+A ratio table says how many bytes a codec produces on one corpus; it does not say how the codec behaves on the inputs a particular program has. The Calgary corpus is a standard, small, heterogeneous corpus — text, executables, images, scientific data — chosen so that two implementations can be compared on the same bytes, and it is concatenated into one stream so compression context spans file boundaries as it would in an archive. It is a comparison instrument, not a prediction of any one workload. The performance board runs the same codecs across levels so a regression on one level cannot hide behind a default, and the full per-file tables are published so the result can be reproduced.
+
+## The formats it does not treat as a side table
+
+Omnizip's coverage is deliberately wider than the compression formats a typical library offers. Two parts of the family deserve their own note:
+
+- **Microsoft formats.** CAB, CHM, HLP, LIT, SZDD, KWAJ, OAB and InstallShield cabinets — read and write, with LZSS, MSZIP, LZX and Quantum. Seven of the eight formats are complete read/write; InstallShield cabinet sets are read and extracted. The Rust engine carries the writers, a validator at three depths and a repair path; the compatibility measure is 73 parity tests against libmspack. The full write-up is [Microsoft formats in Omnizip](/blog/2026-01-15-cabriolet-availability).
+- **Nested extraction.** Archives inside archives, recursively, behind one call. Some inputs are containers by definition — a ZIP inside a 7z inside a tar — and a library that makes you unwrap them by hand has not finished the job. The extraction module walks the tree, and the full write-up is [Nested archive extraction](/blog/2026-02-25-excavate-adoption).
+
+Both are pure Rust in the engine and bound through the same runtimes as the codecs, so a Ruby or Python program does not shell out to a separate tool to read a cabinet or walk a nested archive.
+
 ## Who it is for
 
 Teams unpacking installers and archives inside a language process:
@@ -171,6 +216,10 @@ packaging automation (the Fontist problem — a font package is rarely one
 file), digital preservation and forensics (`.chm`, `.hlp`, OAB,
 InstallShield cabinets), and software that has to *produce* these formats
 for an older toolchain rather than merely read them.
+
+## Status, honestly
+
+Omnizip is young. The engine covers the formats listed above, and where a format is not complete the post says so — InstallShield cabinets are read and extracted but not written, RAR4 is read, and the Microsoft formats post names each read/write boundary. The Rust fast path ships precompiled in the platform gems, abi3 wheels and wasm package; a source install falls back to pure Ruby when no Rust toolchain is present. The crate is dual-licensed MIT OR Apache-2.0, and the Ruby ports inherit Ribose Inc.'s MIT headers, with attribution recorded in `LICENSE-NOTICE.md`.
 
 ## Get started
 
