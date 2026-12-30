@@ -14,7 +14,7 @@
             <span class="gradient-text">Every codec. Every format.</span> Pure Rust. Zero unsafe.
           </p>
           <p class="text-lg text-light-muted dark:text-dark-muted max-w-2xl mx-auto mb-10">
-            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.153
+            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.154
             &mdash; with 33 feature-gated modules: the codec family ported line by line from the
             Ruby reference, the archive-container layer, Microsoft formats
             (<span class="font-mono text-base">omnizip::microsoft</span>) and recursive extraction
@@ -32,7 +32,7 @@
             <BaseButton as="a" :href="config.github.rust" target="_blank" rel="noopener" variant="primary" size="lg">
               View on GitHub
             </BaseButton>
-            <BaseButton as="a" href="/blog/2026-12-29-ppmd7-glza-lzma-warm-start" variant="secondary" size="lg">
+            <BaseButton as="a" href="/blog/2026-12-30-lz4-lz4hc-libdeflate-parity" variant="secondary" size="lg">
               What's new
             </BaseButton>
             <BaseButton as="a" :href="config.crates.index" target="_blank" rel="noopener" variant="ghost" size="lg">
@@ -99,7 +99,7 @@
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
             The whole engine is one published crate, <span class="font-mono text-sm">omnizip</span>
-            0.21.153 &mdash; 33 modules, each a Cargo feature. The default feature set is everything;
+            0.21.154 &mdash; 33 modules, each a Cargo feature. The default feature set is everything;
             trim the build with <span class="font-mono text-sm">default-features = false</span> and
             just the modules you need. Every dependency is optional behind the feature that calls
             it, so a trimmed build carries nothing it does not use &mdash; <span class="font-mono text-sm">features = ["lzma"]</span>
@@ -333,7 +333,7 @@ const stats = [
   { value: '33', label: 'modules in one crate' },
   { value: '0', label: 'unsafe blocks in the crate' },
   { value: '100%', label: 'deterministic encodes' },
-  { value: 'v0.21.153', label: 'live on crates.io' },
+  { value: 'v0.21.154', label: 'live on crates.io' },
   { value: '565k+', label: 'crate downloads' },
   { value: 'MIT/Apache', label: 'dual licensed' },
 ]

@@ -217,6 +217,16 @@ const ROUTES = [
       '0.21.153',
     ],
   },
+  {
+    path: '/blog/2026-12-30-lz4-lz4hc-libdeflate-parity',
+    markers: [
+      'LZ4 fast at parity',
+      'LZ4HC L9 at parity and faster',
+      'libdeflate much closer and much faster',
+      '+0.32% / +0.39%',
+      '0.21.154',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
