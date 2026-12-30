@@ -38,6 +38,14 @@ closes all three gaps.
   encode throughput 30.9 vs 52.1 MiB/s at L6 (was 17.3 vs 53.4) and
   20.9 vs 23.0 MiB/s at L9 (was 9.1 vs 26.7).
 
+## What decides an encoder's ratio
+
+An LZ77-family compressor's ratio is settled by its match finder and its parser, not by its decoder. LZ4's fast encoder keeps a single hash table of recent 4-byte sequences and emits a token as soon as it finds a match; its reference implementation borrows one trick the first port did not carry — after emitting a match, it tests the position after the previous occurrence of `ip-1` with an 8-byte compare before probing the hash table — and that one resume test is worth the last fraction of a percent. 0.21.154 ports it.
+
+LZ4HC trades speed for ratio by indexing positions through hash chains and walking each chain up to a per-level attempt budget (4 to 256 attempts across levels 3–9), with a lazy parser that looks ahead for a wider match starting before the end of the current one and extends matches backward into the previous literals. liblz4's `LZ4HC_compress_hashChain` does all of that; the port had simplified the search, which showed up as a +2.05% ratio on the Calgary corpus. The 0.21.154 encoder follows the reference strategy, and the same run measures it ahead on encode throughput (26.9 MiB/s against 24.3 MiB/s).
+
+libdeflate's high-compression path is a different design: an `hc_matchfinder` with a single-entry hash table for length-3 matches plus hash chains over 4-byte sequences, a lazy/lazy2 parser with a level table and a minimum-match-length heuristic, and an adaptive block splitter that chooses the block boundaries from the data it has just seen. Porting those three pieces together closes the gap to +0.32% at level 6 and +0.39% at level 9 — while raising encode throughput from 17.3 to 30.9 MiB/s at L6 and from 9.1 to 20.9 MiB/s at L9.
+
 ## Calgary benchmark, before and after
 
 Measured with `omnizip-bench --compare --corpus calgary` (3,251,493
@@ -55,6 +63,10 @@ The recorded determinism hashes for the LZ4 and libdeflate fixtures on
 the determinism audit are unchanged (the improved parse emits the same
 bytes on those fixtures), so LimniFS content addressing is unaffected
 for them.
+
+## Reading the table
+
+Ratios are exact — compressed bytes divided by the 3,251,493-byte Calgary corpus — and the delta is omnizip's ratio against the reference CLI's on the same corpus. Throughput is measured on the shared build host in the same run and is directional: it shows whether a port became slower or faster, not what an idle machine will do. The reference encoder and decoder columns are the lz4 and libdeflate-gzip CLIs' own rates.
 
 ## How to get it
 
