@@ -271,12 +271,12 @@ const ROUTES = [
   {
     path: '/blog/2027-01-01-sota-2027',
     markers: [
-      'Omnizip has completed its 2027 verification, compatibility and security program across four runtimes',
-      'Verification now has the same weight as feature coverage',
-      'Sixteen recorded vectors verify deterministic output across runtimes',
-      'Archive compatibility has gained legacy ZIP Zstandard reads and additional 7z filters',
-      'Extraction and parser handling have been hardened against hostile archives',
-      'The current boundary statement records what remains outside this cycle',
+      'The Omnizip team wishes the community a happy New Year and summarizes the progress of 2026',
+      'The year 2026 has unified one compression engine for every runtime',
+      'The codec and format work of 2026 has reached reference-level ratios and added streaming paths',
+      'The verification and security program has made proof part of the project at the start of 2027',
+      'The project starts 2027 with explicit boundaries and published limits',
+      'The Omnizip team thanks the community and wishes a happy New Year',
       'The product and source links are listed below',
     ],
   },
