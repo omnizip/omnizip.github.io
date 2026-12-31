@@ -65,6 +65,7 @@ const ROUTES = [
       'Why Omnizip?',
       'One engine, four runtimes',
       'Every format in the normal layer',
+      'Built for teams that cannot afford surprise bytes',
       'Proof, not promises',
     ],
   },
@@ -148,6 +149,7 @@ const ROUTES = [
     path: '/use-cases',
     markers: [
       'What the engine is for',
+      'One deterministic engine, four concrete jobs',
       'One deterministic engine, four concrete jobs',
       'A stable identity should not move when the job moves',
       'Installers contain archives that contain fonts',
