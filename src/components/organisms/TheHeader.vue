@@ -17,6 +17,10 @@
         <NavDropdown label="Runtimes" :items="runtimeItems" :active="runtimeActive" />
         <NavDropdown label="Resources" :items="resourceItems" :active="resourceActive" />
 
+        <a href="/blog" class="nav-link" :class="{ active: isActiveRoute('/blog') }" :aria-current="isActiveRoute('/blog') ? 'page' : undefined">
+          Blog
+        </a>
+
         <span class="nav-divider" aria-hidden="true" />
 
         <a
@@ -87,6 +91,10 @@
             </a>
           </template>
 
+          <a href="/blog" class="nav-link" :class="{ active: isActiveRoute('/blog') }" :aria-current="isActiveRoute('/blog') ? 'page' : undefined" @click="closeMobileMenu">
+            Blog
+          </a>
+
           <a
             :href="config.github.organization"
             target="_blank"
@@ -146,7 +154,6 @@ const resourceItems = [
   { label: 'Changelog', href: '/changelog', hint: 'Human release highlights' },
   { label: 'FAQ', href: '/faq', hint: 'Common adoption questions' },
   { label: 'In-browser demo', href: '/demo', hint: 'Run WASM locally without upload' },
-  { label: 'Blog', href: '/blog', hint: 'Release notes and deep dives' },
   { divider: true },
   { label: 'Migrate', href: '/migrate', hint: 'From Cabriolet, Excavate or rubyzip' },
 ]
@@ -168,9 +175,7 @@ const runtimeActive = computed(() =>
   ['/rust', '/ruby', '/python', '/typescript'].includes(props.currentPath)
 )
 const resourceActive = computed(() =>
-  ['/docs', '/cli', '/security', '/determinism', '/compatibility', '/changelog', '/faq', '/demo', '/blog', '/migrate'].some((p) =>
-    p === '/blog' ? props.currentPath === '/blog' || props.currentPath.startsWith('/blog/') : props.currentPath === p
-  )
+  ['/docs', '/cli', '/security', '/determinism', '/compatibility', '/changelog', '/faq', '/demo', '/migrate'].includes(props.currentPath)
 )
 
 const closeMobileMenu = () => {
