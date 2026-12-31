@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="In-browser demo — Omnizip"
+  description="Run the Omnizip WebAssembly engine in your browser: deterministic Zstandard compression, ZIP creation and extraction, all local with no upload."
+  path="/demo"
+>
+  <div class="section-padding">
+    <div class="container-wide">
+      <header class="mb-8 max-w-3xl">
+        <span class="eyebrow">Demo · Runs locally in WebAssembly</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
+          Extract and compress without uploading
+        </h1>
+        <p class="text-lg text-light-muted dark:text-dark-muted">
+          This page loads the published Omnizip WebAssembly package from this site.
+          Everything runs in your browser: no server receives your data. It demonstrates
+          deterministic Zstandard compression, deterministic ZIP creation and recursive
+          extraction with the same engine used by the Rust, Ruby and Python packages.
+        </p>
+      </header>
+
+      <div class="glass-card p-6 mb-6">
+        <h2 class="text-lg font-bold mb-3 text-light-text dark:text-dark-text">Try it</h2>
+        <label for="demo-input" class="block text-sm font-medium mb-2 text-light-text dark:text-dark-text">Input text</label>
+        <textarea id="demo-input" rows="5" class="demo-input w-full" spellcheck="false">Same bytes everywhere — Omnizip 0.21.160
+One deterministic engine for every format and runtime.
+</textarea>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <button id="run-demo" type="button" class="btn-primary">Compress, create ZIP and extract</button>
+          <button id="clear-demo" type="button" class="btn-secondary">Clear output</button>
+        </div>
+        <pre id="demo-output" class="demo-output mt-4" aria-live="polite">Waiting to run…</pre>
+      </div>
+
+      <div class="glass-card p-6">
+        <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">What this proves</h2>
+        <ul class="list-disc pl-5 space-y-1 text-sm text-light-muted dark:text-dark-muted">
+          <li>The same engine compiled to WebAssembly runs with no native install in the browser.</li>
+          <li>Running an encode twice yields byte-identical output and the same SHA-256 hash.</li>
+          <li>ZIP creation is deterministic and the archive can be read and extracted by the same package.</li>
+          <li>Extraction walks the archive and returns named files without any upload to a server.</li>
+        </ul>
+        <p class="text-sm text-light-muted dark:text-dark-muted mt-3">
+          The demo uses the published npm package assets under <code class="font-mono">/wasm/</code>.
+          For the full API see the <a href="/typescript" class="text-brand-primary hover:underline">TypeScript runtime page</a>
+          and the <a href="/extraction" class="text-brand-primary hover:underline">extraction page</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  async function sha256Hex(bytes) {
+    const digest = await crypto.subtle.digest('SHA-256', bytes)
+    return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('')
+  }
+
+  let modPromise = null
+  async function loadModule() {
+    if (!modPromise) {
+      const wasmEntry = '/wasm/index.js'
+      modPromise = import(/* @vite-ignore */ wasmEntry)
+    }
+    return modPromise
+  }
+
+  async function run() {
+    const out = document.getElementById('demo-output')
+    const input = document.getElementById('demo-input')
+    if (!out || !input) return
+    out.textContent = 'Loading WebAssembly module…'
+    try {
+      const mod = await loadModule()
+      await mod.default()
+      const bytes = new TextEncoder().encode(input.value)
+
+      const zstA = mod.compress(bytes, 'zstd', 3)
+      const zstB = mod.compress(bytes, 'zstd', 3)
+      const sameZst = zstA.length === zstB.length && zstA.every((b, i) => b === zstB[i])
+      const zstHash = await sha256Hex(zstA)
+      const roundtrip = mod.decompress(zstA, 'zstd')
+      const textOk = new TextDecoder().decode(roundtrip) === input.value
+
+      const entries = { 'hello.txt': bytes, 'nested/inner.txt': bytes }
+      const zipA = mod.create_archive(entries, 'zip')
+      const zipB = mod.create_archive(entries, 'zip')
+      const sameZip = zipA.length === zipB.length && zipA.every((b, i) => b === zipB[i])
+      const zipHash = await sha256Hex(zipA)
+      const archive = new mod.Archive(zipA)
+      const names = archive.names()
+      const read = new TextDecoder().decode(archive.read_by_name('hello.txt'))
+      const extracted = mod.extraction.extract(zipA, 'demo.zip')
+      const extractedNames = extracted.map((file) => file.path)
+
+      out.textContent = [
+        `Input bytes: ${bytes.length}`,
+        `Zstandard: ${zstA.length} bytes, deterministic: ${sameZst ? 'yes' : 'NO'}, roundtrip: ${textOk ? 'ok' : 'FAILED'}`,
+        `Zstandard SHA-256: ${zstHash}`,
+        `ZIP: ${zipA.length} bytes, deterministic: ${sameZip ? 'yes' : 'NO'} (${zipHash.slice(0, 16)}…)`,
+        `ZIP entries: ${names.join(', ')}`,
+        `ZIP read hello.txt: ${read === input.value ? 'ok' : 'mismatch'}`,
+        `Extraction output: ${extractedNames.join(', ')}`,
+      ].join('\n')
+    } catch (error) {
+      out.textContent = `Demo failed: ${error instanceof Error ? error.message : String(error)}`
+    }
+  }
+
+  document.getElementById('run-demo')?.addEventListener('click', run)
+  document.getElementById('clear-demo')?.addEventListener('click', () => {
+    const out = document.getElementById('demo-output')
+    if (out) out.textContent = 'Waiting to run…'
+  })
+</script>
+
+<style>
+@reference "../assets/styles/main.css";
+.eyebrow { @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest text-brand-primary; }
+.demo-input { @apply p-3 rounded-xl border border-light-border dark:border-dark-border; @apply bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text font-mono text-sm; }
+.demo-output { @apply p-4 rounded-xl overflow-x-auto text-xs leading-relaxed bg-dark-bg text-dark-text min-h-28; font-family: 'JetBrains Mono', ui-monospace, monospace; white-space: pre-wrap; }
+.btn-primary, .btn-secondary { @apply inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-medium transition-colors; }
+.btn-primary { @apply bg-brand-primary text-white hover:bg-brand-dark; }
+.btn-secondary { @apply bg-light-surface dark:bg-dark-surface text-light-text dark:text-dark-text border border-light-border dark:border-dark-border hover:border-brand-primary; }
+</style>

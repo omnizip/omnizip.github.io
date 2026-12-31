@@ -111,6 +111,11 @@
               </a>
             </li>
             <li>
+              <a href="/demo" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                In-browser demo
+              </a>
+            </li>
+            <li>
               <a href="/blog" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 Blog
               </a>

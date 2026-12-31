@@ -80,6 +80,10 @@ const notes = [...new Set(rows.map((r) => r.note).filter(Boolean))]
           Reproduce: <code class="font-mono">cargo run -p omnizip-bench --release -- --compare --corpus calgary</code>
           (add <code class="font-mono">--iterations 3</code> for best-of-3 timings; <code class="font-mono">--codec zstd --level 3,19</code> to focus).
         </p>
+        <p class="mt-2">
+          Raw data: <a href="/data/benchmarks-2026-12-21.json" class="text-brand-primary hover:underline">download benchmarks-2026-12-21.json</a>
+          (every row, tool version and machine detail used to generate these tables).
+        </p>
       </div>
 
       <!-- Scope -->
