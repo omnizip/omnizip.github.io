@@ -247,6 +247,16 @@ const ROUTES = [
       '0.21.157',
     ],
   },
+  {
+    path: '/blog/2026-12-31-brotli-large-window-block-switch-fix',
+    markers: [
+      'write_block_switch_header',
+      'second-last type',
+      'block-switch metadata',
+      '6,836,149 B',
+      '0.21.158',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
