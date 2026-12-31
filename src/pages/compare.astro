@@ -81,10 +81,10 @@ const rows = [
           What Omnizip covers that other tools leave to you
         </h1>
         <p class="text-lg text-light-muted dark:text-dark-muted">
-          A capability comparison with libarchive, 7-Zip and libmspack. This table makes no
-          speed or memory ranking: those comparisons are not yet published. Feature availability
-          in other projects also varies by version and build options — check their documentation
-          for exact details.
+          A capability comparison with libarchive (3.8.x), 7-Zip (26.x) and libmspack. This table
+          makes no speed or memory ranking: those comparisons are not yet published. Feature
+          availability in other projects also varies by version and build options — check their
+          documentation for exact details.
         </p>
       </header>
 
@@ -112,6 +112,45 @@ const rows = [
           </tbody>
         </table>
       </div>
+
+      <section class="mb-10">
+        <h2 class="text-2xl font-bold mb-4 text-light-text dark:text-dark-text">
+          The 2026–2027 archive landscape
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="glass-card p-5">
+            <h3 class="font-semibold mb-2 text-light-text dark:text-dark-text">Reference tools keep moving</h3>
+            <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+              libarchive 3.8.x added encrypted ZIPX reads, additional 7z filters and lzop/grzip
+              filters alongside security fixes; 7-Zip 26.x improved ZIP, CPIO, RAR, UDF, QCOW and
+              Compound handling and high-thread benchmarks. Windows 11 24H2 ships native
+              File Explorer support for ZIP, RAR, 7z and TAR through libarchive, without
+              encryption, split archives, archive testing or RAR creation.
+            </p>
+          </div>
+          <div class="glass-card p-5">
+            <h3 class="font-semibold mb-2 text-light-text dark:text-dark-text">Pure-Rust entrants are arriving</h3>
+            <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+              New safe-Rust projects include libarchive ports, multi-codec crates and zlib-rs.
+              Most are young and single-format or decode-focused. Omnizip's defensible position
+              is the combination: one deterministic engine across four runtimes, format breadth
+              including legacy Microsoft writers, and a long differential and interoperability
+              test history.
+            </p>
+          </div>
+          <div class="glass-card p-5">
+            <h3 class="font-semibold mb-2 text-light-text dark:text-dark-text">What we still have to prove</h3>
+            <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+              Archive-level speed and peak memory against libarchive and 7-Zip are being
+              measured, not claimed; cross-platform benchmark data is being published from CI.
+              Encrypted ZIPX reads, extra 7z filters and free-threaded Python wheels are tracked
+              on the issue tracker. See the
+              <a href="/benchmarks#scope" class="text-brand-primary hover:underline">benchmark scope</a>
+              for current limits.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <div class="glass-card p-6 mb-10">
         <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">

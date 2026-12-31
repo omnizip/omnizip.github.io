@@ -121,7 +121,9 @@
           Linux: manylinux2014 and musllinux_1_2 for x86_64 and aarch64, plus best-effort armv7,
           ppc64le, s390x and riscv64. macOS: universal2 for arm64 and x86_64. Windows: amd64 and
           arm64. The wheel is <span class="font-mono">cp310-abi3</span>, so one build serves
-          Python 3.10 and every later Python release.
+          standard GIL-enabled CPython 3.10 and later. Free-threaded Python builds
+          (<span class="font-mono">cp313t</span>/<span class="font-mono">cp314t</span>) are not
+          yet covered by the prebuilt wheels; support is tracked on GitHub.
         </p>
       </div>
 
