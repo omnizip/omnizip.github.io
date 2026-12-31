@@ -14,7 +14,7 @@
             <span class="gradient-text">Every codec. Every format.</span> Pure Rust. Zero unsafe.
           </p>
           <p class="text-lg text-light-muted dark:text-dark-muted max-w-2xl mx-auto mb-10">
-            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.155
+            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.157
             &mdash; with 33 feature-gated modules: the codec family ported line by line from the
             Ruby reference, the archive-container layer, Microsoft formats
             (<span class="font-mono text-base">omnizip::microsoft</span>) and recursive extraction
@@ -32,7 +32,7 @@
             <BaseButton as="a" :href="config.github.rust" target="_blank" rel="noopener" variant="primary" size="lg">
               View on GitHub
             </BaseButton>
-            <BaseButton as="a" href="/blog/2026-12-31-brotli-large-window-wasm-lzma" variant="secondary" size="lg">
+            <BaseButton as="a" href="/blog/2026-12-31-zstd-libdeflate-parity" variant="secondary" size="lg">
               What's new
             </BaseButton>
             <BaseButton as="a" :href="config.crates.index" target="_blank" rel="noopener" variant="ghost" size="lg">
@@ -99,7 +99,7 @@
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
             The whole engine is one published crate, <span class="font-mono text-sm">omnizip</span>
-            0.21.155 &mdash; 33 modules, each a Cargo feature. The default feature set is everything;
+            0.21.157 &mdash; 33 modules, each a Cargo feature. The default feature set is everything;
             trim the build with <span class="font-mono text-sm">default-features = false</span> and
             just the modules you need. Every dependency is optional behind the feature that calls
             it, so a trimmed build carries nothing it does not use &mdash; <span class="font-mono text-sm">features = ["lzma"]</span>
@@ -333,7 +333,7 @@ const stats = [
   { value: '33', label: 'modules in one crate' },
   { value: '0', label: 'unsafe blocks in the crate' },
   { value: '100%', label: 'deterministic encodes' },
-  { value: 'v0.21.155', label: 'live on crates.io' },
+  { value: 'v0.21.157', label: 'live on crates.io' },
   { value: '565k+', label: 'crate downloads' },
   { value: 'MIT/Apache', label: 'dual licensed' },
 ]
@@ -361,11 +361,11 @@ const crateGroups = [
     name: 'Codecs',
     crates: [
       { name: 'lzma', description: 'LZMA / LZMA2 / XZ / lzip encoder + decoder, ported from the Ruby reference.', formats: ['.xz', '.lzma', '.lz'] },
-      { name: 'zstd', description: 'Zstandard frames with FSE, Huffman, sequences and dictionary support, plus a block-level streaming decoder with a bounded back-reference window.', formats: ['.zst'] },
+      { name: 'zstd', description: 'Zstandard frames with FSE, Huffman, sequences, pre-split adaptive blocks and dictionary support, plus a block-level streaming decoder with a bounded back-reference window.', formats: ['.zst'] },
       { name: 'brotli', description: 'From-spec RFC 7932 implementation with the full quality 0-11 range and large-window (WBITS 25-30) encoding.', formats: ['.br'] },
       { name: 'deflate', description: 'DEFLATE (RFC 1951) with zlib / gzip / raw output formats, resumable decoder snapshots, streaming readers and a streaming gzip writer byte-identical to the one-shot encoder.', formats: ['zlib', 'gzip', 'raw'] },
       { name: 'deflate64', description: 'Microsoft\'s DEFLATE64 extension — a true 64 KB window for ZIP method 9, with adaptive-block optimal parsing at 7-Zip parity.', formats: ['ZIP m9'] },
-      { name: 'libdeflate', description: 'In-house libdeflate-compatible DEFLATE, tuned for speed.', formats: ['deflate'] },
+      { name: 'libdeflate', description: 'In-house libdeflate-compatible DEFLATE with adaptive blocks and per-block minimum match length, within 0.005% of the reference.', formats: ['deflate'] },
       { name: 'bzip2', description: 'BWT + MTF + RLE + Huffman, the classic block sorter in safe Rust.', formats: ['.bz2'] },
       { name: 'lz4', description: 'LZ4 block + frame formats, fast and HC variants.', formats: ['.lz4'] },
       { name: 'snappy', description: 'From-spec Snappy, the fixed-parameter format done exactly.', formats: ['snappy'] },
