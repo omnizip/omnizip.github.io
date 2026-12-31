@@ -144,6 +144,7 @@ const resourceItems = [
   { label: 'Compatibility', href: '/compatibility', hint: 'Runtime and format support matrix' },
   { label: 'Changelog', href: '/changelog', hint: 'Human release highlights' },
   { label: 'FAQ', href: '/faq', hint: 'Common adoption questions' },
+  { label: 'In-browser demo', href: '/demo', hint: 'Run WASM locally without upload' },
   { label: 'Blog', href: '/blog', hint: 'Release notes and deep dives' },
   { divider: true },
   { label: 'Migrate', href: '/migrate', hint: 'From Cabriolet, Excavate or rubyzip' },
@@ -166,7 +167,7 @@ const runtimeActive = computed(() =>
   ['/rust', '/ruby', '/python', '/typescript'].includes(props.currentPath)
 )
 const resourceActive = computed(() =>
-  ['/docs', '/cli', '/security', '/compatibility', '/changelog', '/faq', '/blog', '/migrate'].some((p) =>
+  ['/docs', '/cli', '/security', '/compatibility', '/changelog', '/faq', '/demo', '/blog', '/migrate'].some((p) =>
     p === '/blog' ? props.currentPath === '/blog' || props.currentPath.startsWith('/blog/') : props.currentPath === p
   )
 )

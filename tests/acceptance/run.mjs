@@ -238,6 +238,16 @@ const ROUTES = [
       'Audio: FLAC vs libFLAC',
       'Scope and what is not yet measured',
       'No claim in this release says Omnizip beats libarchive on speed or memory.',
+      'download benchmarks-2026-12-21.json',
+    ],
+  },
+  {
+    path: '/demo',
+    markers: [
+      'Extract and compress without uploading',
+      'Try it',
+      'What this proves',
+      'In-browser demo',
     ],
   },
   {
