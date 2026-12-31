@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import TypeScriptPage from '../views/TypeScriptPage.vue'
+import CodeBlock from '../components/molecules/CodeBlock.vue'
+
+const nodeCode = `// npm install omnizip
+import { initSync, compress, decompress, Archive, create_archive, Cabinet } from "omnizip";
+import { readFileSync } from "node:fs";
+
+initSync({
+  module: readFileSync("node_modules/omnizip/omnizip_wasm_bg.wasm"),
+});
+
+const zst = compress(new TextEncoder().encode("hello"), "zstd", 3);
+const plain = decompress(zst, "zstd");
+
+const zip = create_archive({ "a.txt": new Uint8Array([97, 10]) }, "zip");
+const arc = new Archive(zip);
+for (const f of arc.extract()) console.log(f.path, f.content);
+
+const cab = new Cabinet(readFileSync("example.cab"));
+for (const file of cab.files()) console.log(file.name, file.size);`
+
+const browserCode = `import init, {
+  compress,
+  decompress,
+  create_archive,
+  detect_format,
+  extraction,
+} from "omnizip";
+
+await init();
+
+const zst = compress(new TextEncoder().encode("hello"), "zstd", 3);
+const plain = decompress(zst, "zstd");
+
+const zip = create_archive({ "a.txt": new Uint8Array([97, 10]) }, "zip");
+if (detect_format(zip) !== "zip") throw new Error("unexpected format");`
+
+const extractionCode = `import { initSync, extraction } from "omnizip";
+import { readFileSync } from "node:fs";
+
+initSync({
+  module: readFileSync("node_modules/omnizip/omnizip_wasm_bg.wasm"),
+});
+
+const nested = readFileSync("installer.zip");
+console.log(extraction.detect(nested)); // "zip"
+
+const files = extraction.extractRecursive(nested, "installer.zip");
+for (const file of files) console.log(file.path, file.content.length);`
+---
+
+<BaseLayout
+  title="TypeScript — Omnizip"
+  description="TypeScript and JavaScript binding to the omnizip engine: one WebAssembly package with codecs, archive classes, legacy formats and recursive extraction for browser and Node."
+  path="/typescript"
+>
+  <TypeScriptPage>
+    <CodeBlock client:visible slot="node-code" language="javascript">{nodeCode}</CodeBlock>
+    <CodeBlock client:visible slot="browser-code" language="javascript">{browserCode}</CodeBlock>
+    <CodeBlock client:visible slot="extraction-code" language="javascript">{extractionCode}</CodeBlock>
+  </TypeScriptPage>
+</BaseLayout>

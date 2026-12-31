@@ -1,7 +1,7 @@
 <template>
   <footer class="footer section-padding border-t border-light-border dark:border-dark-border">
     <div class="container-wide">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
         <!-- Brand -->
         <div class="md:col-span-2">
           <a href="/" class="inline-block mb-4">
@@ -10,36 +10,65 @@
             </div>
           </a>
           <p class="text-light-muted dark:text-dark-muted text-sm max-w-md">
-            Compression libraries in pure Ruby and pure Rust — Rust-accelerated where it counts, pure Ruby everywhere else.
-            Ruby works everywhere - JRuby, TruffleRuby, and all platforms. Rust brings
-            production-grade speed with 100% safe code.
+            One deterministic pure-Rust compression and archive engine behind Rust, Ruby,
+            Python and TypeScript — codecs, archive containers, legacy formats and recursive
+            extraction in one package, with no external tools or C libraries.
           </p>
         </div>
 
-        <!-- Products -->
+        <!-- Capabilities -->
         <div>
           <h4 class="text-sm font-semibold uppercase tracking-wider text-light-text dark:text-dark-text mb-4">
-            Products
+            Capabilities
           </h4>
           <ul class="space-y-2">
             <li>
-              <a href="/ruby/omnizip" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
-                Omnizip
+              <a href="/features" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Features
               </a>
             </li>
             <li>
-              <a href="/ruby/formats" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
-                Archive formats
+              <a href="/formats" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Formats
               </a>
             </li>
             <li>
-              <a href="/ruby/extraction" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+              <a href="/extraction" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 Extraction
               </a>
             </li>
             <li>
+              <a href="/benchmarks" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Benchmarks
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Runtimes -->
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-light-text dark:text-dark-text mb-4">
+            Runtimes
+          </h4>
+          <ul class="space-y-2">
+            <li>
               <a href="/rust" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
-                omnizip-rs
+                Rust
+              </a>
+            </li>
+            <li>
+              <a href="/ruby" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Ruby
+              </a>
+            </li>
+            <li>
+              <a href="/python" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Python
+              </a>
+            </li>
+            <li>
+              <a href="/typescript" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                TypeScript
               </a>
             </li>
           </ul>
@@ -57,16 +86,6 @@
               </a>
             </li>
             <li>
-              <a href="/benchmarks" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
-                Benchmarks
-              </a>
-            </li>
-            <li>
-              <a :href="config.docs.omnizip" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
-                Omnizip Docs ↗
-              </a>
-            </li>
-            <li>
               <a :href="config.github.organization" target="_blank" rel="noopener" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 GitHub
               </a>
@@ -74,6 +93,16 @@
             <li>
               <a :href="config.rubygems.omnizip" target="_blank" rel="noopener" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 RubyGems
+              </a>
+            </li>
+            <li>
+              <a :href="config.packages.pypi" target="_blank" rel="noopener" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                PyPI
+              </a>
+            </li>
+            <li>
+              <a :href="config.packages.npm" target="_blank" rel="noopener" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                npm
               </a>
             </li>
             <li>

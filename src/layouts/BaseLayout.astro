@@ -18,17 +18,11 @@ const canonical = `${config.baseUrl}${path === '/' ? '/' : path}`
     <meta property="og:site_name" content="Omnizip" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:title" content="Omnizip — Pure Ruby & Rust Compression" />
-    <meta
-      property="og:description"
-      content="Pure Ruby and pure Rust compression libraries with zero native dependencies. 7z, ZIP, RAR, TAR, ISO, XZ, ZSTD, Brotli and more."
-    />
+    <meta property="og:title" content={config.site.title} />
+    <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Omnizip — Pure Ruby & Rust Compression" />
-    <meta
-      name="twitter:description"
-      content="Pure Ruby and pure Rust compression libraries with zero native dependencies."
-    />
+    <meta name="twitter:title" content={config.site.title} />
+    <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -140,7 +140,7 @@ Existing Gemfiles that name `cabriolet` or `excavate` continue to resolve. The p
 ## The packages are available through the following channels
 
 - The Rust crate is installed with `cargo add omnizip` and documented at [/rust](/rust).
-- The Ruby gem is installed with `gem install omnizip` and documented at [/ruby/omnizip](/ruby/omnizip).
-- Archive formats are documented at [/ruby/formats](/ruby/formats) and in [Omnizip has added support for cabinet, compiled help, eBook and installer archive formats](/blog/2026-01-15-cabriolet-availability).
-- Extraction is documented at [/ruby/extraction](/ruby/extraction) and in [Omnizip has added recursive extraction for nested archives and installers](/blog/2026-02-25-excavate-adoption).
+- The Ruby gem is installed with `gem install omnizip` and documented at [/ruby](/ruby).
+- Archive formats are documented at [/formats](/formats) and in [Omnizip has added support for cabinet, compiled help, eBook and installer archive formats](/blog/2026-01-15-cabriolet-availability).
+- Extraction is documented at [/extraction](/extraction) and in [Omnizip has added recursive extraction for nested archives and installers](/blog/2026-02-25-excavate-adoption).
 - The Rust crate architecture is described in [The omnizip crate provides compression codecs and archive formats in Rust without unsafe code](/blog/2026-08-23-omnizip-rs-announcement).

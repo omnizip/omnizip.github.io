@@ -78,6 +78,26 @@ const notes = [...new Set(rows.map((r) => r.note).filter(Boolean))]
         </p>
       </div>
 
+      <!-- Scope -->
+      <section id="scope" class="glass-card p-6 mb-12 text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+        <h2 class="text-lg font-bold mb-3 text-light-text dark:text-dark-text">Scope and what is not yet measured</h2>
+        <p>
+          This page publishes codec ratios and directional throughput on the Calgary corpus for
+          one Apple M1 Max host. It does <strong class="text-light-text dark:text-dark-text">not</strong>
+          yet include archive-level create/extract comparisons against libarchive (<span class="font-mono">bsdtar</span>),
+          peak-memory (RSS) measurements, large-input scaling, or a cross-platform performance matrix.
+          No claim in this release says Omnizip beats libarchive on speed or memory. Format
+          compatibility with libarchive fixtures is tested separately; see
+          <a href="/features#boundaries" class="text-brand-primary hover:underline">the feature boundaries</a>.
+        </p>
+        <p class="mt-2">
+          Ratios and byte counts are exact and deterministic. Timing columns from different
+          refreshes were measured on the same shared machine and are directional; rows noted
+          below with &ldquo;not re-timed&rdquo; keep earlier throughput while their ratios were
+          re-measured.
+        </p>
+      </section>
+
       <!-- Main table -->
       <h2 class="text-2xl font-bold mb-2 text-light-text dark:text-dark-text">All codecs vs the competition</h2>
       <p class="text-light-muted dark:text-dark-muted mb-6 max-w-3xl">

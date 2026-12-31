@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import PythonPage from '../views/PythonPage.vue'
+import CodeBlock from '../components/molecules/CodeBlock.vue'
+
+const quickCode = `# pip install omnizip
+import omnizip
+
+# Codecs
+blob = omnizip.compress(b"hello " * 1000, "zstd", level=3)
+assert omnizip.decompress(blob, "zstd") == b"hello " * 1000
+
+# Archives from bytes or files
+archive = omnizip.create_bytes({"hello.txt": b"hello\\n"}, "zip")
+arc = omnizip.Archive.from_bytes(archive)
+print(arc.names())
+print(arc.read("hello.txt"))
+
+omnizip.create_archive("out.tar.gz", {"hello.txt": b"hello\\n"})
+omnizip.extract_archive("out.tar.gz", "/tmp/out")
+
+# Detection and introspection
+assert omnizip.detect(archive) == "zip"
+print(omnizip.list_codecs())
+print(omnizip.list_formats())`
+
+const formatsCode = `import omnizip
+
+data = open("example.cab", "rb").read()
+assert omnizip.detect(data) == "cab"
+
+cab = omnizip.Cabinet.parse(data)
+for name, size, folder in cab.files():
+    print(name, size, folder)
+name = cab.files()[0][0]
+content = cab.extract_by_name(name)
+
+chm = omnizip.Chm.parse(open("help.chm", "rb").read())
+print(len(chm.files()))`
+
+const extractionCode = `from omnizip import extraction
+
+# One level: nested archives stay as raw leaf files
+flat = extraction.extract(zip_bytes, "package.zip")
+
+# Recursive: expand archives inside archives
+files = extraction.extract_recursive(installer_bytes, "installer.msi")
+for path, content in files:
+    print(path, len(content))`
+
+---
+
+<BaseLayout
+  title="Python — Omnizip"
+  description="Python binding to the omnizip engine: precompiled abi3 wheels with no compiler, codecs, archive containers, legacy format classes and recursive extraction."
+  path="/python"
+>
+  <PythonPage>
+    <CodeBlock client:visible slot="code" language="python">{quickCode}</CodeBlock>
+    <CodeBlock client:visible slot="formats-code" language="python">{formatsCode}</CodeBlock>
+    <CodeBlock client:visible slot="extraction-code" language="python">{extractionCode}</CodeBlock>
+  </PythonPage>
+</BaseLayout>

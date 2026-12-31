@@ -5,17 +5,17 @@
         <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-light-text dark:text-dark-text">
           Why Omnizip?
         </h2>
-        <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
-          Built in pure Ruby, now with Rust engines shipped inside every gem — comprehensive
-          compression support that installs without a compiler and falls back to pure Ruby
-          wherever the engine cannot run.
+        <p class="text-light-muted dark:text-dark-muted max-w-3xl mx-auto">
+          The compression engine is built around one promise: the same input produces the same
+          bytes on every runtime, every machine and every run. Everything else — one implementation,
+          broad format coverage, bounded memory and precompiled packages — supports that promise.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <FeatureCard
-          title="Universal Compatibility"
-          description="Works on JRuby, TruffleRuby, and any platform where Ruby runs. No compilation or native dependencies required."
+          title="One engine, four runtimes"
+          description="Rust, Ruby, Python and TypeScript call the same Rust implementation. A codec or format fix lands everywhere at once, with matching APIs and the same output."
           color="teal"
         >
           <template #icon>
@@ -26,8 +26,8 @@
         </FeatureCard>
 
         <FeatureCard
-          title="Zero Dependencies"
-          description="Pure Ruby and pure Rust implementations mean no system libraries to install and no compiler needed — platform gems carry precompiled engines. The Rust family forbids unsafe code workspace-wide."
+          title="Deterministic by contract"
+          description="Same input and level produce byte-identical output across runs, machines and Rust versions — the foundation for content-addressed storage, deduplication and reproducible builds."
           color="gold"
         >
           <template #icon>
@@ -38,8 +38,8 @@
         </FeatureCard>
 
         <FeatureCard
-          title="Comprehensive Support"
-          description="Support for 15+ archive formats and 40 feature-gated modules in one Rust crate. More comprehensive than libarchive, libmspack, or 7-zip."
+          title="Every format in one layer"
+          description="Codecs, archive containers and Microsoft/legacy formats are normal modules in one engine. Read and write ZIP, TAR, 7z, RAR, ISO, XAR, RPM, OLE, PAR2, CAB, CHM, HLP, LIT and more."
           color="purple"
         >
           <template #icon>
@@ -50,8 +50,8 @@
         </FeatureCard>
 
         <FeatureCard
-          title="Full Read & Write"
-          description="Complete bidirectional support for most formats. Create and extract archives with the same library."
+          title="No external tools or C libraries"
+          description="A pure-Rust core with #![forbid(unsafe_code)] and precompiled bindings. No 7z, tar, unzip, unrar or libarchive process to install, and no system C library to compile against."
           color="primary"
         >
           <template #icon>
@@ -62,8 +62,8 @@
         </FeatureCard>
 
         <FeatureCard
-          title="Archive Formats"
-          description="Omnizip::Formats provides complete read/write support for archive formats including CAB, CHM, SZDD, KWAJ, HLP, LIT and OAB, plus InstallShield cabinet sets — with a Rust engine in the gem."
+          title="Streaming and bounded memory"
+          description="Streaming readers and writers, bounded decoder windows and resumable decoding keep memory under control for large inputs; extraction bounds recursion on untrusted archives."
           color="teal"
         >
           <template #icon>
@@ -74,8 +74,8 @@
         </FeatureCard>
 
         <FeatureCard
-          title="Enterprise Ready"
-          description="6000+ tests with 100% pass rate. Ractor-safe registries, caches and configuration, PAR2 error correction, AES-256 encryption, multi-volume archives, and parallel processing."
+          title="Precompiled everywhere"
+          description="Platform gems for Ruby 3.2–4.1 with a pure-Ruby fallback, abi3 wheels for Python, WebAssembly for TypeScript and JavaScript, and one Rust crate with feature-gated modules."
           color="purple"
         >
           <template #icon>
@@ -84,6 +84,12 @@
             </svg>
           </template>
         </FeatureCard>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/features" class="text-brand-primary font-medium hover:underline">
+          Read the complete feature guide &rarr;
+        </a>
       </div>
     </div>
   </section>

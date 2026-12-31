@@ -1,7 +1,7 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro'
-import OmnizipPage from '../../views/OmnizipPage.vue'
-import CodeBlock from '../../components/molecules/CodeBlock.vue'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import OmnizipPage from '../views/OmnizipPage.vue'
+import CodeBlock from '../components/molecules/CodeBlock.vue'
 
 // The code samples live here (not in the view) because the CodeBlocks
 // that render them hydrate as islands passed through the view's named slots.
@@ -61,7 +61,11 @@ Omnizip::Implementations::Rust::Library.instance
   .compress('zstd', data, 6)   # OMNIZIP_NO_RUST=1 to force pure Ruby`
 ---
 
-<BaseLayout title="Omnizip (Ruby) — Omnizip" path="/ruby/omnizip">
+<BaseLayout
+  title="Ruby — Omnizip"
+  description="Ruby binding to the omnizip engine: platform gems with precompiled Rust and a pure-Ruby fallback, codecs, archive formats and recursive extraction in one gem."
+  path="/ruby"
+>
   <OmnizipPage>
     <CodeBlock client:visible slot="code" language="ruby">{codeExample}</CodeBlock>
   </OmnizipPage>

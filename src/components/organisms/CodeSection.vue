@@ -3,10 +3,11 @@
     <div class="container-narrow">
       <div class="text-center mb-12">
         <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-light-text dark:text-dark-text">
-          Simple to Use
+          One API, four languages
         </h2>
-        <p class="text-light-muted dark:text-dark-muted">
-          Clean, intuitive APIs make working with archives a breeze.
+        <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
+          Compress, inspect and extract with the same verbs and the same engine in every runtime.
+          The output is byte-identical whichever language calls it.
         </p>
       </div>
 
@@ -40,11 +41,11 @@
 import { ref, computed } from 'vue'
 import CodeBlock from '../molecules/CodeBlock.vue'
 
-const activeTab = ref('ruby')
+const activeTab = ref('rust')
 
 const tabs = [
-  { id: 'ruby', label: 'Ruby', language: 'ruby' },
   { id: 'rust', label: 'Rust', language: 'rust' },
+  { id: 'ruby', label: 'Ruby', language: 'ruby' },
   { id: 'python', label: 'Python', language: 'python' },
   { id: 'typescript', label: 'TypeScript', language: 'javascript' },
 ]
@@ -56,17 +57,15 @@ gem install omnizip
 require 'omnizip'
 
 # Codecs and archives
-archive = Omnizip::Archive.open('example.7z')
-archive.entries.each do |entry|
-  puts entry.name
-end
+blob = Omnizip::Algorithms::Zstd.compress('hello' * 100, level: 3)
+plain = Omnizip::Algorithms::Zstd.decompress(blob)
 
 # Archive formats (Omnizip::Formats)
 cab = Omnizip::Formats::CAB::Decompressor.new.open('example.cab')
 cab.files.each { |file| puts file.filename }
 
 # Extraction (Omnizip::Extraction)
-Omnizip::Extraction::Archive.new('installer.msi')
+files = Omnizip::Extraction::Archive.new('installer.msi')
   .extract(recursive_packages: true)`,
 
   rust: `# Cargo.toml — one crate, choose your modules
@@ -76,12 +75,12 @@ use omnizip::codecs::{Codec, CompressionLevel};
 use omnizip::zstd::ZstdCodec;
 
 let codec = ZstdCodec::default();
-let compressed = codec.compress(data, CompressionLevel::new(9))?;
+let compressed = codec.compress(data, CompressionLevel::new(3))?;
 let original = codec.decompress(&compressed, data.len() as u32)?;
 
 // Byte-deterministic: the same input and level
-// always produce the identical output.
-assert_eq!(compressed, codec.compress(data, CompressionLevel::new(9))?);`,
+// produce identical output on every run and machine.
+assert_eq!(compressed, codec.compress(data, CompressionLevel::new(3))?);`,
 
   python: `# Install the wheel
 pip install omnizip
@@ -90,35 +89,29 @@ import omnizip
 from omnizip import extraction
 
 # Codecs and archives
-blob = omnizip.compress(b'hello', 'zstd')
-assert omnizip.decompress(blob, 'zstd') == b'hello'
+blob = omnizip.compress(b'hello' * 100, 'zstd', level=3)
+assert omnizip.decompress(blob, 'zstd') == b'hello' * 100
 
-# Archive formats
-assert omnizip.detect(open('example.cab', 'rb').read()) == 'cab'
-cab = omnizip.Cabinet.parse(open('example.cab', 'rb').read())
+# Archive format classes
+assert omnizip.detect(cab_bytes) == 'cab'
+cab = omnizip.Cabinet.parse(cab_bytes)
 
 # Extraction
-files = extraction.extract(open('hello.zip', 'rb').read(), 'hello.zip')`,
+files = extraction.extract_recursive(zip_bytes, 'installer.zip')`,
 
   typescript: `// npm install omnizip
+import { initSync, compress, decompress, Cabinet, extraction } from "omnizip";
 import { readFileSync } from "node:fs";
-import {
-  initSync,
-  compress,
-  decompress,
-  detect_format,
-  Cabinet,
-  extraction,
-} from "omnizip";
 
 initSync({
   module: readFileSync("node_modules/omnizip/omnizip_wasm_bg.wasm"),
 });
 
-const packed = compress(data, "zstd", 9);
-const format = detect_format(cabBytes); // "cab"
+const packed = compress(new TextEncoder().encode("hello"), "zstd", 3);
+const plain = decompress(packed, "zstd");
+
 const cab = new Cabinet(cabBytes);
-const files = extraction.extract(zipBytes, "hello.zip");`,
+const files = extraction.extractRecursive(zipBytes, "installer.zip");`,
 }
 
 const currentTab = computed(() => {

@@ -22,9 +22,12 @@ export default defineConfig({
   // redirects to that section so no inbound link ever 404s. The folded
   // markdown is kept under archive/blog/, outside the collection.
   redirects: {
-    '/omnizip': '/ruby/omnizip',
-    '/cabriolet': '/ruby/formats',
-    '/excavate': '/ruby/extraction',
+    '/omnizip': '/ruby',
+    '/ruby/omnizip': '/ruby',
+    '/ruby/formats': '/formats',
+    '/ruby/extraction': '/extraction',
+    '/cabriolet': '/formats',
+    '/excavate': '/extraction',
     '/blog/2026-12-12-rust-accelerated-gems':
       '/blog/2026-12-20-one-omnizip#the-rust-engine-is-shipped-precompiled-inside-each-package',
     '/blog/2026-12-24-brotli-truncated-stream-fix':

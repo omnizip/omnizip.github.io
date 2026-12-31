@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import ExtractionPage from '../views/ExtractionPage.vue'
+import CodeBlock from '../components/molecules/CodeBlock.vue'
+
+const rustCode = `use omnizip::extraction::extract_recursive;
+
+let files = extract_recursive(&archive_bytes, "installer.msi")?;
+for file in files {
+    println!("{}: {} bytes", file.path, file.content.len());
+}
+
+// Single level: nested archives stay as leaf files
+use omnizip::extraction::extract_once;
+let mut flat = Vec::new();
+extract_once(&archive_bytes, "installer.msi", 0, &mut flat)?;`
+
+const rubyCode = `# gem install omnizip
+require "omnizip"
+
+# Just extract it
+Omnizip::Extraction::Archive.new("package.zip").extract
+
+# An installer with archives inside archives
+Omnizip::Extraction::Archive.new("installer.msi").extract(
+  recursive_packages: true
+)
+
+# Only what you need
+Omnizip::Extraction::Archive.new("fonts.7z").extract(
+  filter: "**/*.ttf"
+)
+
+Omnizip::Extraction::Archive.new("data.tar.gz").extract(
+  files: ["config/settings.json"]
+)`
+
+const pythonCode = `# pip install omnizip
+from omnizip import extraction
+
+assert extraction.detect(zip_bytes) == "zip"
+
+# One level: nested archives stay as raw leaf files
+flat = extraction.extract(zip_bytes, "package.zip")
+
+# Recursive: expand archives inside archives in place
+files = extraction.extract_recursive(installer_bytes, "installer.msi")
+for path, content in files:
+    print(path, len(content))`
+
+const tsCode = `// npm install omnizip
+import { initSync, extraction } from "omnizip";
+import { readFileSync } from "node:fs";
+
+initSync({
+  module: readFileSync("node_modules/omnizip/omnizip_wasm_bg.wasm"),
+});
+
+const zipBytes = readFileSync("package.zip");
+console.log(extraction.detect(zipBytes)); // "zip"
+
+const oneLevel = extraction.extract(zipBytes, "package.zip");
+const files = extraction.extractRecursive(
+  readFileSync("installer.msi"),
+  "installer.msi",
+);
+for (const file of files) console.log(file.path, file.content.length);`
+---
+
+<BaseLayout
+  title="Extraction — Omnizip"
+  description="Recursive archive extraction across Rust, Ruby, Python and TypeScript: archives inside archives unpacked through one engine, with bounded descent and selective extraction."
+  path="/extraction"
+>
+  <ExtractionPage>
+    <CodeBlock client:visible slot="rust-code" language="rust">{rustCode}</CodeBlock>
+    <CodeBlock client:visible slot="ruby-code" language="ruby">{rubyCode}</CodeBlock>
+    <CodeBlock client:visible slot="python-code" language="python">{pythonCode}</CodeBlock>
+    <CodeBlock client:visible slot="ts-code" language="javascript">{tsCode}</CodeBlock>
+  </ExtractionPage>
+</BaseLayout>

@@ -117,7 +117,7 @@ The InstallShield cabinet sets are read and extracted but not written, RAR4 is r
 
 ## The packages and source repositories are listed below
 
-- Ruby documentation is available at [omnizip.org/ruby/omnizip](/ruby/omnizip), and the gem is published on [RubyGems](https://rubygems.org/gems/omnizip).
+- Ruby documentation is available at [omnizip.org/ruby](/ruby), and the gem is published on [RubyGems](https://rubygems.org/gems/omnizip).
 - Rust documentation is available at [omnizip.org/rust](/rust), the crate is published on [crates.io](https://crates.io/crates/omnizip), and the source is maintained at [github.com/omnizip/omnizip-rs](https://github.com/omnizip/omnizip-rs).
 - The Python package is installed with `pip install omnizip`, and its source is maintained at [github.com/omnizip/omnizip-py](https://github.com/omnizip/omnizip-py).
 - The TypeScript package is installed with `npm install omnizip`, and its source is maintained at [github.com/omnizip/omnizip-ts](https://github.com/omnizip/omnizip-ts).

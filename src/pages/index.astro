@@ -6,18 +6,20 @@ import FeaturesSection from '../components/organisms/FeaturesSection.vue'
 import ProductsSection from '../components/organisms/ProductsSection.vue'
 import CodeSection from '../components/organisms/CodeSection.vue'
 import FormatsSection from '../components/organisms/FormatsSection.vue'
+import ProofSection from '../components/organisms/ProofSection.vue'
 import QuickStartSection from '../components/organisms/QuickStartSection.vue'
 ---
 
-<BaseLayout title="Omnizip — Pure Ruby & Rust Compression" path="/">
+<BaseLayout title="Omnizip — Same bytes everywhere" path="/">
   <div class="home-page">
     <AnnouncementBanner />
     <HeroSection />
-    <FeaturesSection />
     <ProductsSection />
+    <FeaturesSection />
     <!-- Tabs + copy buttons are the only state on this page. -->
     <CodeSection client:visible />
     <FormatsSection />
+    <ProofSection />
     <QuickStartSection />
   </div>
 </BaseLayout>

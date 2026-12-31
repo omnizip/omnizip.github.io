@@ -65,7 +65,11 @@ let opts = LzmaOptions {
 let best = xz_compress_with_options(data, &opts)?;`
 ---
 
-<BaseLayout title="omnizip-rs — Pure Rust Codecs — Omnizip" path="/rust">
+<BaseLayout
+  title="Rust — Omnizip"
+  description="The omnizip Rust crate: the deterministic pure-Rust engine behind every runtime, with 40 feature modules, the ozip CLI and the omnizip-ffi cdylib."
+  path="/rust"
+>
   <RustPage>
     <RustStrip client:visible slot="strip" />
     <CodeBlock client:visible slot="arch-code" language="rust">{architectureCode}</CodeBlock>

@@ -4,17 +4,24 @@
       <!-- Header -->
       <div class="grid grid-cols-1 lg:grid-cols-[1.15fr,1fr] items-center gap-10 mb-12">
         <div>
-          <span class="eyebrow">Pure Ruby · The flagship</span>
+          <span class="eyebrow">Ruby runtime · omnizip gem</span>
           <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
-            Omnizip
+            Ruby
           </h1>
           <p class="text-lg text-light-muted dark:text-dark-muted">
-            Comprehensive compression library for Ruby — pure Ruby at the core, with the
-            Rust engine (omnizip-rs) accelerating codecs, whole-archive reads, archive
-            formats (Omnizip::Formats), extraction (Omnizip::Extraction) and
-            format-reader extraction through the same API. Supports more formats than
-            libarchive, libmspack, 7-zip, and xz combined.
+            The Ruby binding to the same deterministic Rust engine behind Rust, Python and
+            TypeScript. Platform gems ship the engine precompiled for MRI, while the pure-Ruby
+            core remains the fallback for JRuby, TruffleRuby and platforms without a native
+            build. Codecs, archive formats (<code class="font-mono">Omnizip::Formats</code>),
+            extraction (<code class="font-mono">Omnizip::Extraction</code>) and archives share
+            one gem and one namespace.
           </p>
+          <div class="flex flex-wrap gap-3 mt-5 text-sm">
+            <a href="/formats" class="text-brand-primary hover:underline">Formats &rarr;</a>
+            <a href="/extraction" class="text-brand-primary hover:underline">Extraction &rarr;</a>
+            <a href="/features" class="text-brand-primary hover:underline">Features &rarr;</a>
+            <a href="/benchmarks" class="text-brand-primary hover:underline">Benchmarks &rarr;</a>
+          </div>
         </div>
         <div class="sig-wall" aria-label="File signature magic numbers of supported formats">
           <MagicPlate label="7z" :tokens="['37','7A','BC','AF','27','1C']" />
@@ -33,20 +40,20 @@
       <!-- Stats -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
         <div class="stat-card">
-          <div class="stat-value">10+</div>
-          <div class="stat-label">Archive Formats</div>
+          <div class="stat-value">40</div>
+          <div class="stat-label">Engine modules behind the gem</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">8 + 16</div>
-          <div class="stat-label">Algorithms (Ruby core + Rust engine)</div>
+          <div class="stat-value">3.2–4.1</div>
+          <div class="stat-label">Prebuilt Ruby versions</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">6000+</div>
-          <div class="stat-label">Tests (100% pass)</div>
+          <div class="stat-value">2</div>
+          <div class="stat-label">Tiers: Rust engine + pure Ruby</div>
         </div>
         <div class="stat-card">
           <div class="stat-value">0</div>
-          <div class="stat-label">Native Dependencies</div>
+          <div class="stat-label">Install-time compiler required</div>
         </div>
       </div>
 
@@ -58,7 +65,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div v-for="feature in features" :key="feature.title" class="feature-item">
             <div class="feature-icon">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
               </svg>
             </div>
@@ -77,7 +84,7 @@
       <!-- Archive Formats -->
       <div class="mb-16">
         <h2 class="text-2xl font-bold mb-6 text-light-text dark:text-dark-text">
-          Archive Formats (Read & Write)
+          Formats and containers
         </h2>
         <div class="glass-card p-6">
           <div class="flex flex-wrap gap-2">
@@ -101,18 +108,24 @@
             <FormatBadge format="CHM" variant="rw" tooltip="Compiled HTML Help — Omnizip::Formats" />
             <FormatBadge format="SZDD" variant="rw" tooltip="Single-file LZSS — Omnizip::Formats" />
             <FormatBadge format="KWAJ" variant="rw" tooltip="Setup packages — Omnizip::Formats" />
-            <FormatBadge format="HLP" variant="rw" tooltip="QuickHelp &amp; WinHelp — Omnizip::Formats" />
+            <FormatBadge format="HLP" variant="rw" tooltip="QuickHelp & WinHelp — Omnizip::Formats" />
             <FormatBadge format="LIT" variant="rw" tooltip="LIT eBook — Omnizip::Formats" />
             <FormatBadge format="OAB" variant="rw" tooltip="Offline Address Book — Omnizip::Formats" />
             <FormatBadge format="InstallShield" variant="read" tooltip="InstallShield 5+ cabinet sets — Omnizip::Formats" />
           </div>
+          <p class="text-sm text-light-muted dark:text-dark-muted mt-4">
+            See <a href="/formats" class="text-brand-primary hover:underline">the format catalog</a>
+            for cross-runtime read/write details and
+            <a href="/extraction" class="text-brand-primary hover:underline">extraction</a>
+            for the separate recursive feature.
+          </p>
         </div>
       </div>
 
       <!-- Compression Algorithms -->
       <div class="mb-16">
         <h2 class="text-2xl font-bold mb-6 text-light-text dark:text-dark-text">
-          Compression Algorithms
+          Compression algorithms
         </h2>
         <div class="glass-card p-6">
           <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -127,7 +140,7 @@
       <!-- Preprocessing Filters -->
       <div class="mb-16">
         <h2 class="text-2xl font-bold mb-6 text-light-text dark:text-dark-text">
-          Preprocessing Filters
+          Preprocessing filters
         </h2>
         <div class="glass-card p-6">
           <div class="flex flex-wrap gap-2">
@@ -139,32 +152,23 @@
       <!-- Code Example -->
       <div class="mb-16">
         <h2 class="text-2xl font-bold mb-6 text-light-text dark:text-dark-text">
-          Usage Examples
+          Usage examples
         </h2>
         <!-- The usage example hydrates as a CodeBlock island (client:visible)
-             passed in by src/pages/ruby/omnizip.astro. -->
+             passed in by src/pages/ruby.astro. -->
         <slot name="code" />
       </div>
 
       <!-- Links -->
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <BaseButton
-          as="a"
-          :href="config.docs.omnizip"
-          variant="primary"
-          size="lg"
-        >
-          Full Documentation
-        </BaseButton>
-        <BaseButton
-          as="a"
-          :href="config.github.omnizip"
-          target="_blank"
-          rel="noopener"
-          variant="secondary"
-          size="lg"
-        >
+        <BaseButton as="a" :href="config.github.omnizip" target="_blank" rel="noopener" variant="primary" size="lg">
           View on GitHub
+        </BaseButton>
+        <BaseButton as="a" :href="config.rubygems.omnizip" target="_blank" rel="noopener" variant="secondary" size="lg">
+          Install from RubyGems
+        </BaseButton>
+        <BaseButton as="a" href="/features" variant="secondary" size="lg">
+          All features
         </BaseButton>
       </div>
     </div>
@@ -178,24 +182,14 @@ import MagicPlate from '../components/molecules/MagicPlate.vue'
 import config from '../config'
 
 const features = [
-  { title: 'Pure Ruby', description: 'No native dependencies. Works on MRI, JRuby, TruffleRuby' },
-  { title: 'Prebuilt Rust Engine', description: 'Platform gems ship the omnizip-rs cdylib — codecs, whole-archive reads, format-reader extraction and MSI install paths run on Rust with zero compilation; prebuilt for Ruby 3.2–4.1. OMNIZIP_NO_RUST=1 forces pure Ruby' },
-  { title: 'Rust Archive Tier', description: 'Format-reader extraction — ZIP, 7z, TAR, cpio, ISO, XAR, RAR — routes through the cdylib archive tier (ozip_arch_read_entry), with the pure-Ruby readers as the fallback' },
-  { title: 'Archive Formats', description: 'Omnizip::Formats — archive formats including CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield, complete read/write, with every reader on the in-gem Rust engine' },
-  { title: 'Extraction', description: 'Omnizip::Extraction::Archive walks nested archives (ZIP, 7z, TAR, GZIP, XZ, CAB, RPM, CPIO) recursively — a native engine pass with the pure-Ruby extractors as the fallback' },
-  { title: '7-Zip Format', description: 'Full read/write with solid compression, multi-volume' },
-  { title: 'XZ Format', description: 'Complete LZMA2 support with XZ Utils compatibility' },
-  { title: 'RAR Support', description: 'RAR4 read all/write some, RAR5 full read/write' },
-  { title: 'ZIP & ZIP64', description: 'Full support including WinZip AES encryption' },
-  { title: 'RPM & OLE', description: 'Read/write RPM packages and OLE compound documents (.doc, .xls, .msi)' },
-  { title: 'XAR & MSI', description: 'macOS XAR packages; extract files from MSI embedded cabinets' },
-  { title: 'PAR2 Archives', description: 'Reed-Solomon error correction and recovery' },
-  { title: 'AES-256 Encryption', description: 'Password protection with PBKDF2 key derivation' },
-  { title: 'Parallel Processing', description: 'Multi-threaded parallel compression and extraction using Ractors' },
-  { title: 'Ractor-Safe', description: 'Registries, caches and configuration live on a per-Ractor Omnizip::Context while global read-only tables stay shared. Codecs and archives run in Ractors on both tiers — the Rust engine binds per Ractor through the ffi gem, and pure-Ruby PPMd7 bytes match the engine — while the parallel pools switch to inline work inside a Ractor. Call Omnizip.preload_for_ractor! first on Ruby 3.3.' },
-  { title: 'Compression Profiles', description: 'Content-class detection picks the codec automatically' },
-  { title: 'Format Converter', description: 'Convert archives between formats, single or batch' },
-  { title: 'Verify & Repair', description: 'Archive verification, structural repair, PAR2 create/verify/repair' },
+  { title: 'One engine with Rust, Python, TypeScript', description: 'The gem wraps the same Rust engine as the other runtimes. Same formats, same algorithms and byte-identical output; Ruby keeps its own idiomatic API.' },
+  { title: 'Prebuilt Rust engine', description: 'Platform gems ship the engine for Ruby 3.2–4.1 with zero compilation. The pure-Ruby core stays available on JRuby, TruffleRuby and any platform without a prebuilt binary. OMNIZIP_NO_RUST=1 forces pure Ruby.' },
+  { title: 'Pure-Ruby fallback everywhere', description: 'The reference implementation that seeded the Rust engine lives inside the gem. A missing native build never blocks an install.' },
+  { title: 'Archive formats in one layer', description: 'Omnizip::Formats covers CAB, CHM, HLP, LIT, KWAJ, SZDD and OAB in both directions, plus InstallShield cabinet sets, beside ZIP, 7z, RAR, TAR, ISO, XAR, RPM, OLE and PAR2.' },
+  { title: 'Recursive extraction', description: 'Omnizip::Extraction::Archive walks archives inside archives, with file-list and glob selection, SFX detection and pure-Ruby fallbacks.' },
+  { title: 'Deterministic writers', description: 'Same input and level produce the same bytes across runs and machines, matching the Rust engine and the other bindings.' },
+  { title: 'Ractor-safe architecture', description: 'Registries, caches and configuration live on a per-Ractor Omnizip::Context; codecs and archives run in Ractors on both tiers. Call Omnizip.preload_for_ractor! first on Ruby 3.3.' },
+  { title: 'Encryption, parity and repair', description: 'AES-256, 7zAES, ZIP and RAR encryption, PBKDF2, CRC and SHA checksums, PAR2 create/verify/repair, archive verification, format conversion and compression profiles.' },
 ]
 
 const algorithms = [
@@ -204,7 +198,7 @@ const algorithms = [
   { name: 'BZip2', desc: 'Burrows-Wheeler' },
   { name: 'PPMd7/8', desc: 'Text compression' },
   { name: 'Deflate', desc: 'ZIP-compatible' },
-  { name: 'Deflate64', desc: '64KB window' },
+  { name: 'Deflate64', desc: '64 KB window' },
   { name: 'Zstandard', desc: 'Modern fast' },
   { name: 'Store', desc: 'No compression' },
   { name: 'Brotli', desc: 'Rust engine' },
@@ -216,7 +210,6 @@ const algorithms = [
 const filters = [
   'BCJ-x86', 'BCJ-ARM', 'BCJ-ARM64', 'BCJ-PPC', 'BCJ-SPARC', 'BCJ-IA64', 'BCJ2', 'Delta',
 ]
-
 </script>
 
 <style scoped>
