@@ -10,22 +10,22 @@
 
       <!-- Desktop Navigation -->
       <div class="hidden lg:flex items-center gap-1">
-        <a href="/features" class="nav-link" :class="{ active: isActiveRoute('/features') }">
+        <a href="/features" class="nav-link" :class="{ active: isActiveRoute('/features') }" :aria-current="isActiveRoute('/features') ? 'page' : undefined">
           Features
         </a>
-        <a href="/formats" class="nav-link" :class="{ active: isActiveRoute('/formats') }">
+        <a href="/formats" class="nav-link" :class="{ active: isActiveRoute('/formats') }" :aria-current="isActiveRoute('/formats') ? 'page' : undefined">
           Formats
         </a>
-        <a href="/extraction" class="nav-link" :class="{ active: isActiveRoute('/extraction') }">
+        <a href="/extraction" class="nav-link" :class="{ active: isActiveRoute('/extraction') }" :aria-current="isActiveRoute('/extraction') ? 'page' : undefined">
           Extraction
         </a>
 
         <NavDropdown label="Runtimes" :items="runtimeItems" :active="runtimeActive" />
 
-        <a href="/benchmarks" class="nav-link" :class="{ active: isActiveRoute('/benchmarks') }">
+        <a href="/benchmarks" class="nav-link" :class="{ active: isActiveRoute('/benchmarks') }" :aria-current="isActiveRoute('/benchmarks') ? 'page' : undefined">
           Benchmarks
         </a>
-        <a href="/blog" class="nav-link" :class="{ active: isActiveRoute('/blog') }">
+        <a href="/blog" class="nav-link" :class="{ active: isActiveRoute('/blog') }" :aria-current="isActiveRoute('/blog') ? 'page' : undefined">
           Blog
         </a>
 
@@ -57,10 +57,10 @@
           aria-label="Toggle menu"
           @click="isMobileMenuOpen = !isMobileMenuOpen"
         >
-          <svg v-if="!isMobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg v-if="!isMobileMenuOpen" class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
-          <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg v-else class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -71,19 +71,19 @@
     <transition name="slide">
       <div v-if="isMobileMenuOpen" class="lg:hidden border-t border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg">
         <div class="container-wide py-4 flex flex-col gap-1">
-          <a href="/features" class="nav-link" :class="{ active: isActiveRoute('/features') }" @click="closeMobileMenu">
+          <a href="/features" class="nav-link" :class="{ active: isActiveRoute('/features') }" :aria-current="isActiveRoute('/features') ? 'page' : undefined" @click="closeMobileMenu">
             Features
           </a>
-          <a href="/formats" class="nav-link" :class="{ active: isActiveRoute('/formats') }" @click="closeMobileMenu">
+          <a href="/formats" class="nav-link" :class="{ active: isActiveRoute('/formats') }" :aria-current="isActiveRoute('/formats') ? 'page' : undefined" @click="closeMobileMenu">
             Formats
           </a>
-          <a href="/extraction" class="nav-link" :class="{ active: isActiveRoute('/extraction') }" @click="closeMobileMenu">
+          <a href="/extraction" class="nav-link" :class="{ active: isActiveRoute('/extraction') }" :aria-current="isActiveRoute('/extraction') ? 'page' : undefined" @click="closeMobileMenu">
             Extraction
           </a>
-          <a href="/benchmarks" class="nav-link" :class="{ active: isActiveRoute('/benchmarks') }" @click="closeMobileMenu">
+          <a href="/benchmarks" class="nav-link" :class="{ active: isActiveRoute('/benchmarks') }" :aria-current="isActiveRoute('/benchmarks') ? 'page' : undefined" @click="closeMobileMenu">
             Benchmarks
           </a>
-          <a href="/blog" class="nav-link" :class="{ active: isActiveRoute('/blog') }" @click="closeMobileMenu">
+          <a href="/blog" class="nav-link" :class="{ active: isActiveRoute('/blog') }" :aria-current="isActiveRoute('/blog') ? 'page' : undefined" @click="closeMobileMenu">
             Blog
           </a>
 
@@ -153,6 +153,12 @@ const closeMobileMenu = () => {
   isMobileMenuOpen.value = false
 }
 
+const onKeydown = (e) => {
+  if (e.key === 'Escape' && isMobileMenuOpen.value) {
+    isMobileMenuOpen.value = false
+  }
+}
+
 const handleScroll = () => {
   isScrolled.value = window.scrollY > 20
 }
@@ -162,10 +168,12 @@ onMounted(() => {
   // class the inline <head> script already applied (no FOUC either way).
   initTheme()
   window.addEventListener('scroll', handleScroll)
+  document.addEventListener('keydown', onKeydown)
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
+  document.removeEventListener('keydown', onKeydown)
 })
 </script>
 

@@ -49,7 +49,13 @@ export default defineConfig({
     '/blog/2026-12-31-brotli-large-window-block-switch-fix':
       '/blog/2026-12-31-brotli-large-window-wasm-lzma#the-release-line-also-fixes-a-brotli-large-window-block-switch-defect',
   },
-  integrations: [vue(), sitemap()],
+  integrations: [
+    vue(),
+    sitemap({
+      filter: (page) =>
+        !['/ruby/cabriolet', '/ruby/excavate'].includes(new URL(page).pathname),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

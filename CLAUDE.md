@@ -9,12 +9,14 @@ Marketing/documentation website for Omnizip — the pure-Rust compression engine
 ## Commands
 
 ```bash
-npm run dev      # Astro dev server
-npm run build    # Production build to dist/
-npm run preview  # Preview the production build
+npm run dev              # Astro dev server
+npm run build            # Production build to dist/ + NewsML feed
+npm run preview          # Preview the production build
+npm run check:conformance # Required routes, footer/attribution, internal links
+npm run check:quality    # Metadata, JSON-LD, RSS, sitemap, a11y and CSS hooks
 ```
 
-The acceptance test suite lives in `tests/` (zero-dependency, run with `node tests/acceptance/run.mjs`); CI for pull requests is `.github/workflows/ci.yml`.
+The acceptance test suite lives in `tests/` (zero-dependency, run with `node tests/acceptance/run.mjs`); CI for pull requests is `.github/workflows/ci.yml` and runs build, acceptance, conformance and quality checks.
 
 ## Deployment
 
@@ -28,7 +30,7 @@ Astro 7 (static output) + Vue 3 islands via `@astrojs/vue` + Tailwind CSS 4 via 
 
 - `src/config.js` — single source of truth for all external URLs (docs sites, GitHub repos, RubyGems, crates.io). Product pages and the header/footer/dropdowns link through this; update it rather than hardcoding URLs.
 - `src/content/blog/*.md` — blog posts as markdown; the Astro content collection (`src/content.config.js`) validates frontmatter with a Zod schema (see below).
-- `src/pages/` — one file per route (`.astro`). `index.astro` composes organism sections; product pages render the static Vue views (`src/views/OmnizipPage.vue`, `MicrosoftFormatsPage.vue`, `ExtractionPage.vue`, `RustPage.vue` — inline data arrays for features, code samples, formats) with interactive islands slotted in. `src/components/` — atomic design: `atoms/`, `molecules/` (incl. `NavDropdown`), `organisms/`.
+- `src/pages/` — one file per route (`.astro`). `index.astro` composes organism sections; product/capability pages render the static Vue views (`FeaturesPage`, `FormatsPage`, `ExtractionPage`, `OmnizipPage`, `RustPage`, `PythonPage`, `TypeScriptPage` — inline data arrays for features, code samples, formats) with interactive islands slotted in. Content pages (`compare`, `use-cases`, `migrate`, `docs`) are Astro pages. `src/components/` — atomic design: `atoms/`, `molecules/` (incl. `NavDropdown`), `organisms/`.
 
 The omnizip-rs pages should stay in sync with the sibling repos: module list and Cargo features, benchmark numbers (run `omnizip-bench` in `../omnizip-rs`), and the published `omnizip` version on crates.io.
 
@@ -36,11 +38,11 @@ The omnizip-rs pages should stay in sync with the sibling repos: module list and
 
 **Folding a post (news editorial policy):** when a note is folded into a digest or a longer article, `git mv` its markdown into `archive/blog/` (outside the collection glob — it leaves the index, the feeds and the sitemap automatically, and is never deleted) and add a `redirects` entry in `astro.config.mjs` from the old slug to the surviving post's section, e.g. `'/blog/2026-12-24-flac-parity': '/blog/2026-12-24-codecs-reach-parity#flac-reaches-libflac-parity'`. Static output emits a meta-refresh stub, so the URL keeps returning 200 and the fragment survives; `tests/acceptance/run.mjs` checks both — and that the anchor exists in the built target — so a renamed heading fails CI rather than silently dropping readers at the top of the page.
 
-**Routes** (file-based, in `src/pages/`): `/` (Home), `/ruby/omnizip`, `/ruby/formats` (`Omnizip::Formats` — Microsoft formats), `/ruby/extraction` (`Omnizip::Extraction` — nested extraction), `/rust` (omnizip-rs), `/benchmarks` (all codecs vs reference CLIs, generated from `src/data/benchmarks-2026-12-21.json`), `/blog` (index) and `/blog/<slug>` (posts). Bare `/omnizip`, `/cabriolet`, `/excavate` are real redirect pages declared in `astro.config.mjs` (`redirects`) — static output emits meta-refresh HTML, so those URLs keep returning 200. The retired `/ruby/cabriolet` and `/ruby/excavate` routes are meta-refresh pages in `src/pages/ruby/` pointing at `/ruby/formats` and `/ruby/extraction`. Product docs live on external sites (linked via config), not as routes here. Note: in production, `www.omnizip.org/<repo>/` paths are owned by the org's other GitHub Pages docs sites — that is exactly why product pages live under `/ruby/`. Unknown paths hit `src/pages/404.astro` → a real `dist/404.html` (GitHub Pages serves it with status 404). There is no client router: every route is a real file, and internal links are plain `<a href>`.
+**Routes** (file-based, in `src/pages/`): `/` (Home), `/features` (feature guide), `/formats` (cross-runtime format catalog), `/extraction` (cross-runtime recursive extraction), `/benchmarks` (all codecs vs reference CLIs, generated from `src/data/benchmarks-2026-12-21.json`), `/rust`, `/ruby`, `/python`, `/typescript` (runtime pages), `/compare`, `/use-cases`, `/migrate`, `/docs` (content pages), `/blog` (index), `/blog/<slug>` (posts) and `/rss.xml` (RSS 2.0 feed; emitted from the blog collection). Legacy paths `/omnizip`, `/ruby/omnizip`, `/ruby/formats`, `/ruby/extraction`, `/cabriolet`, `/excavate` redirect via `astro.config.mjs`; `/ruby/cabriolet` and `/ruby/excavate` are explicit meta-refresh pages in `src/pages/ruby/` and are filtered out of `sitemap-0.xml`. `BaseLayout.astro` emits per-page title/description, `og:*` and Twitter tags, JSON-LD (`WebSite`, `SoftwareApplication`, plus `BlogPosting` on posts), the skip link and the RSS alternate link; `public/og-image.png` (1200×630) is the social card. Unknown paths hit `src/pages/404.astro` → a real `dist/404.html` (GitHub Pages serves it with status 404). There is no client router: every route is a real file, and internal links are plain `<a href>`.
 
 **Islands + hydration** — Vue components render statically in Astro unless given a client directive. The hydration map (see `MIGRATION-NOTES.md` for the full table): `TheHeader` is `client:load` on every page (nav dropdowns, mobile menu, `ThemeToggle`, takes a `currentPath` prop from `BaseLayout` for active states); `CodeSection` (home tabs) and each `CodeBlock` (copy buttons), plus `RustStrip` (the hero compression-strip animation), are `client:visible`. Everything else — views, sections, footer, blog pages — is static HTML with zero client JS. Interactive pieces nested in static views are passed in as named slots from the `.astro` page (e.g. `src/pages/rust.astro` slots `RustStrip` and four `CodeBlock`s into `RustPage.vue`).
 
-**Navigation** — header has Ruby ▾ / Rust ▾ dropdowns (`NavDropdown.vue` molecule; items defined once in `TheHeader.vue` from config URLs) so both languages are first-class; mobile menu mirrors them as flat grouped lists.
+**Navigation** — header has Features, Formats, Extraction, a Runtimes ▾ dropdown (`NavDropdown.vue` molecule; items defined once in `TheHeader.vue` from config URLs), Benchmarks and Blog; mobile menu mirrors them as flat grouped lists. Active links carry `aria-current="page"`; the dropdown and mobile menu support Escape and arrow-key navigation.
 
 **Theming** — Tailwind 4, class-based dark mode: `@custom-variant dark` in `src/assets/styles/main.css`, `.dark` toggled on `<html>`. `useTheme` reads `localStorage.theme` or `prefers-color-scheme`; because it's module-level state, all consumers share the same ref. An inline `<script is:inline>` in `BaseLayout.astro` applies the class before first paint (no FOUC). Every visible element needs both light and dark classes (e.g. `text-light-text dark:text-dark-text`). Component `<style>` blocks that use `@apply` must start with `@reference "../path/to/src/assets/styles/main.css"` — Tailwind 4 processes component styles separately and `@apply` needs the theme/variants from the global sheet.
 
@@ -48,6 +50,6 @@ The omnizip-rs pages should stay in sync with the sibling repos: module list and
 
 **Styling conventions:**
 
-- Design tokens are `@theme` variables in `src/assets/styles/main.css`: `brand-primary` (red `#c5505c`), `accent-*`, and paired `light-*` / `dark-*` surface/text tokens. Use these, not raw Tailwind palette colors.
+- Design tokens are `@theme` variables in `src/assets/styles/main.css`: `brand-primary` (red `#c5505c`), `accent-*`, and paired `light-*` / `dark-*` surface/text tokens. Use these, not raw Tailwind palette colors. Accessible light-mode text overrides (darker gold/teal/purple/red) and `prefers-reduced-motion` rules live in the same file; keep them when editing tokens.
 - Fonts: Space Grotesk (headings), Inter (body), JetBrains Mono (code), loaded from Google Fonts in `BaseLayout.astro`.
 - Reusable composite classes are defined with `@apply` in `@layer components` in `src/assets/styles/main.css` (`container-narrow`, `container-wide`, `section-padding`, `glass-card`, `interactive-card`, `gradient-text`, `section-reveal`). Custom keyframe animations are `@theme` `--animate-*` entries in the same file.

@@ -19,7 +19,11 @@ const avgAbsDelta =
 const notes = [...new Set(rows.map((r) => r.note).filter(Boolean))]
 ---
 
-<BaseLayout title="Benchmarks — Omnizip" path="/benchmarks">
+<BaseLayout
+  title="Benchmarks — Omnizip"
+  description="Measured codec ratios and directional throughput for Omnizip against reference tools, with an explicit statement of benchmark scope and unmeasured comparisons."
+  path="/benchmarks"
+>
   <div class="section-padding">
     <div class="container-wide">
       <header class="mb-12 max-w-3xl">

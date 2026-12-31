@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const mappings = [
+  {
+    from: 'Cabriolet (Ruby)',
+    before: 'require "cabriolet"',
+    after: 'require "omnizip"\nOmnizip::Formats::CAB::Decompressor.new.open("setup.cab")',
+    note: 'Cabriolet became the Omnizip::Formats layer inside the omnizip gem: CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield sit beside the other archive formats.',
+  },
+  {
+    from: 'Excavate (Ruby)',
+    before: 'require "excavate"',
+    after: 'require "omnizip"\nOmnizip::Extraction::Archive.new("installer.msi").extract(recursive_packages: true)',
+    note: 'Excavate became the separate Omnizip::Extraction feature inside the omnizip gem. The recursive walker now lives in the Rust engine with the pure-Ruby extractors as fallback.',
+  },
+  {
+    from: 'rubyzip (Ruby)',
+    before: 'require "zip"',
+    after: 'require "omnizip"\n# Omnizip::Zip provides the rubyzip-compatibility seam, also aliased as Zip.',
+    note: 'Replace the rubyzip dependency with omnizip and keep the Zip::File-style API through the compatibility seam. New code can use the archive facade or Omnizip::Formats::Zip directly.',
+  },
+  {
+    from: 'Cabriolet / Excavate (Python)',
+    before: 'import cabriolet  # or excavate',
+    after: 'import omnizip\nfrom omnizip import extraction\n\ncab = omnizip.Cabinet.parse(data)\nfiles = extraction.extract_recursive(data, "installer.zip")',
+    note: 'The Python wheel exposes the legacy format classes at the top level and recursive extraction in omnizip.extraction.',
+  },
+  {
+    from: 'Cabriolet / Excavate (TypeScript)',
+    before: 'import { Cabinet } from "@omnizip/cabriolet"',
+    after: 'import { Cabinet, extraction } from "omnizip";\nconst cab = new Cabinet(bytes);\nconst files = extraction.extractRecursive(nestedBytes, "installer.zip");',
+    note: 'The @omnizip/cabriolet and @omnizip/excavate packages are superseded by the unified omnizip package.',
+  },
+  {
+    from: 'Old website paths',
+    before: '/ruby/omnizip · /ruby/formats · /ruby/extraction',
+    after: '/ruby · /formats · /extraction',
+    note: 'Old paths redirect automatically; bookmarks and links keep working.',
+  },
+]
+---
+
+<BaseLayout
+  title="Migrate — Omnizip"
+  description="Migration guide from Cabriolet, Excavate and rubyzip to the unified omnizip packages in Ruby, Python, TypeScript and Rust."
+  path="/migrate"
+>
+  <div class="section-padding">
+    <div class="container-wide">
+      <header class="mb-10 max-w-3xl">
+        <span class="eyebrow">Migration · One package replaces the pieces</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
+          Migrate from Cabriolet, Excavate or rubyzip
+        </h1>
+        <p class="text-lg text-light-muted dark:text-dark-muted">
+          The separate packages are now layers of one <span class="font-mono">omnizip</span>
+          package in each runtime. Archive formats are the normal format layer; recursive
+          extraction is the separate extraction feature. The old product routes redirect to the
+          new pages.
+        </p>
+      </header>
+
+      <div class="space-y-6">
+        {mappings.map((item) => (
+          <div class="glass-card p-6">
+            <h2 class="text-lg font-bold mb-4 text-light-text dark:text-dark-text">{item.from}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div>
+                <div class="code-label">Before</div>
+                <pre class="code-sample"><code>{item.before}</code></pre>
+              </div>
+              <div>
+                <div class="code-label">After</div>
+                <pre class="code-sample"><code>{item.after}</code></pre>
+              </div>
+            </div>
+            <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">{item.note}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="glass-card p-6 mt-8">
+        <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">Install commands</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm font-mono">
+          <code class="install-line">cargo add omnizip</code>
+          <code class="install-line">gem install omnizip</code>
+          <code class="install-line">pip install omnizip</code>
+          <code class="install-line">npm install omnizip</code>
+        </div>
+        <p class="text-sm text-light-muted dark:text-dark-muted mt-4">
+          The <a href="/blog/2026-12-20-one-omnizip" class="text-brand-primary hover:underline">unification announcement</a>
+          covers the Rust engine shipping precompiled inside each package and the migration
+          from the former standalone gems.
+        </p>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/formats" class="btn-primary">Format catalog</a>
+        <a href="/extraction" class="btn-secondary">Extraction feature</a>
+        <a href="/docs" class="btn-secondary">Documentation map</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+@reference "../assets/styles/main.css";
+.eyebrow {
+  @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest;
+  @apply text-accent-gold;
+}
+.code-label {
+  @apply text-xs font-mono uppercase tracking-widest text-light-muted dark:text-dark-muted mb-2;
+}
+.code-sample {
+  @apply p-4 rounded-xl overflow-x-auto text-xs leading-relaxed;
+  @apply bg-dark-bg text-dark-text;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  white-space: pre;
+}
+.install-line {
+  @apply block p-3 rounded-lg bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text overflow-x-auto;
+}
+.btn-primary,
+.btn-secondary {
+  @apply inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-medium transition-colors;
+}
+.btn-primary {
+  @apply bg-brand-primary text-white hover:bg-brand-dark;
+}
+.btn-secondary {
+  @apply bg-light-surface dark:bg-dark-surface text-light-text dark:text-dark-text;
+  @apply border border-light-border dark:border-dark-border hover:border-brand-primary;
+}
+</style>

@@ -1,21 +1,32 @@
 <template>
   <div ref="root" class="nav-dropdown relative">
     <button
+      ref="trigger"
       class="nav-link dropdown-trigger"
       :class="{ active: active }"
       :aria-expanded="open ? 'true' : 'false'"
+      :aria-current="active ? 'page' : undefined"
       aria-haspopup="true"
       @click="toggle"
-      @keydown.escape.stop="close"
+      @keydown.escape.stop="closeAndFocus"
+      @keydown.arrow-down.prevent="openAndFocus(0)"
+      @keydown.arrow-up.prevent="openAndFocusLast"
     >
       {{ label }}
-      <svg class="chevron" :class="{ rotated: open }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="chevron" :class="{ rotated: open }" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
       </svg>
     </button>
 
     <transition name="fade-slide">
-      <div v-if="open" class="dropdown-panel" role="menu" :aria-label="label + ' menu'">
+      <div
+        v-if="open"
+        ref="panel"
+        class="dropdown-panel"
+        role="menu"
+        :aria-label="label + ' menu'"
+        @keydown="onPanelKeydown"
+      >
         <template v-for="(item, i) in items" :key="i">
           <div v-if="item.divider" class="dropdown-divider" role="separator" />
           <a
@@ -29,7 +40,7 @@
           >
             <span class="dropdown-item-title">{{ item.label }}<span v-if="item.hint" class="sr-only"> — {{ item.hint }}</span></span>
             <span v-if="item.hint" class="dropdown-item-hint">{{ item.hint }}</span>
-            <span v-if="item.external" class="external-mark">↗</span>
+            <span v-if="item.external" class="external-mark" aria-hidden="true">↗</span>
           </a>
         </template>
       </div>
@@ -38,7 +49,7 @@
 </template>
 
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref } from 'vue'
 
 const props = defineProps({
   label: { type: String, required: true },
@@ -47,10 +58,65 @@ const props = defineProps({
 })
 
 const root = ref(null)
+const trigger = ref(null)
+const panel = ref(null)
 const open = ref(false)
+
+const menuItems = () => Array.from(panel.value?.querySelectorAll('a.dropdown-item') ?? [])
 
 const toggle = () => { open.value = !open.value }
 const close = () => { open.value = false }
+const closeAndFocus = () => {
+  open.value = false
+  trigger.value?.focus()
+}
+
+const openAndFocus = async (index) => {
+  open.value = true
+  await nextTick()
+  const links = menuItems()
+  if (links.length) links[Math.min(index, links.length - 1)]?.focus()
+}
+
+const openAndFocusLast = async () => {
+  open.value = true
+  await nextTick()
+  const links = menuItems()
+  if (links.length) links[links.length - 1]?.focus()
+}
+
+const onPanelKeydown = (e) => {
+  const links = menuItems()
+  if (!links.length) return
+  const current = links.indexOf(document.activeElement)
+  switch (e.key) {
+    case 'ArrowDown':
+      e.preventDefault()
+      links[(current + 1 + links.length) % links.length]?.focus()
+      break
+    case 'ArrowUp':
+      e.preventDefault()
+      links[(current - 1 + links.length) % links.length]?.focus()
+      break
+    case 'Home':
+      e.preventDefault()
+      links[0]?.focus()
+      break
+    case 'End':
+      e.preventDefault()
+      links[links.length - 1]?.focus()
+      break
+    case 'Escape':
+      e.preventDefault()
+      closeAndFocus()
+      break
+    case 'Tab':
+      close()
+      break
+    default:
+      break
+  }
+}
 
 const onDocClick = (e) => {
   if (root.value && !root.value.contains(e.target)) close()

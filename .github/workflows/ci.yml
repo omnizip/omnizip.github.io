@@ -27,3 +27,6 @@ jobs:
 
       - name: Run site conformance check
         run: npm run check:conformance
+
+      - name: Run site quality checks
+        run: npm run check:quality

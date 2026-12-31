@@ -136,6 +136,45 @@ const ROUTES = [
     ],
   },
   {
+    path: '/compare',
+    markers: [
+      'Capabilities, not rankings',
+      'What Omnizip covers that other tools leave to you',
+      'Speed and memory vs libarchive',
+      'The difference is the combination',
+    ],
+  },
+  {
+    path: '/use-cases',
+    markers: [
+      'What the engine is for',
+      'One deterministic engine, four concrete jobs',
+      'A stable identity should not move when the job moves',
+      'Installers contain archives that contain fonts',
+      'CAB, CHM, HLP, LIT and friends belong in the same library',
+      'Ship the same engine in the server, the CLI and the browser',
+    ],
+  },
+  {
+    path: '/migrate',
+    markers: [
+      'One package replaces the pieces',
+      'Migrate from Cabriolet, Excavate or rubyzip',
+      'Cabriolet (Ruby)',
+      'Excavate (Ruby)',
+      'rubyzip (Ruby)',
+    ],
+  },
+  {
+    path: '/docs',
+    markers: [
+      'Documentation map',
+      'Runtime guides',
+      'Guides and references',
+      'Install',
+    ],
+  },
+  {
     path: '/benchmarks',
     markers: [
       'Every codec against the',

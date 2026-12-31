@@ -14,7 +14,11 @@ const posts = (await getCollection('blog'))
   .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug))
 ---
 
-<BaseLayout title="Blog — Omnizip" path="/blog">
+<BaseLayout
+  title="Blog — Omnizip"
+  description="Announcements, benchmark write-ups and format deep-dives from the Omnizip team."
+  path="/blog"
+>
   <div class="blog-index">
     <header class="masthead section-padding relative overflow-hidden">
       <div class="absolute inset-0 bg-gradient-to-b from-accent-purple/10 via-transparent to-transparent"></div>

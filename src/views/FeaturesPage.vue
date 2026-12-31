@@ -24,6 +24,10 @@
           <a href="#integrity" class="feature-jump">Integrity</a>
           <a href="#platforms" class="feature-jump">Platforms</a>
           <a href="#boundaries" class="feature-jump">Boundaries</a>
+          <a href="/compare" class="feature-jump">Compare</a>
+          <a href="/use-cases" class="feature-jump">Use cases</a>
+          <a href="/migrate" class="feature-jump">Migrate</a>
+          <a href="/docs" class="feature-jump">Docs</a>
         </div>
       </div>
 
@@ -355,6 +359,9 @@
         </BaseButton>
         <BaseButton as="a" href="/extraction" variant="secondary" size="lg">
           Explore extraction
+        </BaseButton>
+        <BaseButton as="a" href="/compare" variant="secondary" size="lg">
+          Compare the options
         </BaseButton>
       </div>
     </div>
