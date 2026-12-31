@@ -121,7 +121,7 @@ const isMobileMenuOpen = ref(false)
 const rubyItems = [
   { label: 'Omnizip', href: '/ruby/omnizip', hint: 'The complete Ruby library' },
   { label: 'Archive formats', href: '/ruby/formats', hint: 'Omnizip::Formats' },
-  { label: 'Nested extraction', href: '/ruby/extraction', hint: 'Omnizip::Extraction' },
+  { label: 'Extraction', href: '/ruby/extraction', hint: 'Omnizip::Extraction' },
   { divider: true },
   { label: 'Omnizip Docs', href: config.docs.omnizip, external: true },
 ]

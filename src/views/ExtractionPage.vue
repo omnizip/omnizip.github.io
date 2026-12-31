@@ -6,7 +6,7 @@
         <div>
           <span class="eyebrow">Ruby + Rust engine · Omnizip::Extraction</span>
           <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
-            Nested extraction
+            Extraction
           </h1>
           <p class="text-lg text-light-muted dark:text-dark-muted">
             Unified extraction for nested archives. Born in the Fontist project and now part
@@ -110,8 +110,8 @@
         <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed text-center">
           Extraction lives in <code class="font-mono">Omnizip::Extraction</code>, part of the
           <a href="/ruby/omnizip" class="text-brand-primary hover:underline">omnizip</a> gem.
-          The Rust engine's <code class="font-mono">nested</code> module (Cargo feature
-          <code class="font-mono">nested</code>) walks the nested tree in one pass; the
+          The Rust engine's <code class="font-mono">extraction</code> module (Cargo feature
+          <code class="font-mono">extraction</code>) walks the nested tree in one pass; the
           pure-Ruby extractors are the universal fallback.
         </p>
       </div>
@@ -152,7 +152,7 @@ const features = [
   { title: 'Unified Interface', description: 'One Archive class across every format; no format-specific handlers in your code' },
   { title: 'Selective Extraction', description: 'Take exactly what you need by file list, glob filter, or predicate' },
   { title: 'SFX Detection', description: 'Self-extracting CAB and 7-Zip executables recognized and unpacked' },
-  { title: 'Rust Engine In-Gem', description: 'Native recursive extraction from the omnizip crate\'s nested module walks the nested tree in one engine pass; anything the engine cannot parse falls back to the Ruby extractors automatically' },
+  { title: 'Rust Engine In-Gem', description: 'Native recursive extraction from the omnizip crate\'s extraction module walks the nested tree in one engine pass; anything the engine cannot parse falls back to the Ruby extractors automatically' },
   { title: 'Runs Everywhere', description: 'Precompiled platform gems or pure Ruby — MRI, JRuby, TruffleRuby, every OS' },
   { title: 'Command Line', description: 'A CLI for when you just want the files out' },
 ]

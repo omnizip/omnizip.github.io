@@ -3,7 +3,7 @@
     <div class="container-wide py-3 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center">
       <span class="badge font-mono">New</span>
       <p class="text-sm text-light-text dark:text-dark-text">
-        <strong>One omnizip, one namespace</strong> — Archive formats and nested extraction are now modules of omnizip in every runtime: one Rust crate, one Ruby gem, one wheel, one npm package
+        <strong>One omnizip, one namespace</strong> — Archive formats and extraction are now modules of omnizip in every runtime: one Rust crate, one Ruby gem, one wheel, one npm package
       </p>
       <a href="/blog/2026-12-20-one-omnizip" class="cta text-sm font-medium inline-flex items-center gap-1">
         Read the announcement

@@ -99,7 +99,7 @@ Release 0.21.144 corrects two defects reported during the tebako backend migrati
 
 The Ruby binding receives several changes across the same release line. A pure-Ruby PPMd7 implementation reproduces the engine's container and streams at every order from 1 to 16, so the same input produces the same digest whichever tier runs. Platform gems ship the precompiled engine for eleven targets with native bundles for Ruby 3.2 through 4.1, and the 4.1 bundles now build from the rake-compiler-dock preview2 cross Rubies and the stable 1.13.0 image, with `lutaml` floored at 0.12.48. These changes address the Ruby 4.1.0 final release-day incompatibility recorded in release 0.4.45 and completed in releases 0.4.46 and 0.4.47.
 
-Issue [#917](https://github.com/omnizip/omnizip-rs/issues/917) also moves optional dependencies behind their features. An `lzma`-only build with `default-features = false` now resolves sixteen crates, comprising the crate, `thiserror` and the Secure Hash Algorithm 2 (SHA-2) chain, instead of thirty crates. `flate2` is optional behind the `nested` feature, and the crypto stack is divided into `crypto`, `crypto-sha1`, `crypto-aes` and `crypto-md5`. The default feature set is unchanged.
+Issue [#917](https://github.com/omnizip/omnizip-rs/issues/917) also moves optional dependencies behind their features. An `lzma`-only build with `default-features = false` now resolves sixteen crates, comprising the crate, `thiserror` and the Secure Hash Algorithm 2 (SHA-2) chain, instead of thirty crates. `flate2` is optional behind the `extraction` feature, and the crypto stack is divided into `crypto`, `crypto-sha1`, `crypto-aes` and `crypto-md5`. The default feature set is unchanged.
 
 ## The releases are available through the following channels
 

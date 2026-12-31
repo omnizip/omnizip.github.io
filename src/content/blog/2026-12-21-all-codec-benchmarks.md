@@ -10,7 +10,7 @@ stats:
   - value: "4"
     label: "The 2026-12-21 run flagged four items: PPMd7, GLZA and LZMA warm start were closed in 0.21.149 through 0.21.153, and ZPAQ was defined as an Omnizip format outside third-party interoperability scope."
   - value: "2026-12-31"
-    label: "The table and notes were last refreshed on 2026-12-31 after release 0.21.159."
+    label: "The table and notes were last refreshed on 2026-12-31 after release 0.21.160."
 ---
 
 ## The benchmark compares every codec on one corpus against the tools it competes with
