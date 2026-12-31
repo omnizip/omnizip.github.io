@@ -197,6 +197,15 @@ const ROUTES = [
     ],
   },
   {
+    path: '/determinism',
+    markers: [
+      'Cross-runtime determinism vectors',
+      'How it is generated',
+      '66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072',
+      'download determinism-vectors.json',
+    ],
+  },
+  {
     path: '/compatibility',
     markers: [
       'What each runtime exposes',
