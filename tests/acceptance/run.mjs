@@ -269,6 +269,18 @@ const ROUTES = [
   },
   // The blog posts — title + body strings from src/content/blog/*.md
   {
+    path: '/blog/2027-01-01-sota-2027',
+    markers: [
+      'Omnizip has completed its 2027 verification, compatibility and security program across four runtimes',
+      'Verification now has the same weight as feature coverage',
+      'Sixteen recorded vectors verify deterministic output across runtimes',
+      'Archive compatibility has gained legacy ZIP Zstandard reads and additional 7z filters',
+      'Extraction and parser handling have been hardened against hostile archives',
+      'The current boundary statement records what remains outside this cycle',
+      'The product and source links are listed below',
+    ],
+  },
+  {
     path: '/blog/2025-12-24-omnizip-introduction',
     markers: [
       'Omnizip has introduced one compression engine',
