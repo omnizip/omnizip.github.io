@@ -19,6 +19,9 @@
         <a href="/extraction" class="nav-link" :class="{ active: isActiveRoute('/extraction') }" :aria-current="isActiveRoute('/extraction') ? 'page' : undefined">
           Extraction
         </a>
+        <a href="/use-cases" class="nav-link" :class="{ active: isActiveRoute('/use-cases') }" :aria-current="isActiveRoute('/use-cases') ? 'page' : undefined">
+          Use cases
+        </a>
 
         <NavDropdown label="Runtimes" :items="runtimeItems" :active="runtimeActive" />
 
@@ -79,6 +82,9 @@
           </a>
           <a href="/extraction" class="nav-link" :class="{ active: isActiveRoute('/extraction') }" :aria-current="isActiveRoute('/extraction') ? 'page' : undefined" @click="closeMobileMenu">
             Extraction
+          </a>
+          <a href="/use-cases" class="nav-link" :class="{ active: isActiveRoute('/use-cases') }" :aria-current="isActiveRoute('/use-cases') ? 'page' : undefined" @click="closeMobileMenu">
+            Use cases
           </a>
           <a href="/benchmarks" class="nav-link" :class="{ active: isActiveRoute('/benchmarks') }" :aria-current="isActiveRoute('/benchmarks') ? 'page' : undefined" @click="closeMobileMenu">
             Benchmarks

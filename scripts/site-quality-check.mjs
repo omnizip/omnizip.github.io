@@ -139,7 +139,7 @@ for (const { route, file, isBlog } of allPages) {
     check(`${label} article og:type`, meta(html, 'property', 'og:type') === 'article')
     check(`${label} article published_time`, !!meta(html, 'property', 'article:published_time'))
     check(`${label} BlogPosting JSON-LD`, !!ldMatch && /"@type":"BlogPosting"/.test(ldMatch[1]))
-  } else if (['/features', '/formats', '/extraction', '/benchmarks', '/blog', '/rust', '/ruby', '/python', '/typescript'].includes(route)) {
+  } else if (['/features', '/formats', '/extraction', '/use-cases', '/benchmarks', '/blog', '/rust', '/ruby', '/python', '/typescript'].includes(route)) {
     check(`${label} aria-current page`, /aria-current="page"/.test(html))
   }
 }
