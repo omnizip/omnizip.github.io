@@ -237,6 +237,16 @@ const ROUTES = [
       '0.21.155',
     ],
   },
+  {
+    path: '/blog/2026-12-31-zstd-libdeflate-parity',
+    markers: [
+      'Zstd pre-parse block splitting',
+      'per-block minimum match length',
+      '−0.13%',
+      '+0.005%',
+      '0.21.157',
+    ],
+  },
 ]
 
 // Legacy bare-repo paths and retired product routes that must resolve to their target.
