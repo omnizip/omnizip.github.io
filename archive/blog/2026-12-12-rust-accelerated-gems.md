@@ -51,7 +51,7 @@ Engine first pass, pure-language fallback, same API, same output:
   `omnizip._native`; on npm, WebAssembly.
 - Any engine error hands the same operation to the pure implementation.
 - Force the pure tier: `OMNIZIP_NO_RUST=1` (codecs and archives),
-  `OMNIZIP_MICROSOFT_PURE_RUBY=1` (Microsoft formats),
+  `OMNIZIP_FORMATS_PURE_RUBY=1` (archive formats),
   `OMNIZIP_NESTED_PURE_RUBY=1` (nested extraction); `OMNIZIP_BACKEND=ruby|rust|auto`
   pins the codec tier. `OMNIZIP_FFI_DYLIB=/path/to/libomnizip_ffi` loads a
   specific cdylib build.
@@ -67,7 +67,7 @@ elsewhere (JRuby, TruffleRuby), including inside worker Ractors.
   (PPMd7 included).
 - **Archive readers and extraction** — ZIP, 7z, TAR, cpio, ISO, XAR, RAR, MSI
   install paths, and listing metadata.
-- **Microsoft formats** — CAB, CHM, HLP, LIT, SZDD, KWAJ, OAB, InstallShield.
+- **Archive formats** — CAB, CHM, HLP, LIT, SZDD, KWAJ, OAB and InstallShield.
 - **Nested extraction** — `extract_recursive` in one engine pass.
 
 ## The numbers

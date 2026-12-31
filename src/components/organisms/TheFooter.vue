@@ -29,7 +29,7 @@
             </li>
             <li>
               <a href="/ruby/formats" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
-                Microsoft formats
+                Archive formats
               </a>
             </li>
             <li>

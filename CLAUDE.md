@@ -22,7 +22,7 @@ Pushes to `main` trigger `.github/workflows/deploy.yml`: `npm ci` → `npm run b
 
 ## Architecture
 
-Astro 7 (static output) + Vue 3 islands via `@astrojs/vue` + Tailwind CSS 4 via `@tailwindcss/vite`. Astro's built-in Vite is the only bundler — there is no standalone `vite` dependency. `astro.config.mjs` sets `site: 'https://www.omnizip.org'`, `trailingSlash: 'never'`, `build.format: 'file'` (URLs stay extensionless exactly as the SPA linked them; GitHub Pages serves `foo.html` at `/foo`), and the three legacy redirects.
+Astro 7 (static output) + Vue 3 islands via `@astrojs/vue` + Tailwind CSS 4 via `@tailwindcss/vite`. Astro's built-in Vite is the only bundler — there is no standalone `vite` dependency. `astro.config.mjs` sets `site: 'https://www.omnizip.org'`, `trailingSlash: 'never'`, `build.format: 'file'` (URLs stay extensionless exactly as the SPA linked them; GitHub Pages serves `foo.html` at `/foo`), and the legacy and folded-blog redirects.
 
 **Content lives in three places:**
 

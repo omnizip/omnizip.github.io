@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import MicrosoftFormatsPage from '../../views/MicrosoftFormatsPage.vue'
+import ArchiveFormatsPage from '../../views/ArchiveFormatsPage.vue'
 import CodeBlock from '../../components/molecules/CodeBlock.vue'
 
 // The code samples live here (not in the view) because the CodeBlocks
@@ -58,8 +58,8 @@ while cabinet
 end`
 ---
 
-<BaseLayout title="Microsoft formats — Omnizip" path="/ruby/formats">
-  <MicrosoftFormatsPage>
+<BaseLayout title="Archive formats — Omnizip" path="/ruby/formats">
+  <ArchiveFormatsPage>
     <CodeBlock client:visible slot="code" language="ruby">{codeExample}</CodeBlock>
-  </MicrosoftFormatsPage>
+  </ArchiveFormatsPage>
 </BaseLayout>

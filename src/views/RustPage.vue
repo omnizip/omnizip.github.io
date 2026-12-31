@@ -14,10 +14,10 @@
             <span class="gradient-text">Every codec. Every format.</span> Pure Rust. Zero unsafe.
           </p>
           <p class="text-lg text-light-muted dark:text-dark-muted max-w-2xl mx-auto mb-10">
-            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.158
-            &mdash; with 33 feature-gated modules: the codec family ported line by line from the
-            Ruby reference, the archive-container layer, Microsoft formats
-            (<span class="font-mono text-base">omnizip::microsoft</span>) and recursive extraction
+            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.159
+            &mdash; with 40 feature-gated modules: the codec family ported line by line from the
+            Ruby reference, the archive formats including CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB
+            and InstallShield, and recursive extraction
             (<span class="font-mono text-base">omnizip::nested</span>), plus the
             <span class="font-mono text-base">ozip</span> CLI and
             <span class="font-mono text-base">omnizip-ffi</span> cdylib &mdash; verified
@@ -32,8 +32,8 @@
             <BaseButton as="a" :href="config.github.rust" target="_blank" rel="noopener" variant="primary" size="lg">
               View on GitHub
             </BaseButton>
-            <BaseButton as="a" href="/blog/2026-12-31-brotli-large-window-block-switch-fix" variant="secondary" size="lg">
-              What's new
+            <BaseButton as="a" href="/blog/2026-12-31-brotli-large-window-wasm-lzma" variant="secondary" size="lg">
+              Recent release
             </BaseButton>
             <BaseButton as="a" :href="config.crates.index" target="_blank" rel="noopener" variant="ghost" size="lg">
               crates.io
@@ -99,7 +99,7 @@
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
             The whole engine is one published crate, <span class="font-mono text-sm">omnizip</span>
-            0.21.158 &mdash; 33 modules, each a Cargo feature. The default feature set is everything;
+            0.21.159 &mdash; 40 modules, each a Cargo feature. The default feature set is everything;
             trim the build with <span class="font-mono text-sm">default-features = false</span> and
             just the modules you need. Every dependency is optional behind the feature that calls
             it, so a trimmed build carries nothing it does not use &mdash; <span class="font-mono text-sm">features = ["lzma"]</span>
@@ -276,23 +276,23 @@
           </a>
         </p>
         <p class="text-center mt-2">
-          <a href="/blog/2026-12-28-bounded-memory-streaming" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
-            Bounded-memory streaming: a gzip writer that matches the one-shot encoder, a zstd reader that never holds the frame &rarr;
+          <a href="/blog/2026-12-24-codecs-reach-parity#the-gzip-encoder-and-zstandard-decoder-operate-within-bounded-memory" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
+            Streaming readers and bounded-memory compression &rarr;
           </a>
         </p>
         <p class="text-center mt-2">
-          <a href="/blog/2026-12-24-codecs-reach-parity#flac-reaches-libflac-parity" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
-            FLAC reaches libFLAC parity: 0.5031 ratio, 22.8 / 127.8 MiB/s &rarr;
+          <a href="/blog/2026-12-24-codecs-reach-parity#the-flac-encoder-has-been-measured-against-libflac" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
+            FLAC encoding and decoding: 0.5031 ratio, 22.8 / 127.8 MiB/s &rarr;
           </a>
         </p>
         <p class="text-center mt-2">
-          <a href="/blog/2026-12-24-codecs-reach-parity#deflate64-reaches-7-zip-parity" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
-            Deflate64 reaches 7-Zip parity, plus resumable DEFLATE and streaming readers &rarr;
+          <a href="/blog/2026-12-24-codecs-reach-parity#deflate64-creation-matches-7-zip-2600-output-on-the-measured-corpus" class="text-light-muted dark:text-dark-muted text-sm hover:underline">
+            Deflate64 creation, resumable DEFLATE decoding and streaming readers &rarr;
           </a>
         </p>
         <p class="text-center mt-2">
           <a href="/blog/2026-08-23-omnizip-rs-announcement" class="text-sm text-light-muted dark:text-dark-muted hover:underline">
-            The omnizip crate: 33 feature-gated modules, zero unsafe code &rarr;
+            The omnizip crate: 40 feature-gated modules, zero unsafe code &rarr;
           </a>
         </p>
       </div>
@@ -330,10 +330,10 @@ import FormatBadge from '../components/atoms/FormatBadge.vue'
 import config from '../config'
 
 const stats = [
-  { value: '33', label: 'modules in one crate' },
+  { value: '40', label: 'modules in one crate' },
   { value: '0', label: 'unsafe blocks in the crate' },
   { value: '100%', label: 'deterministic encodes' },
-  { value: 'v0.21.158', label: 'live on crates.io' },
+  { value: 'v0.21.159', label: 'live on crates.io' },
   { value: '565k+', label: 'crate downloads' },
   { value: 'MIT/Apache', label: 'dual licensed' },
 ]
@@ -364,7 +364,7 @@ const crateGroups = [
       { name: 'zstd', description: 'Zstandard frames with FSE, Huffman, sequences, pre-split adaptive blocks and dictionary support, plus a block-level streaming decoder with a bounded back-reference window.', formats: ['.zst'] },
       { name: 'brotli', description: 'From-spec RFC 7932 implementation with the full quality 0-11 range and large-window (WBITS 25-30) encoding.', formats: ['.br'] },
       { name: 'deflate', description: 'DEFLATE (RFC 1951) with zlib / gzip / raw output formats, resumable decoder snapshots, streaming readers and a streaming gzip writer byte-identical to the one-shot encoder.', formats: ['zlib', 'gzip', 'raw'] },
-      { name: 'deflate64', description: 'Microsoft\'s DEFLATE64 extension — a true 64 KB window for ZIP method 9, with adaptive-block optimal parsing at 7-Zip parity.', formats: ['ZIP m9'] },
+      { name: 'deflate64', description: 'Extended DEFLATE with a true 64 KB window for ZIP method 9, with adaptive-block optimal parsing at 7-Zip parity.', formats: ['ZIP m9'] },
       { name: 'libdeflate', description: 'In-house libdeflate-compatible DEFLATE with adaptive blocks and per-block minimum match length, within 0.005% of the reference.', formats: ['deflate'] },
       { name: 'bzip2', description: 'BWT + MTF + RLE + Huffman, the classic block sorter in safe Rust.', formats: ['.bz2'] },
       { name: 'lz4', description: 'LZ4 block + frame formats, fast and HC variants.', formats: ['.lz4'] },
@@ -395,9 +395,21 @@ const crateGroups = [
     ],
   },
   {
-    name: 'Formats & extraction',
+    name: 'Formats',
     crates: [
-      { name: 'microsoft', description: 'Microsoft formats — CAB (none/MSZIP/LZX/Quantum/LZSS), CHM, HLP, LIT, KWAJ, SZDD, OAB, InstallShield — complete read/write.', formats: ['CAB', 'CHM', 'HLP', 'LIT'] },
+      { name: 'cab', description: 'CAB archives with none, LZSS, MSZIP, LZX and Quantum compression, multi-part sets, embedded search, modification and repair.', formats: ['CAB rw'] },
+      { name: 'chm', description: 'Compiled HTML Help reader and writer.', formats: ['CHM rw'] },
+      { name: 'hlp', description: 'WinHelp and QuickHelp readers and writers.', formats: ['HLP rw'] },
+      { name: 'lit', description: 'LIT eBook reader and writer.', formats: ['LIT rw'] },
+      { name: 'kwaj', description: 'KWAJ single-file compressed format reader and writer.', formats: ['KWAJ rw'] },
+      { name: 'szdd', description: 'SZDD single-file compressed format reader and writer.', formats: ['SZDD rw'] },
+      { name: 'oab', description: 'Offline Address Book decompression and incremental patches.', formats: ['OAB rw'] },
+      { name: 'installshield', description: 'InstallShield 5+ cabinet-set header, volumes and extraction.', formats: ['InstallShield r'] },
+    ],
+  },
+  {
+    name: 'Extraction',
+    crates: [
       { name: 'nested', description: 'Recursive nested-archive extraction over zip, tar, gzip, xz, cpio, rpm, xar, OLE, CAB and 7z.', formats: ['ZIP', '7z', 'TAR', 'CAB'] },
     ],
   },
@@ -454,14 +466,14 @@ const guarantees = [
 ]
 
 const benchHighlights = [
-  { codec: 'lzma (xz)', level: '9', ratio: '0.2623', reference: 'xz -9e', referenceRatio: '0.2616', delta: '+0.26%' },
-  { codec: 'zstd', level: '19', ratio: '0.2745', reference: 'zstd -19', referenceRatio: '0.2745', delta: '+0.01%' },
+  { codec: 'lzma (xz)', level: '9', ratio: '0.2620', reference: 'xz -9e', referenceRatio: '0.2616', delta: '+0.14%' },
+  { codec: 'zstd', level: '19', ratio: '0.2744', reference: 'zstd -19', referenceRatio: '0.2745', delta: '−0.04%' },
   { codec: 'bzip2', level: '9', ratio: '0.2738', reference: 'bzip2 -9', referenceRatio: '0.2737', delta: '+0.03%' },
   { codec: 'deflate', level: '9', ratio: '0.3254', reference: 'gzip -9', referenceRatio: '0.3256', delta: '−0.04%' },
   { codec: 'brotli', level: '11', ratio: '0.2649', reference: 'brotli -q 11', referenceRatio: '0.2649', delta: '−0.02%' },
   { codec: 'deflate64', level: '9', ratio: '0.3013', reference: '7zz Deflate64 -9', referenceRatio: '0.3011', delta: '+0.05%' },
   { codec: 'flac', level: '5', ratio: '0.5031', reference: 'flac -5', referenceRatio: '0.5138', delta: '−2.08%' },
-  { codec: 'lz4hc', level: '9', ratio: '0.3890', reference: 'lz4 -9', referenceRatio: '0.3811', delta: '+2.05%' },
+  { codec: 'lz4hc', level: '9', ratio: '0.3812', reference: 'lz4 -9', referenceRatio: '0.3811', delta: '+0.008%' },
 ]
 
 const ozipPoints = [

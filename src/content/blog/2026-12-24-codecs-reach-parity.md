@@ -1,172 +1,112 @@
 ---
-title: "Deflate64, FLAC, XZ and Brotli: parity with the reference tools"
-date: 2026-12-24
-excerpt: "The 0.21.139–0.21.143 engine line closes the last codec gaps against the reference tools: Deflate64 creation matches 7-Zip 26.00 on the Calgary corpus, FLAC lands below libFLAC -5 with 7× faster encoding, XZ honours the dictionary size it declares, and a nightly fuzz artifact stops the brotli decoder spinning. Plus the resumable and streaming reader APIs that shipped alongside."
+title: "Omnizip has added streaming archive readers, resumable DEFLATE decoding and bounded-memory compression"
+date: 2026-12-28
+excerpt: "Omnizip 0.21.139 through 0.21.147 has added resumable raw DEFLATE decoding, streaming readers for TAR, ZIP, gzip and raw DEFLATE archives, a bounded-memory gzip encoder, a block-level Zstandard (Zstd) decoder and tar entry offsets for mounted indices. The same release line has implemented Deflate64 creation, improved FLAC encoding and XZ dictionary-size handling, and added a guard against truncated Brotli streams. Measured results on the 3,251,493-byte Calgary corpus and the FLAC stereo set are reported against 7-Zip 26.00, libFLAC 1.5.0 and xz 5.8.4. The release line also adds Ruby 4.1 support, pure-Ruby PPMd7 and reduced dependency sets for trimmed Rust builds."
 stats:
-  - value: "0.21.139–143"
-    label: "Rust crate span — five releases, four codec milestones, one reader API line"
-  - value: "0.3013"
-    label: "Deflate64 Calgary ratio at L6/L9 (7zz L6: 0.3040, L9: 0.3011)"
+  - value: "0.21.139–0.21.147"
+    label: "The release line spans omnizip 0.21.139 through 0.21.147."
   - value: "0.5031"
-    label: "FLAC Calgary ratio — libFLAC -5: 0.5138 (−2.08%), -8: 0.5073 (−0.83%)"
+    label: "The FLAC encoder produces a ratio of 0.5031 on the synthetic stereo PCM set, against 0.5138 for libFLAC -5."
+  - value: "0.3013"
+    label: "Deflate64 produces a ratio of 0.3013 at levels 6 and 9 on the Calgary corpus, against 0.3040 and 0.3011 for 7-Zip 26.00."
   - value: "32 MiB"
-    label: "XZ dictionary sizes that now round-trip instead of failing past a 16 MiB window"
+    label: "The XZ encoder and decoder now honour declared dictionary sizes up to 32 MiB."
 ---
 
-Five Rust crate releases — 0.21.139 through 0.21.143 — landed the last four
-codec fixes of the December line, and every binding carries the same
-engine. The common thread is parity with the reference tools: where Omnizip
-was behind, it now matches or beats them; where it was ahead, a fuzzer found
-the one place it was not.
+## Large archive workloads require bounded memory and random access
 
-## What's new
+Applications that process archives often need to read a member without holding the whole archive in memory, resume a compressed stream from a previous position, or compress a file larger than the available memory without changing the bytes that the one-shot encoder produces. Omnizip 0.21.139 through 0.21.147 addresses those requirements by adding resumable raw DEFLATE state, streaming reader and writer interfaces, and a block-level Zstandard (Zstd) decoder. The same release line improves Deflate64, FLAC and XZ output and correctness, and the Ruby binding gains parity with the Rust engine for PPMd7 and Ruby 4.1 support.
 
-- **Deflate64 creation matches 7-Zip.** Levels 4–9 now use a stronger
-  parser; Calgary output is 0.89% smaller than 7-Zip at L6 and 0.05% larger
-  at L9, and 7-Zip extracts the result byte-for-byte.
-- **FLAC beats libFLAC -5 on ratio, 1.8× faster to decode.** Windowed LPC
-  analysis takes the Calgary ratio to 0.5031 and a faster Rice decoder takes
-  decode throughput to 127.8 MiB/s.
-- **XZ streams declare the dictionary size they actually use.** 32 MiB
-  dictionaries round-trip instead of failing past a 16 MiB window.
-- **Brotli decoders reject truncated streams** instead of spinning forever
-  on a crafted 11-byte input.
-- **New resumable and streaming readers** — `RawDeflateDecoder` checkpoints
-  and `Read`/`Seek` readers for TAR, ZIP, gzip and raw DEFLATE.
+## Resumable raw DEFLATE decoding provides checkpoints at any input or output offset
 
-## Deflate64 reaches 7-Zip parity
-
-Deflate64 is Microsoft's extension of DEFLATE — a 64 KiB window instead of
-32 KiB, ZIP method 9. Creating those streams was the last place Omnizip's
-DEFLATE family sat behind a reference tool: 7.6–8.6% behind 7-Zip at L6/L9.
-As of 0.21.141 it does not. On the 3,251,493-byte concatenated Calgary
-corpus:
-
-| level | omnizip 0.21.139 | omnizip 0.21.141 | 7-Zip 26.00 |
-|---|---|---|---|
-| L1 | 1,091,112 (0.3356) | 1,061,214 (0.3264) | 1,087,506 (0.3345) |
-| L6 | 1,063,983 (0.3272) | 979,662 (0.3013) | 988,470 (0.3040) |
-| L9 | 1,063,580 (0.3271) | 979,662 (0.3013) | 979,189 (0.3011) |
-
-The gain came from parse quality, not a cheaper representation: levels 4–9
-run a binary-tree (BT4) match finder with a dynamic-programming parser,
-using an integer log2 price model so nothing depends on floating point —
-which keeps the output byte-identical across platforms. Levels remain
-non-increasing (L0 0.3313, L1–3 0.3264, L4–9 0.3013).
-
-## Resumable raw-DEFLATE decoding
-
-For anyone building random-access readers: `RawDeflateDecoder` is an
-incremental RFC 1951 state machine with cloneable `RawDeflateSnapshot`
-checkpoints taken at any input or output offset — bit position, pending
-match and history window included. `from_snapshot` resumes exactly there.
-Its output matches whole-stream decompression byte-for-byte across arbitrary
-chunk sizes.
+`RawDeflateDecoder` is an incremental implementation of RFC 1951 that can take a cloneable `RawDeflateSnapshot` checkpoint at any input or output offset. The snapshot records the bit position, the pending match and the history window, and `RawDeflateDecoder::from_snapshot` resumes decoding from that state. Its output matches whole-stream decompression byte for byte across arbitrary input chunk sizes.
 
 ```rust
 use omnizip::deflate::RawDeflateDecoder;
 
-let mut dec = RawDeflateDecoder::new();
-let mut out = vec![0u8; 64 * 1024];
-let progress = dec.decode(&compressed[..], &mut out)?;
-let snapshot = dec.snapshot();           // resumable checkpoint
-// later: RawDeflateDecoder::from_snapshot(&snapshot)
+let mut decoder = RawDeflateDecoder::new();
+let mut output = vec![0u8; 64 * 1024];
+let progress = decoder.decode(&compressed[..], &mut output)?;
+let snapshot = decoder.snapshot();
+// Resume later with RawDeflateDecoder::from_snapshot(&snapshot).
 ```
 
-## Streaming readers over Read and Read+Seek
+## Streaming readers process TAR, ZIP, gzip and raw DEFLATE archives with bounded memory
 
-Bounded-memory entry points let a consumer mount an archive lazily without
-loading it:
+The release line adds four reader interfaces for callers that cannot load an entire archive into memory. `RawDeflateStreamingDecoder` and `raw_deflate_reader()` provide incremental raw DEFLATE decoding through `std::io::Read`. `GzipStreamingDecoder` and `gzip_reader()` handle multi-member gzip streams with header fields and cyclic redundancy check (CRC32) and ISIZE verification. `TarStreamReader<R: Read>` yields metadata through `next_entry()` while the caller streams the current entry body, and it handles GNU long names and pax records. `ZipStreamReader<R: Read + Seek>` parses the central directory, including ZIP64 entries, by seeking and returns per-entry readers for STORE and DEFLATE entries with CRC verification at end of file.
 
-- `RawDeflateStreamingDecoder` and `raw_deflate_reader()` — incremental raw
-  DEFLATE with a `std::io::Read` adapter.
-- `GzipStreamingDecoder` and `gzip_reader()` — multi-member gzip with header
-  fields and CRC32/ISIZE verification.
-- `TarStreamReader<R: Read>` — `next_entry()` yields metadata while the
-  reader streams the current entry body; GNU long names and pax records
-  handled.
-- `ZipStreamReader<R: Read + Seek>` — parses the central directory (ZIP64
-  included) by seeking and returns per-entry stream readers for STORE and
-  DEFLATE entries, with the CRC verified at EOF.
+`TarStreamReader` also exposes `entry_data_offset()`, `entry_data_len()` and `stream_position()` after `next_entry()`. These methods return the absolute byte offset and declared length of the current entry data, account for GNU long-name blocks, pax extended headers and padding, and remain correct when an entry body is skipped unread, which allows a mounted filesystem to build its index in one pass.
 
-## FLAC reaches libFLAC parity
+## The gzip encoder and Zstandard decoder operate within bounded memory
 
-[Issue #899](https://github.com/omnizip/omnizip-rs/issues/899) asked for
-FLAC within 1% of `flac -5`, encoding at 10+ MiB/s and decoding at 100+
-MiB/s. Omnizip 0.21.142 beats all three targets.
+`GzipStreamingEncoder` and `GzipWriter` produce a gzip stream incrementally, and the concatenation of all bytes returned by the encoder equals `compress(all_input, options)` for every input chunk size. Compression level 6 is the default, and `GzipStreamingEncoder::with_level` selects another level. The encoder retains the 32 KiB window, the 261-byte look-ahead and at most two blocks of tokens, so its memory use does not grow with the input size.
 
-| metric | before | after | libFLAC |
-|---|---:|---:|---:|
-| ratio vs `flac -5` | 0.5223 | **0.5031 (−2.08%)** | 0.5138 |
-| ratio vs `flac -8` | 0.5223 | **0.5031 (−0.83%)** | 0.5073 |
-| encode throughput | 3.2 MiB/s | **22.8 MiB/s** | 74.1 / 34.9 |
-| decode throughput | 72.6 MiB/s | **127.8 MiB/s** | 126.2 / 111.1 |
+```rust
+use omnizip::archive_core::formats::gzip::{GzipOptions, GzipStreamingEncoder};
 
-The ratio came from windowed LPC analysis: a deterministic smoothstep
-Tukey(0.5) taper (only `+ - * /`, no libm, so output stays byte-identical
-across platforms) before autocorrelation. The speed came from working on the
-right candidates — LPC orders ranked by prediction energy, candidates by a
-sampled residual proxy with only the top four refined, partition order from
-an O(15·N) partition-sum tree — plus a 64-bit-window Rice decoder.
+let mut encoder = GzipStreamingEncoder::new(&GzipOptions::default());
+let mut output = encoder.write(&header_bytes);
+output.extend(encoder.write(&payload_chunk));
+output.extend(encoder.finish()?);
+```
 
-Validation against the reference decoder also turned up a spec bug:
-right/side stereo streams (channel assignment 9) had the channels swapped in
-both encoder and decoder, so `flac -t` rejected them. With the layout fixed,
-`flac -t` accepts the output and `flac -d` reproduces the source PCM
-bit-for-bit. Regression tests pin the ratio, a 10 MiB/s encode and 100 MiB/s
-decode budget, and all three stereo layouts.
+`ZstdBlockStreamingDecoder` and `zstd_reader` parse frame and block headers as compressed bytes arrive, decode one block at a time, and return every plaintext byte that has left the back-reference window. The retained state is the block in flight, which is at most the 128 KiB block limit, a history bounded by `min(Window_Size, max_window)` and the current call output. The `max_window` value defaults to 8 MiB, and a match that requires a larger window fails with guidance to raise the limit through `with_max_window`. A call returns at most 4 MiB before it stops consuming input, and the frame checksum is verified incrementally through a streaming XXH64 implementation.
 
-## XZ dictionary sizes honoured
+```rust
+use omnizip::zstd::zstd_reader;
 
-Two defects, one cause — the LZMA2 dictionary-size property byte was not
-wired through ([#884](https://github.com/omnizip/omnizip-rs/issues/884)):
+let mut reader = zstd_reader(File::open("image.tar.zst")?);
+std::io::copy(&mut reader, &mut sink)?;
+```
 
-- the **encoder** always wrote dictionary code 40 (4 GiB − 1) in the block
-  header, whatever `dict_size` it had been given;
-- the **decoder** validated the property byte and then discarded it,
-  hard-wiring a 16 MiB window — so a stream compressed with a 32 MiB
-  dictionary failed as soon as a match reached past 16 MiB.
+## Deflate64 creation matches 7-Zip 26.00 output on the measured corpus
 
-Both sides now use the shared helpers `lzma2_dict_size_from_prop` and
-`lzma2_dict_size_to_prop`: the encoder declares the real dictionary size,
-the decoder passes the declared window through. A 32 MiB-dictionary stream
-round-trips and declares the right window to any conformant decoder — and
-Omnizip reads streams produced elsewhere at the dictionary size their
-authors chose.
+Deflate64 is an extended variant of DEFLATE with a 64 KiB window and ZIP method 9. Creating Deflate64 streams was the last part of Omnizip's DEFLATE family that lagged behind a reference tool, at 7.6% to 8.6% behind 7-Zip at levels 6 and 9. Release 0.21.141 closes that difference by running a binary-tree match finder and a dynamic-programming parser at levels 4 through 9, with an integer log2 price model so that output does not depend on floating-point arithmetic.
 
-Alongside it ([#890](https://github.com/omnizip/omnizip-rs/issues/890)),
-the optimal parser's hot paths were inlined and a pointless tree-walk step
-removed: identical output, 3.8% fewer instructions retired and 7.1% fewer
-cycles on a 16 MiB source-tree benchmark.
+| Level | omnizip 0.21.139 | omnizip 0.21.141 | 7-Zip 26.00 |
+|---|---|---:|---:|
+| L1 | 1,091,112 (0.3356) | 1,061,214 (0.3264) | 1,087,506 (0.3345) |
+| L6 | 1,063,983 (0.3272) | 979,662 (0.3013) | 988,470 (0.3040) |
+| L9 | 1,063,580 (0.3271) | 979,662 (0.3013) | 979,189 (0.3011) |
 
-## A Brotli truncation guard from the nightly fuzzer
+The measured outputs round-trip through 7-Zip byte for byte, and the 18-file Calgary corpus totals 3,251,493 bytes.
 
-The nightly `brotli_decode_no_panic` run reported a timeout rather than a
-crash: an 11-byte input declared a 45,057-byte Huffman metablock, and once
-the bitstream ran out, zero-filled reads kept decoding empty
-`dictionary_lookup` transforms forever. 0.21.143 rejects consumed bits past
-the input in the metablock header and both command loops, and pins the exact
-artifact (`mlen = 45057`) as a regression test that would hang if the guard
-were removed. Valid streams are unaffected.
+## The FLAC encoder has been measured against libFLAC
 
-## Two reader fixes from the tebako migration
+The FLAC work addresses issue [#899](https://github.com/omnizip/omnizip-rs/issues/899), which requested FLAC output within 1% of `flac -5`, encoding at 10 MiB/s or more and decoding at 100 MiB/s or more. Release 0.21.142 exceeds those targets on the synthetic stereo PCM set.
 
-Reported by the tebako backend migration and fixed in 0.21.144: ZIP64
-entries whose local header carries the `0xFFFFFFFF` placeholder sizes now
-take their length from the central directory ([#913](https://github.com/omnizip/omnizip-rs/issues/913)),
-and pax extended-header values drop the `key=` prefix — `path=…` is the
-entry name again and `linkpath=…` the symlink target — in both TAR readers
-([#914](https://github.com/omnizip/omnizip-rs/issues/914)). The pure-Ruby
-TAR reader now consumes pax extended headers and GNU long names the same way
-the Rust reader does ([#231](https://github.com/omnizip/omnizip/issues/231)).
+| Metric | Before | After | libFLAC -5 | libFLAC -8 |
+|---|---:|---:|---:|---:|
+| Ratio | 0.5223 | 0.5031 | 0.5138 | 0.5073 |
+| Encode throughput | 3.2 MiB/s | 22.8 MiB/s | 74.1 MiB/s | 34.9 MiB/s |
+| Decode throughput | 72.6 MiB/s | 127.8 MiB/s | 126.2 MiB/s | 111.1 MiB/s |
 
-## How to get it
+The encoder applies a deterministic smoothstep Tukey(0.5) taper before autocorrelation without a libm dependency, which preserves byte-identical output across platforms. The decoder uses a 64-bit-window Rice decoder. Validation against the reference decoder also identified a specification error in right-side stereo streams, where channel assignment 9 had the channels exchanged in both the encoder and the decoder. With the layout corrected, `flac -t` accepts the output and `flac -d` reproduces the source pulse-code modulation (PCM) samples bit for bit.
 
-- `cargo add omnizip` — everything above ships in **0.21.143 and later**
-  ([crates.io](https://crates.io/crates/omnizip)); the cdylib assets are on
-  the [omnizip-ffi-v0.21.143 release](https://github.com/omnizip/omnizip-rs/releases/tag/omnizip-ffi-v0.21.143).
-- `gem install omnizip` — Ruby 0.4.41 and later carry the 0.21.143 engine.
-- `pip install omnizip` · `npm install omnizip` — 0.21.143 and later.
-- Benchmark context: [every codec against the reference tools](/blog/2026-12-21-all-codec-benchmarks) ·
-  [omnizip.org/benchmarks](/benchmarks)
-- The two-week view: [December roundup](/blog/2026-12-25-december-roundup)
+## XZ streams declare and honour their dictionary sizes
+
+Issue [#884](https://github.com/omnizip/omnizip-rs/issues/884) identified two related defects in the LZMA2 dictionary-size property. The encoder always wrote dictionary code 40, which declares a 4 GiB minus 1 dictionary, regardless of the configured dictionary size. The decoder validated the property byte and then discarded it, which hard-wired a 16 MiB window and caused streams compressed with a 32 MiB dictionary to fail when a match reached beyond 16 MiB. Both sides now use `lzma2_dict_size_from_prop` and `lzma2_dict_size_to_prop`: the encoder declares the actual dictionary size and the decoder uses the declared window. A 32 MiB-dictionary stream round-trips and declares the correct window to conformant decoders, and Omnizip reads streams written by other encoders at the dictionary size those encoders declared. Issue [#890](https://github.com/omnizip/omnizip-rs/issues/890) also inlined hot paths and removed a redundant tree walk, which reduced retired instructions by 3.8% and cycles by 7.1% on a 16 MiB source-tree benchmark while preserving byte-identical output.
+
+## The Brotli decoder rejects truncated streams
+
+The nightly `brotli_decode_no_panic` task reported a timeout on an 11-byte input that declared a 45,057-byte Huffman metablock. When the bitstream ended, zero-filled reads continued to decode empty `dictionary_lookup` transforms indefinitely. Release 0.21.143 rejects consumed bits beyond the input in the metablock header and both command loops, and it pins the exact artifact (`mlen = 45057`) as a regression test. Valid Brotli streams are unaffected.
+
+## Reader fixes correct ZIP64 placeholder sizes and pax header values
+
+Release 0.21.144 corrects two defects reported during the tebako backend migration. ZIP64 entries whose local header carries `0xFFFFFFFF` placeholder sizes now take their length from the central directory ([#913](https://github.com/omnizip/omnizip-rs/issues/913)). Pax extended-header values drop the `key=` prefix in both TAR readers, so `path=` provides the entry name and `linkpath=` provides the symlink target ([#914](https://github.com/omnizip/omnizip-rs/issues/914)). The pure-Ruby TAR reader consumes pax extended headers and GNU long names in the same way as the Rust reader ([omnizip#231](https://github.com/omnizip/omnizip/issues/231)).
+
+## The release line also changes the Ruby binding and dependency selection
+
+The Ruby binding receives several changes across the same release line. A pure-Ruby PPMd7 implementation reproduces the engine's container and streams at every order from 1 to 16, so the same input produces the same digest whichever tier runs. Platform gems ship the precompiled engine for eleven targets with native bundles for Ruby 3.2 through 4.1, and the 4.1 bundles now build from the rake-compiler-dock preview2 cross Rubies and the stable 1.13.0 image, with `lutaml` floored at 0.12.48. These changes address the Ruby 4.1.0 final release-day incompatibility recorded in release 0.4.45 and completed in releases 0.4.46 and 0.4.47.
+
+Issue [#917](https://github.com/omnizip/omnizip-rs/issues/917) also moves optional dependencies behind their features. An `lzma`-only build with `default-features = false` now resolves sixteen crates, comprising the crate, `thiserror` and the Secure Hash Algorithm 2 (SHA-2) chain, instead of thirty crates. `flate2` is optional behind the `nested` feature, and the crypto stack is divided into `crypto`, `crypto-sha1`, `crypto-aes` and `crypto-md5`. The default feature set is unchanged.
+
+## The releases are available through the following channels
+
+The Rust crate is available at version 0.21.147 on [crates.io](https://crates.io/crates/omnizip), and the cdylib assets are published on the [omnizip-ffi-v0.21.147 release](https://github.com/omnizip/omnizip-rs/releases/tag/omnizip-ffi-v0.21.147). The Ruby gem is available at version 0.4.49, which carries the 0.21.147 engine and binds the cdylib through the `ffi` gem on every Ruby engine; the Python package and the npm package are available at version 0.21.147.
+
+- The Rust crate is installed with `cargo add omnizip`.
+- The Ruby gem is installed with `gem install omnizip`.
+- The Python package is installed with `pip install omnizip`.
+- The JavaScript package is installed with `npm install omnizip`.
+- The benchmark data is published on the [benchmarks page](/benchmarks) and in [the codec benchmark reference](/blog/2026-12-21-all-codec-benchmarks).
