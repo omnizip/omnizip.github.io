@@ -127,6 +127,20 @@
         </p>
       </div>
 
+      <!-- Why not stdlib -->
+      <div class="glass-card p-6 mb-16">
+        <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">
+          Why not the Python standard library?
+        </h2>
+        <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+          Python 3.14 adds <span class="font-mono">compression.zstd</span> beside gzip, bz2 and
+          lzma, and zipfile/tarfile cover two containers. Those are good defaults when one format
+          is all you need. Omnizip adds one deterministic engine across all codecs and containers,
+          legacy Microsoft formats, recursive extraction, encryption/parity and matching APIs in
+          Rust, Ruby and TypeScript — installed as a precompiled wheel with no compiler.
+        </p>
+      </div>
+
       <!-- Links -->
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <BaseButton as="a" :href="config.github.python" target="_blank" rel="noopener" variant="primary" size="lg">

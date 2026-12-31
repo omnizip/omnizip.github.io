@@ -107,6 +107,7 @@ const ROUTES = [
       'round trip: ok',
       'No unsafe in the engine crate',
       'Format catalog',
+      'Why not a focused crate?',
     ],
   },
   {
@@ -116,6 +117,7 @@ const ROUTES = [
       'The Ruby binding to the same deterministic Rust engine behind Rust, Python and',
       'Pure-Ruby fallback everywhere',
       'Ractor-safe architecture',
+      'Why not Ruby',
     ],
   },
   {
@@ -125,6 +127,7 @@ const ROUTES = [
       'The Python binding to the same deterministic Rust engine behind Rust, Ruby and',
       'Precompiled abi3 wheels',
       'One package, full engine',
+      'Why not the Python standard library?',
     ],
   },
   {
@@ -134,6 +137,7 @@ const ROUTES = [
       'The same deterministic Rust engine compiled to WebAssembly.',
       'One entry point, full engine',
       'extraction.extractRecursive',
+      'Why not node:zlib or CompressionStream?',
     ],
   },
   {
