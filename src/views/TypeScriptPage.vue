@@ -114,6 +114,21 @@
         </div>
       </div>
 
+      <!-- Why not stdlib -->
+      <div class="glass-card p-6 mb-16">
+        <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">
+          Why not node:zlib or CompressionStream?
+        </h2>
+        <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+          Node 26 <span class="font-mono">node:zlib</span> includes Zstandard, and browsers expose
+          gzip/deflate through Compression Streams. Use them for a single compressed stream. For
+          archive containers, legacy Microsoft formats, recursive extraction and byte-identical
+          output shared with Rust, Ruby and Python, Omnizip ships one WebAssembly module. Note that
+          the WASM build excludes Brotli and has a module load cost, so stdlib remains a better
+          fit for simple browser gzip/deflate tasks.
+        </p>
+      </div>
+
       <!-- Built on -->
       <div class="glass-card p-6 mb-16">
         <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">

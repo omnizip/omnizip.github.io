@@ -159,6 +159,20 @@
         <slot name="code" />
       </div>
 
+      <!-- Why not stdlib -->
+      <div class="glass-card p-6 mb-16">
+        <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">
+          Why not Ruby's zlib or rubyzip?
+        </h2>
+        <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+          Ruby's standard library covers zlib/gzip, and rubyzip covers ZIP. Those are fine when
+          ZIP or gzip is the whole task. Omnizip adds a precompiled Rust engine, LZMA/Zstd/Brotli
+          and the other codecs, archive containers, legacy Microsoft formats with writers,
+          recursive extraction and deterministic output under one gem — with the pure-Ruby core
+          as the fallback on JRuby and TruffleRuby.
+        </p>
+      </div>
+
       <!-- Links -->
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <BaseButton as="a" :href="config.github.omnizip" target="_blank" rel="noopener" variant="primary" size="lg">

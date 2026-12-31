@@ -227,6 +227,24 @@
       </div>
     </section>
 
+    <!-- ============ Why not a focused crate ============ -->
+    <section class="section-padding">
+      <div class="container-narrow">
+        <div class="glass-card p-6">
+          <h2 class="text-2xl font-bold mb-3 text-light-text dark:text-dark-text">
+            Why not a focused crate?
+          </h2>
+          <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+            Crates such as zip2, sevenz-rust2, libarchive-pure and hivepack are good choices when
+            one container or a narrow dependency tree is the goal. Omnizip's difference is the
+            combination: codecs, containers, legacy Microsoft formats and recursive extraction in
+            one feature-gated crate, frozen determinism vectors, and the same engine behind the
+            Ruby, Python and TypeScript packages.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ Benchmarks teaser ============ -->
     <section class="section-padding bg-light-surface dark:bg-dark-surface">
       <div class="container-narrow">
