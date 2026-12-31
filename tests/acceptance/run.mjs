@@ -269,7 +269,7 @@ const ROUTES = [
   },
   // The blog posts — title + body strings from src/content/blog/*.md
   {
-    path: '/blog/2027-01-01-sota-2027',
+    path: '/blog/2027-01-01-year-in-review',
     markers: [
       'The Omnizip team wishes the community a happy New Year and summarizes the progress of 2026',
       'The year 2026 has unified one compression engine for every runtime',
