@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/emit-newsml.mjs",
     "preview": "astro preview",
-    "check:conformance": "node scripts/site-conformance-check.mjs"
+    "check:conformance": "node scripts/site-conformance-check.mjs",
+    "check:quality": "node scripts/site-quality-check.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

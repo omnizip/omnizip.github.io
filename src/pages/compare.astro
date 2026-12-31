@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const rows = [
+  {
+    capability: 'Languages and binding surface',
+    omnizip: 'Rust crate, Ruby gem, Python wheel and TypeScript/JavaScript WebAssembly package — one engine behind all four',
+    libarchive: 'C library with language bindings maintained separately; bsdtar CLI',
+    sevenZip: 'C++ command-line tool and SDK; language bindings maintained separately',
+    libmspack: 'C library for Microsoft compression formats',
+  },
+  {
+    capability: 'Format surface',
+    omnizip: 'Codecs, archive containers, eight legacy Microsoft formats and recursive extraction in one package',
+    libarchive: 'Broad archive and compressed-stream support; read and write coverage varies by format',
+    sevenZip: '7z, ZIP, RAR, TAR, GZIP, XZ, BZIP2 and many other archive formats',
+    libmspack: 'CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield cabinet sets — decompression focused',
+  },
+  {
+    capability: 'Legacy Microsoft format writes',
+    omnizip: 'CAB, CHM, HLP, LIT, KWAJ, SZDD and OAB read and write; InstallShield read and extract',
+    libarchive: 'Read support varies by format; no general legacy Microsoft writer',
+    sevenZip: 'Archive creation across its supported formats; not a legacy Microsoft format writer',
+    libmspack: 'Decompression and extraction only',
+  },
+  {
+    capability: 'Deterministic output',
+    omnizip: 'Byte-identical output contract, double-encode tests and differential CI gate across runtimes',
+    libarchive: 'No cross-platform byte-identical writer contract published',
+    sevenZip: 'Output is not documented as byte-identical across versions or platforms',
+    libmspack: 'Not applicable — decompression only',
+  },
+  {
+    capability: 'Recursive archive extraction',
+    omnizip: 'Built-in separate feature over ZIP, 7z, TAR, GZIP, XZ, CPIO, RPM, XAR, OLE, CAB and MSI with bounded descent',
+    libarchive: 'Format parsing and extraction primitives; recursion is left to the caller',
+    sevenZip: 'CLI can extract archives; no library-level recursive walker',
+    libmspack: 'Format-specific extraction; no recursive walker',
+  },
+  {
+    capability: 'Runtime dependencies',
+    omnizip: 'Self-contained Rust engine; precompiled bindings include it; no external archive tools or system compression libraries',
+    libarchive: 'C library commonly built against external compression libraries',
+    sevenZip: 'Standalone CLI executable; not an embeddable library',
+    libmspack: 'C library; no runtime archive tools required',
+  },
+  {
+    capability: 'Memory-safe engine core',
+    omnizip: 'Yes — #![forbid(unsafe_code)] in the engine crate; documented C ABI shim for Ruby',
+    libarchive: 'C codebase',
+    sevenZip: 'C++ codebase',
+    libmspack: 'C codebase',
+  },
+  {
+    capability: 'Encryption and recovery',
+    omnizip: 'AES-256, 7zAES, ZIP and RAR encryption, PBKDF2, CRC/SHA/BLAKE2sp, PAR2 create/verify/repair',
+    libarchive: 'Passphrase support varies by format and build',
+    sevenZip: 'AES-256 for 7z and ZIP; no PAR2 repair',
+    libmspack: 'No archive encryption or parity recovery',
+  },
+  {
+    capability: 'Speed and memory vs libarchive',
+    omnizip: 'Not yet measured — see the benchmarks page for current scope',
+    libarchive: 'Not yet measured against Omnizip',
+    sevenZip: 'Not yet measured against Omnizip',
+    libmspack: 'Not yet measured against Omnizip',
+  },
+]
+---
+
+<BaseLayout
+  title="Compare — Omnizip"
+  description="Capability comparison of Omnizip with libarchive, 7-Zip and libmspack: formats, deterministic output, legacy Microsoft formats, recursive extraction and dependencies. Speed and memory are explicitly not yet measured."
+  path="/compare"
+>
+  <div class="section-padding">
+    <div class="container-wide">
+      <header class="mb-10 max-w-3xl">
+        <span class="eyebrow">Compare · Capabilities, not rankings</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
+          What Omnizip covers that other tools leave to you
+        </h1>
+        <p class="text-lg text-light-muted dark:text-dark-muted">
+          A capability comparison with libarchive, 7-Zip and libmspack. This table makes no
+          speed or memory ranking: those comparisons are not yet published. Feature availability
+          in other projects also varies by version and build options — check their documentation
+          for exact details.
+        </p>
+      </header>
+
+      <div class="glass-card overflow-x-auto mb-8">
+        <table class="compare-table w-full text-sm">
+          <thead>
+            <tr>
+              <th scope="col" class="text-left">Capability</th>
+              <th scope="col" class="text-left">Omnizip</th>
+              <th scope="col" class="text-left">libarchive</th>
+              <th scope="col" class="text-left">7-Zip</th>
+              <th scope="col" class="text-left">libmspack</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <td class="font-semibold align-top text-light-text dark:text-dark-text">{row.capability}</td>
+                <td class="align-top text-light-text dark:text-dark-text">{row.omnizip}</td>
+                <td class="align-top text-light-muted dark:text-dark-muted">{row.libarchive}</td>
+                <td class="align-top text-light-muted dark:text-dark-muted">{row.sevenZip}</td>
+                <td class="align-top text-light-muted dark:text-dark-muted">{row.libmspack}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="glass-card p-6 mb-10">
+        <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">
+          The difference is the combination
+        </h2>
+        <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+          Omnizip is not trying to be a drop-in replacement for every use of libarchive or 7-Zip.
+          Its proposition is narrower and stronger: one deterministic engine covering codecs,
+          archive containers, legacy Microsoft formats and recursive extraction, shipped
+          precompiled to Rust, Ruby, Python and TypeScript with no external tools. The
+          <a href="/features#boundaries" class="text-brand-primary hover:underline">feature boundaries</a>
+          page records what is not yet measured.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/benchmarks" class="btn-primary">Read the benchmark scope</a>
+        <a href="/features" class="btn-secondary">All features</a>
+        <a href="/migrate" class="btn-secondary">Migrate to Omnizip</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+@reference "../assets/styles/main.css";
+.eyebrow {
+  @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest;
+  @apply text-accent-purple;
+}
+.compare-table {
+  border-collapse: collapse;
+}
+.compare-table th {
+  @apply px-4 py-3 text-xs font-mono font-semibold uppercase tracking-widest text-light-muted dark:text-dark-muted;
+  border-bottom: 1px solid var(--color-light-border);
+}
+.compare-table td {
+  @apply px-4 py-4 leading-relaxed;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+  min-width: 11rem;
+}
+.compare-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+:global(.dark) .compare-table th {
+  border-bottom-color: var(--color-dark-border);
+}
+.btn-primary,
+.btn-secondary {
+  @apply inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-medium transition-colors;
+}
+.btn-primary {
+  @apply bg-brand-primary text-white hover:bg-brand-dark;
+}
+.btn-secondary {
+  @apply bg-light-surface dark:bg-dark-surface text-light-text dark:text-dark-text;
+  @apply border border-light-border dark:border-dark-border hover:border-brand-primary;
+}
+</style>

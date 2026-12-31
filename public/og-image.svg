@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f0f12"/>
+      <stop offset="1" stop-color="#1a1a20"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c5505c"/>
+      <stop offset="0.55" stop-color="#f2a764"/>
+      <stop offset="1" stop-color="#b274e2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1080" cy="80" r="300" fill="#b274e2" opacity="0.10"/>
+  <circle cx="100" cy="600" r="260" fill="#58bab7" opacity="0.08"/>
+  <rect x="72" y="72" width="1056" height="486" rx="28" fill="#1a1a20" stroke="#2a2a35" stroke-width="2"/>
+  <text x="116" y="156" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="52" fill="#e4e4e7">OMNIZIP</text>
+  <rect x="116" y="184" width="160" height="6" rx="3" fill="url(#accent)"/>
+  <text x="116" y="286" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="70" fill="url(#accent)">Same bytes everywhere.</text>
+  <text x="116" y="346" font-family="Helvetica, Arial, sans-serif" font-size="27" fill="#e4e4e7">One deterministic pure-Rust engine for</text>
+  <text x="116" y="382" font-family="Helvetica, Arial, sans-serif" font-size="27" fill="#e4e4e7">every format and runtime.</text>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#e4e4e7">
+    <rect x="116" y="426" width="104" height="44" rx="12" fill="#c5505c"/><text x="144" y="455">Rust</text>
+    <rect x="236" y="426" width="104" height="44" rx="12" fill="#3f8c89"/><text x="264" y="455">Ruby</text>
+    <rect x="356" y="426" width="116" height="44" rx="12" fill="#3776ab"/><text x="378" y="455">Python</text>
+    <rect x="488" y="426" width="160" height="44" rx="12" fill="#b46a1f"/><text x="510" y="455">TypeScript</text>
+  </g>
+  <text x="1084" y="514" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#a1a1aa">omnizip.org</text>
+</svg>

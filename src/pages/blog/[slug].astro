@@ -62,7 +62,13 @@ md.renderer.rules.heading_open = (tokens, idx, options, _env, self) => {
 const rendered = md.render(entry.body)
 ---
 
-<BaseLayout title={`${post.title} — Omnizip`} path={`/blog/${post.slug}`}>
+<BaseLayout
+  title={`${post.title} — Omnizip`}
+  description={post.excerpt}
+  path={`/blog/${post.slug}`}
+  type="article"
+  publishedTime={post.date}
+>
   <article class="blog-post">
     <!-- ============ Masthead ============ -->
     <header class="masthead section-padding relative overflow-hidden">

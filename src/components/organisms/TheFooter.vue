@@ -81,8 +81,28 @@
           </h4>
           <ul class="space-y-2">
             <li>
+              <a href="/docs" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Docs
+              </a>
+            </li>
+            <li>
               <a href="/blog" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 Blog
+              </a>
+            </li>
+            <li>
+              <a href="/compare" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Compare
+              </a>
+            </li>
+            <li>
+              <a href="/use-cases" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Use cases
+              </a>
+            </li>
+            <li>
+              <a href="/migrate" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Migrate
               </a>
             </li>
             <li>

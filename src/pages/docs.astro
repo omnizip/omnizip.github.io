@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import config from '../config.js'
+
+const docsLinks = [
+  {
+    name: 'Rust',
+    href: '/rust',
+    external: null,
+    api: config.docsrs.omnizip,
+    apiLabel: 'API docs on docs.rs',
+    items: 'Crate modules, feature flags, ozip CLI and omnizip-ffi',
+  },
+  {
+    name: 'Ruby',
+    href: '/ruby',
+    external: null,
+    api: config.github.omnizip,
+    apiLabel: 'README on GitHub',
+    items: 'Gem APIs, Omnizip::Formats, Omnizip::Extraction, Ractor and pure-Ruby fallback',
+  },
+  {
+    name: 'Python',
+    href: '/python',
+    external: null,
+    api: config.github.python,
+    apiLabel: 'README on GitHub',
+    items: 'abi3 wheels, compress/decompress, Archive, legacy format classes, omnizip.extraction',
+  },
+  {
+    name: 'TypeScript',
+    href: '/typescript',
+    external: null,
+    api: config.github.ts,
+    apiLabel: 'README on GitHub',
+    items: 'WebAssembly bootstrap, codecs, Archive, create_archive, legacy format classes, extraction object',
+  },
+]
+
+const guides = [
+  { href: '/features', title: 'Feature guide', description: 'The full product case, feature pillars and explicit boundaries.' },
+  { href: '/formats', title: 'Format catalog', description: 'Read/write matrix for codecs, containers and legacy Microsoft formats.' },
+  { href: '/extraction', title: 'Extraction', description: 'Recursive archive extraction in all four runtimes.' },
+  { href: '/benchmarks', title: 'Benchmarks', description: 'Measured codec ratios, directional throughput and the current benchmark scope.' },
+  { href: '/compare', title: 'Compare', description: 'Capability comparison with libarchive, 7-Zip and libmspack.' },
+  { href: '/use-cases', title: 'Use cases', description: 'Content-addressed storage, package/font pipelines, legacy archives and embedded products.' },
+  { href: '/migrate', title: 'Migrate', description: 'Move from Cabriolet, Excavate and rubyzip to the unified packages.' },
+  { href: '/blog', title: 'Blog', description: 'Release notes, benchmark write-ups and format deep-dives.' },
+]
+---
+
+<BaseLayout
+  title="Docs — Omnizip"
+  description="Omnizip documentation map: runtime guides for Rust, Ruby, Python and TypeScript, format catalog, extraction, benchmarks, migration and feature guide."
+  path="/docs"
+>
+  <div class="section-padding">
+    <div class="container-wide">
+      <header class="mb-12 max-w-3xl">
+        <span class="eyebrow">Docs · Start here</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
+          Documentation map
+        </h1>
+        <p class="text-lg text-light-muted dark:text-dark-muted">
+          Choose a runtime for install commands and API examples, or open a capability guide.
+          The same engine and the same vocabulary apply in every language.
+        </p>
+      </header>
+
+      <section class="mb-14">
+        <h2 class="text-2xl font-bold mb-5 text-light-text dark:text-dark-text">Runtime guides</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {docsLinks.map((doc) => (
+            <div class="glass-card p-6">
+              <h3 class="text-xl font-bold mb-2 text-light-text dark:text-dark-text">
+                <a href={doc.href} class="hover:text-brand-primary transition-colors">{doc.name}</a>
+              </h3>
+              <p class="text-sm text-light-muted dark:text-dark-muted mb-4">{doc.items}</p>
+              <div class="flex flex-wrap gap-3 text-sm">
+                <a href={doc.href} class="text-brand-primary hover:underline">Runtime page &rarr;</a>
+                <a href={doc.api} target="_blank" rel="noopener" class="text-brand-primary hover:underline">{doc.apiLabel} &rarr;</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="mb-14">
+        <h2 class="text-2xl font-bold mb-5 text-light-text dark:text-dark-text">Guides and references</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {guides.map((guide) => (
+            <a href={guide.href} class="glass-card p-5 block interactive-card">
+              <h3 class="font-semibold mb-2 text-light-text dark:text-dark-text">{guide.title}</h3>
+              <p class="text-sm text-light-muted dark:text-dark-muted">{guide.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div class="glass-card p-6">
+          <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">Install</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm font-mono">
+            <code class="install-line">cargo add omnizip</code>
+            <code class="install-line">gem install omnizip</code>
+            <code class="install-line">pip install omnizip</code>
+            <code class="install-line">npm install omnizip</code>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+@reference "../assets/styles/main.css";
+.eyebrow {
+  @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest;
+  @apply text-brand-primary;
+}
+.install-line {
+  @apply block p-3 rounded-lg bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text overflow-x-auto;
+}
+</style>

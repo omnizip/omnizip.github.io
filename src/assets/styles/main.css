@@ -198,4 +198,81 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  /* WCAG AA text contrast overrides for light surfaces. The dark-mode
+     utilities keep the brighter brand accents and have ample contrast on
+     #0f0f12 / #1a1a20. */
+  .text-brand-primary {
+    color: #b8434f;
+  }
+  .dark .text-brand-primary {
+    color: #e0737f;
+  }
+  .text-accent-gold {
+    color: #9a5a10;
+  }
+  .dark .text-accent-gold {
+    color: #f2a764;
+  }
+  .text-accent-teal {
+    color: #1f6f6b;
+  }
+  .dark .text-accent-teal {
+    color: #58bab7;
+  }
+  .text-accent-purple {
+    color: #7e45ab;
+  }
+  .dark .text-accent-purple {
+    color: #b274e2;
+  }
+  .bg-brand-primary {
+    background-color: #bf4d59;
+  }
+  .hover\:text-brand-primary:hover {
+    color: #b8434f;
+  }
+  .dark .hover\:text-brand-primary:hover {
+    color: #e0737f;
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.65rem 1rem;
+    border-radius: 0.5rem;
+    background: #18181b;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: top 150ms ease;
+  }
+  .skip-link:focus {
+    top: 1rem;
+    outline: 2px solid #bf4d59;
+    outline-offset: 2px;
+  }
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .section-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

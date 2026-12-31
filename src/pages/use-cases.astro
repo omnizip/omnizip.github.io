@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const useCases = [
+  {
+    kicker: 'Content-addressed storage and deduplication',
+    title: 'A stable identity should not move when the job moves',
+    body: 'When an object is keyed by the hash of its bytes, re-encoding on another machine or in another runtime must produce the same archive or compressed stream. Omnizip makes byte-identical output a contract in every binding instead of an accident of one build.',
+    points: [
+      'Same input and level produce the same bytes across runs, machines and Rust versions.',
+      'Rust, Ruby, Python and TypeScript call the same encoder, so identities do not fork by language.',
+      'Writers that support deterministic creation normalize timestamps and entry ordering.',
+    ],
+    code: `# Python — deterministic archive bytes
+import omnizip
+
+first = omnizip.create_bytes({"data.bin": payload}, "zip")
+second = omnizip.create_bytes({"data.bin": payload}, "zip")
+assert first == second`,
+    lang: 'python',
+  },
+  {
+    kicker: 'Package and font pipelines',
+    title: 'Installers contain archives that contain fonts',
+    body: 'Font distribution and software packaging frequently involve nested archives, self-extracting cabinets and composite installers. Extraction is a first-class feature in every runtime, built on the same bounded walker, so callers do not need format-specific recursion.',
+    points: [
+      'Recursive extraction over ZIP, 7z, TAR, GZIP, XZ, CPIO, RPM, XAR, OLE, CAB and MSI.',
+      'Selective extraction by file list or glob filter; content-based detection rather than extension guessing.',
+      'Bounded descent depth and safe fallback for sub-archives the engine cannot parse.',
+    ],
+    code: `# Ruby — recursive extraction
+require "omnizip"
+
+Omnizip::Extraction::Archive.new("installer.msi").extract(
+  recursive_packages: true,
+  filter: "**/*.ttf"
+)`,
+    lang: 'ruby',
+  },
+  {
+    kicker: 'Legacy and enterprise archives',
+    title: 'CAB, CHM, HLP, LIT and friends belong in the same library',
+    body: 'Preservation, forensic and enterprise migration work runs into Microsoft archive and help formats that are often handled by separate C libraries or not written at all. Omnizip keeps them as top-level modules beside ZIP, 7z and TAR — read, write and extract in the same engine.',
+    points: [
+      'CAB, CHM, HLP, LIT, KWAJ, SZDD and OAB read and write; InstallShield cabinet sets read and extract.',
+      'CAB write support includes MSZIP, LZX and Quantum encoders plus repair and salvage APIs.',
+      'Available from Rust, Ruby, Python and TypeScript without libmspack or cabextract.',
+    ],
+    code: `# Python — legacy formats in the same package
+import omnizip
+
+cab = omnizip.Cabinet.parse(cab_bytes)
+for name, size, folder in cab.files():
+    print(name, size, folder)`,
+    lang: 'python',
+  },
+  {
+    kicker: 'Embedded and multi-runtime products',
+    title: 'Ship the same engine in the server, the CLI and the browser',
+    body: 'A product with a Rust service, a Ruby or Python plugin and a TypeScript web client can share one compression vocabulary instead of maintaining separate libraries and wrappers. Precompiled packages remove the need for a toolchain on the target machine.',
+    points: [
+      'Platform gems for Ruby 3.2–4.1 with a pure-Ruby fallback; abi3 wheels for Python; WebAssembly for TypeScript.',
+      'No external 7z, tar, unzip, unrar or libarchive binary to install on hosts.',
+      'Streaming readers and bounded decoder windows keep large inputs under control.',
+    ],
+    code: `// TypeScript — the same engine in WebAssembly
+import init, { compress, decompress } from "omnizip";
+
+await init();
+const packed = compress(new TextEncoder().encode("hello"), "zstd", 3);
+const plain = decompress(packed, "zstd");`,
+    lang: 'javascript',
+  },
+]
+---
+
+<BaseLayout
+  title="Use cases — Omnizip"
+  description="How teams use Omnizip: deterministic archives for content-addressed storage, recursive extraction for package and font pipelines, legacy Microsoft formats and one engine across runtimes."
+  path="/use-cases"
+>
+  <div class="section-padding">
+    <div class="container-wide">
+      <header class="mb-12 max-w-3xl">
+        <span class="eyebrow">Use cases · What the engine is for</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
+          One deterministic engine, four concrete jobs
+        </h1>
+        <p class="text-lg text-light-muted dark:text-dark-muted">
+          Omnizip is built for systems where compressed bytes are an identity, an archive is an
+          input from outside the trust boundary, or the same format has to work in more than one
+          language. These are the workloads that shaped the design.
+        </p>
+      </header>
+
+      <div class="space-y-10">
+        {useCases.map((item, index) => (
+          <section class="glass-card p-6 sm:p-8" id={`case-${index + 1}`}>
+            <div class="grid grid-cols-1 lg:grid-cols-[1.1fr,1fr] gap-8 items-start">
+              <div>
+                <span class="kicker">{item.kicker}</span>
+                <h2 class="text-2xl font-bold mt-2 mb-3 text-light-text dark:text-dark-text">{item.title}</h2>
+                <p class="text-light-muted dark:text-dark-muted leading-relaxed mb-4">{item.body}</p>
+                <ul class="list-disc pl-5 space-y-2 text-sm text-light-muted dark:text-dark-muted">
+                  {item.points.map((point) => <li>{point}</li>)}
+                </ul>
+              </div>
+              <pre class="code-sample"><code>{item.code}</code></pre>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/features" class="btn-primary">Explore the features</a>
+        <a href="/migrate" class="btn-secondary">Migrate an existing integration</a>
+        <a href="/benchmarks" class="btn-secondary">Read the benchmarks</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+@reference "../assets/styles/main.css";
+.eyebrow {
+  @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest;
+  @apply text-accent-teal;
+}
+.kicker {
+  @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest;
+  @apply text-accent-teal;
+}
+.code-sample {
+  @apply p-4 rounded-xl overflow-x-auto text-xs leading-relaxed;
+  @apply bg-dark-bg text-dark-text;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  white-space: pre;
+}
+.btn-primary,
+.btn-secondary {
+  @apply inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-medium transition-colors;
+}
+.btn-primary {
+  @apply bg-brand-primary text-white hover:bg-brand-dark;
+}
+.btn-secondary {
+  @apply bg-light-surface dark:bg-dark-surface text-light-text dark:text-dark-text;
+  @apply border border-light-border dark:border-dark-border hover:border-brand-primary;
+}
+</style>
