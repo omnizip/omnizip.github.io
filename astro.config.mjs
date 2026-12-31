@@ -26,15 +26,25 @@ export default defineConfig({
     '/cabriolet': '/ruby/formats',
     '/excavate': '/ruby/extraction',
     '/blog/2026-12-12-rust-accelerated-gems':
-      '/blog/2026-12-20-one-omnizip#the-rust-engine-comes-inside-the-package',
+      '/blog/2026-12-20-one-omnizip#the-rust-engine-is-shipped-precompiled-inside-each-package',
     '/blog/2026-12-24-brotli-truncated-stream-fix':
-      '/blog/2026-12-24-codecs-reach-parity#a-brotli-truncation-guard-from-the-nightly-fuzzer',
+      '/blog/2026-12-24-codecs-reach-parity#the-brotli-decoder-rejects-truncated-streams',
     '/blog/2026-12-24-deflate64-parity-and-streaming':
-      '/blog/2026-12-24-codecs-reach-parity#deflate64-reaches-7-zip-parity',
+      '/blog/2026-12-24-codecs-reach-parity#deflate64-creation-matches-7-zip-2600-output-on-the-measured-corpus',
     '/blog/2026-12-24-flac-parity':
-      '/blog/2026-12-24-codecs-reach-parity#flac-reaches-libflac-parity',
+      '/blog/2026-12-24-codecs-reach-parity#the-flac-encoder-has-been-measured-against-libflac',
     '/blog/2026-12-24-xz-dictionary-property':
-      '/blog/2026-12-24-codecs-reach-parity#xz-dictionary-sizes-honoured',
+      '/blog/2026-12-24-codecs-reach-parity#xz-streams-declare-and-honour-their-dictionary-sizes',
+    '/blog/2026-12-25-december-roundup':
+      '/blog/2026-12-24-codecs-reach-parity#the-release-line-also-changes-the-ruby-binding-and-dependency-selection',
+    '/blog/2026-12-28-bounded-memory-streaming':
+      '/blog/2026-12-24-codecs-reach-parity#the-gzip-encoder-and-zstandard-decoder-operate-within-bounded-memory',
+    '/blog/2026-12-30-lz4-lz4hc-libdeflate-parity':
+      '/blog/2026-12-31-brotli-large-window-wasm-lzma#the-lz4-lz4hc-and-libdeflate-encoders-have-been-measured-against-reference-tools',
+    '/blog/2026-12-31-zstd-libdeflate-parity':
+      '/blog/2026-12-31-brotli-large-window-wasm-lzma#zstandard-compression-is-faster-and-matches-reference-ratios',
+    '/blog/2026-12-31-brotli-large-window-block-switch-fix':
+      '/blog/2026-12-31-brotli-large-window-wasm-lzma#the-release-line-also-fixes-a-brotli-large-window-block-switch-defect',
   },
   integrations: [vue(), sitemap()],
   vite: {

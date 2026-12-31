@@ -61,7 +61,7 @@ archive.entries.each do |entry|
   puts entry.name
 end
 
-# Microsoft formats (Omnizip::Formats)
+# Archive formats (Omnizip::Formats)
 cab = Omnizip::Formats::CAB::Decompressor.new.open('example.cab')
 cab.files.each { |file| puts file.filename }
 
@@ -87,14 +87,15 @@ assert_eq!(compressed, codec.compress(data, CompressionLevel::new(9))?);`,
 pip install omnizip
 
 import omnizip
-from omnizip import microsoft, nested
+from omnizip import nested
 
 # Codecs and archives
 blob = omnizip.compress(b'hello', 'zstd')
 assert omnizip.decompress(blob, 'zstd') == b'hello'
 
-# Microsoft formats
-assert microsoft.detect(open('example.cab', 'rb').read()) == 'cab'
+# Archive formats
+assert omnizip.detect(open('example.cab', 'rb').read()) == 'cab'
+cab = omnizip.Cabinet.parse(open('example.cab', 'rb').read())
 
 # Nested extraction
 files = nested.extract(open('hello.zip', 'rb').read(), 'hello.zip')`,
@@ -105,8 +106,9 @@ import {
   initSync,
   compress,
   decompress,
-  detect_microsoft,
-  extract,
+  detect_format,
+  Cabinet,
+  nested,
 } from "omnizip";
 
 initSync({
@@ -114,8 +116,9 @@ initSync({
 });
 
 const packed = compress(data, "zstd", 9);
-const cab = detect_microsoft(cabBytes); // "cab"
-const files = extract(zipBytes, "hello.zip");`,
+const format = detect_format(cabBytes); // "cab"
+const cab = new Cabinet(cabBytes);
+const files = nested.extract(zipBytes, "hello.zip");`,
 }
 
 const currentTab = computed(() => {

@@ -120,14 +120,14 @@ const isMobileMenuOpen = ref(false)
 
 const rubyItems = [
   { label: 'Omnizip', href: '/ruby/omnizip', hint: 'The complete Ruby library' },
-  { label: 'Microsoft formats', href: '/ruby/formats', hint: 'Omnizip::Formats' },
+  { label: 'Archive formats', href: '/ruby/formats', hint: 'Omnizip::Formats' },
   { label: 'Nested extraction', href: '/ruby/extraction', hint: 'Omnizip::Extraction' },
   { divider: true },
   { label: 'Omnizip Docs', href: config.docs.omnizip, external: true },
 ]
 
 const rustItems = [
-  { label: 'omnizip-rs', href: '/rust', hint: '33 modules in one Rust crate' },
+  { label: 'omnizip-rs', href: '/rust', hint: '40 modules in one Rust crate' },
   { label: 'Benchmarks', href: '/benchmarks', hint: 'Every codec vs the reference tools' },
   { divider: true },
   { label: 'Crate on crates.io', href: config.crates.omnizip, external: true },

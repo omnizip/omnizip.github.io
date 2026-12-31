@@ -6,22 +6,23 @@
         <div>
           <span class="eyebrow">Ruby + Rust engine · Omnizip::Formats</span>
           <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
-            Microsoft formats
+            Archive formats
           </h1>
           <p class="text-lg text-light-muted dark:text-dark-muted">
-            Microsoft compression formats for Ruby, with every format reader running on a
-            Rust engine shipped inside the gem — precompiled per platform, pure Ruby wherever
-            the engine cannot run. Complete bidirectional support for seven formats, plus
-            InstallShield cabinet sets.
+            Archive and help formats in Ruby, with every format reader running on a Rust
+            engine shipped inside the gem — precompiled per platform, pure Ruby wherever the
+            engine cannot run. Omnizip::Formats supports CAB, CHM, HLP, LIT, KWAJ, SZDD and OAB
+            in both directions, alongside InstallShield cabinet sets, ZIP, 7z, RAR, TAR and the
+            other archive containers.
           </p>
           <p class="mt-3 text-sm text-light-muted dark:text-dark-muted">
             Part of the <a href="/ruby/omnizip" class="text-accent-teal hover:underline">omnizip</a>
             gem and Rust engine: install with <code class="font-mono">gem install omnizip</code>
-            and use <code class="font-mono">Omnizip::Formats</code> — CAB, CHM, HLP, LIT, KWAJ,
-            SZDD, OAB and InstallShield.
+            and use <code class="font-mono">Omnizip::Formats</code> for CAB, CHM, HLP, LIT, KWAJ,
+            SZDD, OAB and InstallShield beside the other archive formats.
           </p>
         </div>
-        <div class="sig-wall" aria-label="ASCII magic numbers of Microsoft compression formats">
+        <div class="sig-wall" aria-label="ASCII magic numbers of archive formats">
           <MagicPlate label="CAB" accent="teal" :tokens="['MSCF']" />
           <MagicPlate label="CHM" accent="teal" :tokens="['ITSF']" />
           <MagicPlate label="SZDD" accent="teal" :tokens="['SZDD']" />
@@ -33,7 +34,7 @@
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
         <div class="stat-card" style="--accent: #58bab7;">
           <div class="stat-value">8</div>
-          <div class="stat-label">Microsoft Formats</div>
+          <div class="stat-label">Archive Formats</div>
         </div>
         <div class="stat-card" style="--accent: #58bab7;">
           <div class="stat-value">5</div>
@@ -98,12 +99,15 @@
           In the Rust engine
         </h2>
         <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
-          <span class="font-mono">omnizip::microsoft</span> — the Microsoft-formats module of the
-          <span class="font-mono">omnizip</span> crate (Cargo feature <span class="font-mono">microsoft</span>):
-          the complete read/write port — CAB writer with MSZIP, LZX and Quantum encoders
-          byte-identical to the Ruby reference, CHM/HLP/LIT readers and writers, InstallShield,
-          SZDD/KWAJ/OAB, validator, modifier, repairer/salvage and a streaming API — shared with
-          the Python and TypeScript bindings.
+          <span class="font-mono">omnizip::cab</span>, <span class="font-mono">omnizip::chm</span>,
+          <span class="font-mono">omnizip::hlp</span>, <span class="font-mono">omnizip::lit</span>,
+          <span class="font-mono">omnizip::kwaj</span>, <span class="font-mono">omnizip::szdd</span>,
+          <span class="font-mono">omnizip::oab</span> and <span class="font-mono">omnizip::installshield</span>
+          are top-level modules of the <span class="font-mono">omnizip</span> crate, each with its own
+          Cargo feature: the complete read/write port — CAB writer with MSZIP, LZX and Quantum
+          encoders byte-identical to the Ruby reference, CHM/HLP/LIT readers and writers,
+          InstallShield, SZDD/KWAJ/OAB, validator, modifier, repairer/salvage and a streaming
+          API — shared with the Python and TypeScript bindings.
         </p>
       </div>
 
@@ -164,7 +168,7 @@ import MagicPlate from '../components/molecules/MagicPlate.vue'
 import config from '../config'
 
 const features = [
-  { title: 'Rust Engine In-Gem', description: 'Every format reader — CAB, CHM, HLP, LIT, SZDD, KWAJ, OAB, InstallShield — runs on the magnus extension built from the omnizip crate\'s microsoft module; 25× faster bulk CAB extraction' },
+  { title: 'Rust Engine In-Gem', description: 'Every format reader — CAB, CHM, HLP, LIT, SZDD, KWAJ, OAB, InstallShield — runs on the magnus extension built from the omnizip crate\'s top-level format modules; 25× faster bulk CAB extraction' },
   { title: 'Always Installs', description: 'No Rust toolchain needed: precompiled platform gems, or an automatic pure-Ruby fallback at install and at runtime' },
   { title: 'Full Bidirectional', description: 'Complete read AND write for all seven bidirectional formats' },
   { title: 'CAB Archives', description: 'All compression types, multi-part, embedded search' },
@@ -178,12 +182,12 @@ const features = [
 ]
 
 const formats = [
-  { name: 'CAB', variant: 'rw', fullName: 'Microsoft Cabinet', description: 'Software distribution, multi-part spanning' },
+  { name: 'CAB', variant: 'rw', fullName: 'Cabinet archive', description: 'Software distribution, multi-part spanning' },
   { name: 'CHM', variant: 'rw', fullName: 'Compiled HTML Help', description: 'Windows help files with LZX compression' },
   { name: 'SZDD', variant: 'rw', fullName: 'Single-file LZSS', description: 'DOS utilities, .TX_ style compression' },
-  { name: 'KWAJ', variant: 'rw', fullName: 'Installation File', description: 'Microsoft setup packages' },
+  { name: 'KWAJ', variant: 'rw', fullName: 'Installation File', description: 'Setup packages' },
   { name: 'HLP', variant: 'rw', fullName: 'Windows Help', description: 'QuickHelp (DOS) & WinHelp 3.x/4.x' },
-  { name: 'LIT', variant: 'rw', fullName: 'Microsoft Reader eBook', description: 'Non-DRM eBook format' },
+  { name: 'LIT', variant: 'rw', fullName: 'LIT eBook', description: 'Non-DRM eBook format' },
   { name: 'OAB', variant: 'rw', fullName: 'Offline Address Book', description: 'Outlook/Exchange address data' },
   { name: 'InstallShield', variant: 'read', fullName: 'InstallShield 5+ Cabinet Set', description: 'data1.hdr header + data volumes, read and extracted' },
 ]

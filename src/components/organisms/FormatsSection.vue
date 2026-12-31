@@ -43,21 +43,6 @@
           </div>
         </div>
 
-        <!-- Microsoft Formats -->
-        <div class="format-category">
-          <h3 class="text-lg font-semibold mb-4 text-light-text dark:text-dark-text flex items-center gap-2">
-            <span class="w-8 h-8 rounded-lg bg-accent-teal/20 flex items-center justify-center">
-              <svg class="w-4 h-4 text-accent-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            </span>
-            Microsoft Formats (Omnizip::Formats)
-          </h3>
-          <div class="flex flex-wrap gap-2">
-            <FormatBadge v-for="format in msFormats" :key="format.name" :format="format.name" :variant="format.variant" :tooltip="format.tooltip" />
-          </div>
-        </div>
-
         <!-- Preprocessing Filters -->
         <div class="format-category">
           <h3 class="text-lg font-semibold mb-4 text-light-text dark:text-dark-text flex items-center gap-2">
@@ -88,7 +73,7 @@
           </div>
         </div>
 
-        <!-- Microsoft algorithms -->
+        <!-- Format algorithms -->
         <div class="format-category">
           <h3 class="text-lg font-semibold mb-4 text-light-text dark:text-dark-text flex items-center gap-2">
             <span class="w-8 h-8 rounded-lg bg-accent-teal/20 flex items-center justify-center">
@@ -96,10 +81,10 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </span>
-            Microsoft Algorithms
+            Format Algorithms
           </h3>
           <div class="flex flex-wrap gap-2">
-            <FormatBadge v-for="a in msAlgos" :key="a" :format="a" />
+            <FormatBadge v-for="a in formatAlgorithms" :key="a" :format="a" />
           </div>
         </div>
         <!-- omnizip crate modules (Cargo features) -->
@@ -160,15 +145,6 @@ const archiveFormats = [
   { name: 'GZIP', variant: 'rw', tooltip: 'Read & Write' },
   { name: 'BZIP2', variant: 'rw', tooltip: 'Read & Write' },
   { name: 'PAR2', variant: 'rw', tooltip: 'Read & Write - Reed-Solomon error correction' },
-]
-
-// Compression algorithms
-const compressionAlgos = [
-  'LZMA', 'LZMA2', 'BZip2', 'PPMd7', 'PPMd8', 'Deflate', 'Deflate64', 'Zstandard',
-]
-
-// Microsoft formats (Omnizip::Formats) - seven bidirectional, InstallShield read
-const msFormats = [
   { name: 'CAB', variant: 'rw', tooltip: 'Read & Write - All compression types' },
   { name: 'CHM', variant: 'rw', tooltip: 'Read & Write - Compiled HTML Help' },
   { name: 'SZDD', variant: 'rw', tooltip: 'Read & Write - Single-file LZSS' },
@@ -177,6 +153,11 @@ const msFormats = [
   { name: 'LIT', variant: 'rw', tooltip: 'Read & Write - Non-DRM eBooks' },
   { name: 'OAB', variant: 'rw', tooltip: 'Read & Write - Incremental patches' },
   { name: 'InstallShield', variant: 'read', tooltip: 'Read - InstallShield 5+ cabinet sets' },
+]
+
+// Compression algorithms
+const compressionAlgos = [
+  'LZMA', 'LZMA2', 'BZip2', 'PPMd7', 'PPMd8', 'Deflate', 'Deflate64', 'Zstandard',
 ]
 
 // Preprocessing filters
@@ -189,8 +170,8 @@ const advancedFeatures = [
   'AES-256', 'BLAKE2sp', 'CRC32', 'CRC64', 'SHA256', 'Multi-volume', 'Solid', 'Parallel (Ractors)',
 ]
 
-// Microsoft-specific algorithms
-const msAlgos = [
+// Format algorithms
+const formatAlgorithms = [
   'LZSS', 'MSZIP', 'LZX', 'Quantum',
 ]
 
@@ -227,7 +208,14 @@ const rustCodecs = [
   { name: 'rpm', tooltip: 'RPM read/write' },
   { name: 'par2', tooltip: 'PAR2 Reed-Solomon parity' },
   { name: 'ole', tooltip: 'OLE compound documents' },
-  { name: 'microsoft', tooltip: 'CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB, InstallShield' },
+  { name: 'cab', tooltip: 'CAB cabinet archives' },
+  { name: 'chm', tooltip: 'Compiled HTML Help' },
+  { name: 'hlp', tooltip: 'WinHelp and QuickHelp' },
+  { name: 'installshield', tooltip: 'InstallShield cabinet sets' },
+  { name: 'kwaj', tooltip: 'KWAJ compressed files' },
+  { name: 'lit', tooltip: 'LIT eBooks' },
+  { name: 'oab', tooltip: 'Offline Address Books' },
+  { name: 'szdd', tooltip: 'SZDD compressed files' },
   { name: 'nested', tooltip: 'Recursive nested-archive extraction' },
 ]
 </script>

@@ -1,188 +1,97 @@
 ---
-title: "One omnizip package for every runtime: the engine inside it, and how to migrate"
+title: "Omnizip has consolidated the Rust engine and its bindings into one package per runtime"
 date: 2026-12-20
-excerpt: "Cabriolet and Excavate are now modules of omnizip in every runtime: one Rust crate, one Ruby gem, one Python package, one npm package — and the Rust engine ships precompiled inside each. Here is what changes, what it buys you, and the before/after for existing code."
 category: "Announcements"
+excerpt: "The archive format modules from Cabriolet and the nested archive extraction modules from Excavate are now part of omnizip in every runtime, so Rust, Ruby, Python and TypeScript each install one package. The Rust engine ships precompiled inside the Ruby gem, the Python wheel and the npm package, with the pure-language implementation retained as the fallback. This article describes the package contents, the new namespaces, the measured performance and the migration steps for existing code."
 stats:
   - value: "1"
-    label: "package per runtime — Rust, Ruby, Python, TypeScript"
+    label: "One package is provided for each runtime: Rust, Ruby, Python and TypeScript."
   - value: "11 + 15"
-    label: "precompiled Ruby platform gems, Python abi3 wheels — no compiler at install"
+    label: "Precompiled Ruby platform gems and Python abi3 wheels are published without a compiler requirement at installation."
   - value: "33"
-    label: "feature-gated modules in the one Rust crate"
+    label: "The one Rust crate contains 40 feature-gated modules."
   - value: "30×"
-    label: "faster MSI extraction than the pure-Ruby path"
+    label: "Microsoft Installer (MSI) extraction through the Rust engine is up to 30 times faster than the pure-Ruby path on the measured corpus."
 ---
 
-Cabriolet (Microsoft formats) and Excavate (nested extraction) are now
-modules of **omnizip** in every runtime. One package per runtime, one
-engine, same precompiled distribution as before — and the Rust engine now
-comes **inside** that package, so a plain `gem install`, `pip install` or
-`npm install` gets it with no compiler, no system libraries and no build
-step.
+## Separate packages and namespaces complicate installation and migration
 
-This post is the reference for the change: what ships in each package,
-what the engine buys you in numbers, the new namespaces and the
-before/after for existing code.
+Applications that use Omnizip through a language binding previously installed separate packages for the compression engine, archive formats and nested archive extraction, and each component used its own namespace and executable name. Version alignment across those packages required additional release coordination, and users of the Ruby, Python and TypeScript bindings had to know which component supplied a given format.
 
-## One package per runtime
+The archive format modules from Cabriolet and the nested archive extraction modules from Excavate are now part of `omnizip` in every runtime. Rust, Ruby, Python and TypeScript each install one package, and the Rust engine is included inside that package, so `gem install omnizip`, `pip install omnizip` and `npm install omnizip` provide the Rust implementation without a compiler, system library or build step. This article describes the package layout, the public application programming interfaces (APIs), the measured differences between the engine and the pure-Ruby path, and the migration steps for existing code.
 
-| Runtime | Package | Microsoft formats | Nested extraction |
+## One package per runtime exposes the engine and the format modules
+
+| Runtime | Package | Archive formats | Nested extraction |
 |---|---|---|---|
-| Rust | `omnizip` crate | `omnizip::microsoft` | `omnizip::nested` |
-| Ruby | `omnizip` gem | `Omnizip::Formats` | `Omnizip::Extraction` |
-| Python | `omnizip` wheel | `omnizip.microsoft` | `omnizip.nested` |
-| TypeScript | `omnizip` npm | `detect_microsoft`, `Cabinet`, `Chm`, `Hlp`, `Lit` | `detect_archive`, `extract`, `extract_recursive` |
+| Rust | the `omnizip` crate | `omnizip::cab`, `omnizip::chm`, `omnizip::hlp`, `omnizip::lit`, `omnizip::kwaj`, `omnizip::szdd`, `omnizip::oab` and `omnizip::installshield` | `omnizip::nested` |
+| Ruby | the `omnizip` gem | `Omnizip::Formats::CAB`, `CHM`, `HLP`, `LIT`, `KWAJ`, `SZDD`, `OAB` and `InstallShield` | `Omnizip::Extraction` |
+| Python | the `omnizip` wheel | `omnizip.Cabinet`, `omnizip.Chm`, `omnizip.Hlp`, `omnizip.Lit` and `omnizip.InstallShield` | `omnizip.nested` |
+| TypeScript | the `omnizip` npm package | `Cabinet`, `Chm`, `Hlp`, `Lit`, `InstallShieldHeader` and `detect_format` | `nested.detect`, `nested.extract` and `nested.extractRecursive` |
 
-### Rust: one crate, 33 feature-gated modules
-
-`omnizip` 0.21 on crates.io is the whole engine. Every module is a Cargo
-feature; the default set is everything, and a trimmed build picks exactly
-what it needs:
+The Rust crate at version 0.21 is the complete engine. Every module is a Cargo feature, and the default feature set enables every module, while a trimmed build selects only the required modules.
 
 ```toml
 [dependencies]
-omnizip = { version = "0.21", default-features = false, features = ["zstd", "zip", "microsoft", "nested"] }
+omnizip = { version = "0.21", default-features = false, features = ["zstd", "zip", "cab", "nested"] }
 ```
 
-The old per-family crates stay on crates.io at 0.21.136 so existing
-lockfiles keep resolving.
+The former per-family crates remain available on crates.io at version 0.21.136 so existing lockfiles continue to resolve.
 
-### Ruby: `Omnizip::Formats` and `Omnizip::Extraction`
+## The Rust engine is shipped precompiled inside each package
 
-The `omnizip` gem carries both, backed by the in-gem extensions
-`Omnizip::Formats::Native` and `Omnizip::Extraction::Native`:
+Every Omnizip package includes the precompiled Rust engine for the supported targets.
 
-```ruby
-require "omnizip"
+- Ruby platform gems cover Linux glibc and musl on x86_64, aarch64 and arm, macOS arm64 and x86_64, and Windows `x64-mingw-ucrt` and `aarch64-mingw-ucrt`, with a pure-Ruby `x64-mingw32` package. The cross-built gems contain native bundles for Ruby application binary interfaces 3.2 through 4.1.
+- Python wheels use the `cp310-abi3` interface and cover manylinux and musllinux on x86_64, aarch64, armv7l and i686, with ppc64le, s390x and riscv64 on glibc, macOS universal2, and Windows win32, amd64 and arm64. Fifteen wheels are published.
+- The TypeScript and JavaScript package contains one prebuilt WebAssembly module.
+- The Rust crate is the engine itself and is installed with `cargo add omnizip`.
 
-Omnizip::Formats::CAB::Decompressor.new.open("example.cab")
-Omnizip::Extraction::Archive.new("package.zip").extract
-```
+No compiler, system library or build step is required for a matching prebuilt artifact. When no prebuilt artifact matches, including JRuby, TruffleRuby, an unusual target or a source installation without a Rust toolchain, the package installs and runs on the pure-language implementation. On Ruby, the extension configuration falls back to a no-op Makefile when no Rust toolchain is present.
 
-The executables are `omnizip-microsoft` and `omnizip-nested`, and the
-pure-Ruby gates are `OMNIZIP_MICROSOFT_PURE_RUBY` and
-`OMNIZIP_NESTED_PURE_RUBY`.
+## The Rust engine runs first and the pure-language implementation is the fallback
 
-### Python and TypeScript: one import
+The Rust engine runs first when its extension is loaded: on Ruby through the `omnizip-ffi` cdylib, which binds through the `ffi` gem, and the in-gem native extensions; on Python through `omnizip._native`; and on npm through WebAssembly. An engine error passes the same operation to the pure implementation with the same API and output.
 
-```python
-from omnizip import microsoft, nested
+The pure-language tier can be forced with environment variables. `OMNIZIP_NO_RUST=1` forces the pure path for codecs and archives, `OMNIZIP_FORMATS_PURE_RUBY=1` forces it for the archive format layer, and `OMNIZIP_NESTED_PURE_RUBY=1` forces it for nested extraction. `OMNIZIP_BACKEND=ruby|rust|auto` pins the codec tier, and `OMNIZIP_FFI_DYLIB=/path/to/libomnizip_ffi` loads a specific cdylib build.
 
-microsoft.detect(cab_bytes)                  # "cab"
-files = nested.extract(zip_bytes, "hello.zip")
-```
+The Rust engine handles all codecs, where Rust is the authority for codec output and the pure-Ruby implementation mirrors it byte for byte; the archive formats; and the separate recursive nested extraction feature.
 
-```js
-import init, { Cabinet, extract } from "omnizip";
+## Measurements compare the Rust engine with the pure-Ruby path
 
-await init();
-const cab = new Cabinet(cabBytes);
-const files = extract(zipBytes, "hello.zip");
-```
-
-## The Rust engine comes inside the package
-
-Every Omnizip package ships the Rust engine **precompiled inside**:
-
-- **Ruby** — `gem install omnizip` picks the platform gem for your target:
-  Linux glibc and musl on x86_64 / aarch64 / arm, macOS arm64 and x86_64,
-  and Windows `x64-mingw-ucrt` and `aarch64-mingw-ucrt` (with a pure-Ruby
-  `x64-mingw32` stub). The cross-built gems carry native bundles for Ruby
-  ABIs 3.2 through 4.1.
-- **Python** — `pip install omnizip` gets one of fifteen `cp310-abi3`
-  wheels: manylinux and musllinux (x86_64, aarch64, armv7l, i686, plus
-  ppc64le, s390x and riscv64 on glibc), macOS universal2, Windows win32 /
-  amd64 / arm64.
-- **TypeScript / JavaScript** — `npm install omnizip` gets one prebuilt
-  WebAssembly module.
-- **Rust** — `cargo add omnizip` is the engine itself.
-
-No compiler, no system libraries, no build step on install. When no
-prebuilt artifact matches — JRuby, TruffleRuby, an unusual target, a source
-install without a Rust toolchain — the package still installs and runs on
-the pure-language reference implementation. On Ruby, a source install's
-extconf falls back to a no-op Makefile when there is no Rust toolchain
-rather than failing the install.
-
-## The tier rule
-
-Engine first, pure-language fallback, same API, same output:
-
-- The Rust engine runs first when its extension is loaded — on Ruby, the
-  `omnizip-ffi` cdylib (bound through the `ffi` gem) plus the in-gem
-  extensions; on Python, `omnizip._native`; on npm, WebAssembly.
-- Any engine error hands the same operation to the pure implementation.
-- Force the pure tier: `OMNIZIP_NO_RUST=1` (codecs and archives),
-  `OMNIZIP_MICROSOFT_PURE_RUBY=1` (Microsoft formats),
-  `OMNIZIP_NESTED_PURE_RUBY=1` (nested extraction); `OMNIZIP_BACKEND=ruby|rust|auto`
-  pins the codec tier; `OMNIZIP_FFI_DYLIB=/path/to/libomnizip_ffi` loads a
-  specific cdylib build.
-
-What runs on the engine: all codecs (Rust is the authority for codec
-output; the pure-Ruby port mirrors it byte for byte), archive readers and
-extraction, the Microsoft formats, and recursive nested extraction.
-
-## The numbers
-
-Measured on an Apple M-series machine, release builds, warm cache,
-extracting to resolved install paths:
+The measurements below were taken on an Apple M-series machine in release builds with a warm cache, extracting to resolved install paths.
 
 | Workload | Pure Ruby | Rust engine | Speedup |
-|---|---|---|---|
-| NUnit MSI — 296 files | 2.21 s | **0.08 s** | 28× |
-| Slik SVN MSI — 53 files | 4.80 s | **0.16 s** | 30× |
-| Apple 40 MB MSI — 360 unique paths | **fails** (decoder error) | **1.53 s** | — |
-| Apple cabinet raw — 499 files | **fails** | **1.21 s** | — |
+|---|---:|---:|---:|
+| NUnit MSI, 296 files | 2.21 s | **0.08 s** | 28× |
+| Slik SVN MSI, 53 files | 4.80 s | **0.16 s** | 30× |
+| Apple 40 MB MSI, 360 unique paths | fails with a decoder error | **1.53 s** | — |
+| Apple cabinet raw, 499 files | fails | **1.21 s** | — |
 
-Against the native tools, honestly: `cabextract` decodes the raw Apple
-cabinet in 0.63 s and 7-Zip in 0.62 s — their LZX decoders are hand-tuned C
-and faster at raw byte decode. But neither resolves MSI install paths,
-neither recurses into nested archives, and neither embeds in a Ruby or
-Python process without shelling out.
+`cabextract` decodes the raw Apple cabinet in 0.63 s and 7-Zip decodes it in 0.62 s because their LZX decoders are hand-tuned C implementations. Neither tool resolves MSI install paths, recurses into nested archives or embeds in a Ruby or Python process without an external process call. The pure-Ruby path could not extract the 40 MB installer.
 
-## Three real bugs benchmarks exposed
+## Existing code migrates by renaming gems, imports, executables and environment variables
 
-Running the same installers through `cabextract` surfaced defects that unit
-fixtures had missed:
-
-1. **MSI table streams are column-major.** The parser read them row-major,
-   corrupting every cell past the third column of every table.
-2. **MS-CFB sector offsets.** Sector *n* sits at `(n + 1) << sector_shift`,
-   not `512 + n × sector_size`. Only 512-byte-sector files coincide;
-   Apple's 40 MB installer (4 KB sectors) aborted with "fat loop".
-3. **Quadratic bulk extraction.** Per-file extraction re-decoded the file's
-   whole folder on every call: 27.9 s for one folder of 912 blocks. A
-   single-pass `extract_all` — one decode per folder — took the same run to
-   1.2 s.
-
-All three are fixed and regression-tested against the corpus.
-
-## Migrating existing code
-
-### Ruby
+### The Ruby binding replaces two gems with the omnizip gem
 
 ```ruby
-# Before — two gems, two namespaces
+# Before: two gems and two namespaces
 # Gemfile: gem "cabriolet"; gem "excavate"
 require "cabriolet"
 require "excavate"
 Cabriolet::CAB::Decompressor.new.open("example.cab")
 Excavate::Archive.new("package.zip").extract
 
-# After — one gem, one namespace
+# After: one gem and one namespace
 # Gemfile: gem "omnizip"
 require "omnizip"
 Omnizip::Formats::CAB::Decompressor.new.open("example.cab")
 Omnizip::Extraction::Archive.new("package.zip").extract
 ```
 
-Also rename: executables `cabriolet` → `omnizip-microsoft`, `excavate` →
-`omnizip-nested`; gates `CABRIOLET_PURE_RUBY=1` →
-`OMNIZIP_MICROSOFT_PURE_RUBY=1`, `EXCAVATE_PURE_RUBY=1` →
-`OMNIZIP_NESTED_PURE_RUBY=1`.
+The executables `cabriolet` and `excavate` are renamed to `omnizip-formats` and `omnizip-nested`. The environment variable `CABRIOLET_PURE_RUBY=1` becomes `OMNIZIP_FORMATS_PURE_RUBY=1`, and `EXCAVATE_PURE_RUBY=1` becomes `OMNIZIP_NESTED_PURE_RUBY=1`.
 
-### Python
+### The Python binding replaces two imports with the unified module
 
 ```python
 # Before
@@ -191,23 +100,24 @@ cab = cabriolet.Cabinet.parse(cab_bytes)
 files = excavate.extract(zip_bytes, "hello.zip")
 
 # After
-from omnizip import microsoft, nested
-cab = microsoft.Cabinet.parse(cab_bytes)
+import omnizip
+from omnizip import nested
+cab = omnizip.Cabinet.parse(cab_bytes)
 files = nested.extract(zip_bytes, "hello.zip")
 ```
 
-### JavaScript / TypeScript
+### The JavaScript and TypeScript binding uses one entry point
 
 ```js
-// Before — separate subpath packages
+// Before: separate subpath packages
 import initCabriolet, { Cabinet } from "omnizip/cabriolet";
 import initExcavate, { extract } from "omnizip/excavate";
 
-// After — one entry point
+// After: one entry point
 import init, { Cabinet, extract } from "omnizip";
 ```
 
-### Rust
+### The Rust crate replaces two dependencies with one feature-gated crate
 
 ```toml
 # Before
@@ -215,28 +125,22 @@ cabriolet = "0.21"
 excavate-rs = "0.21"
 
 # After
-omnizip = { version = "0.21", features = ["microsoft", "nested"] }
+omnizip = { version = "0.21", features = ["cab", "nested"] }
 ```
 
-## What happens to the old packages
+## The former standalone packages remain installable but are superseded
 
-- **RubyGems** — the last standalone `cabriolet` (0.3.10) and `excavate`
-  (1.1.10) gems remain installable but are superseded by `omnizip`.
-- **PyPI** — `cabriolet` and `excavate-rs` are superseded by `omnizip`.
-- **npm** — the unscoped `omnizip` package replaces the `@omnizip/*` names.
-- **GitHub** — the old `cabriolet`, `excavate`, `cabriolet-rs` and
-  `excavate-rs` repositories are archived; active work lives in
-  `omnizip/omnizip-rs` and `omnizip/omnizip`.
+- The RubyGems releases `cabriolet` 0.3.10 and `excavate` 1.1.10 remain installable, and `omnizip` supersedes them.
+- The PyPI packages `cabriolet` and `excavate-rs` are superseded by `omnizip`.
+- The unscoped `omnizip` npm package replaces the `@omnizip/*` package names.
+- The `cabriolet`, `excavate`, `cabriolet-rs` and `excavate-rs` GitHub repositories are archived, and active work continues in `omnizip/omnizip-rs` and `omnizip/omnizip`.
 
-Existing Gemfiles that still name `cabriolet` or `excavate` keep resolving.
-What changes is where the code lives and where new work lands.
+Existing Gemfiles that name `cabriolet` or `excavate` continue to resolve. The package names and repository locations change, and new work proceeds in the consolidated packages.
 
-## Get started
+## The packages are available through the following channels
 
-- Rust: `cargo add omnizip` — [/rust](/rust)
-- Ruby: `gem install omnizip` — [/ruby/omnizip](/ruby/omnizip)
-- Microsoft formats: [/ruby/formats](/ruby/formats) ·
-  [Microsoft formats in Omnizip](/blog/2026-01-15-cabriolet-availability)
-- Nested extraction: [/ruby/extraction](/ruby/extraction) ·
-  [Nested archive extraction with Omnizip::Extraction](/blog/2026-02-25-excavate-adoption)
-- The crate: [The omnizip crate](/blog/2026-08-23-omnizip-rs-announcement)
+- The Rust crate is installed with `cargo add omnizip` and documented at [/rust](/rust).
+- The Ruby gem is installed with `gem install omnizip` and documented at [/ruby/omnizip](/ruby/omnizip).
+- Archive formats are documented at [/ruby/formats](/ruby/formats) and in [Omnizip has added support for cabinet, compiled help, eBook and installer archive formats](/blog/2026-01-15-cabriolet-availability).
+- Nested archive extraction is documented at [/ruby/extraction](/ruby/extraction) and in [Omnizip has added recursive extraction for nested archives and installers](/blog/2026-02-25-excavate-adoption).
+- The Rust crate architecture is described in [The omnizip crate provides compression codecs and archive formats in Rust without unsafe code](/blog/2026-08-23-omnizip-rs-announcement).
