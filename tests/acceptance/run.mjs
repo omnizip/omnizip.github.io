@@ -158,6 +158,8 @@ const ROUTES = [
       'Installers contain archives that contain fonts',
       'CAB, CHM, HLP, LIT and friends belong in the same library',
       'Ship the same engine in the server, the CLI and the browser',
+      'Reproducible builds and CI',
+      'Extracting untrusted archives',
     ],
   },
   {
@@ -177,6 +179,49 @@ const ROUTES = [
       'Runtime guides',
       'Guides and references',
       'Install',
+    ],
+  },
+  {
+    path: '/security',
+    markers: [
+      'Memory-safe parsing and defensive extraction',
+      'Memory-safe core',
+      'Extraction defaults',
+      'Reporting a vulnerability',
+      'Current assurance status and roadmap',
+    ],
+  },
+  {
+    path: '/compatibility',
+    markers: [
+      'What each runtime exposes',
+      'Known boundaries',
+      'Legacy Microsoft formats',
+      'Recursive extraction',
+    ],
+  },
+  {
+    path: '/cli',
+    markers: [
+      'One binary, every format',
+      'Build from source',
+      'Core commands',
+    ],
+  },
+  {
+    path: '/changelog',
+    markers: [
+      'What changed recently',
+      '0.21.160 / Ruby 0.4.61',
+      '0.21.159 / Ruby 0.4.60',
+    ],
+  },
+  {
+    path: '/faq',
+    markers: [
+      'Questions teams ask before adopting Omnizip',
+      'What is Omnizip?',
+      'How do I report a security issue?',
     ],
   },
   {

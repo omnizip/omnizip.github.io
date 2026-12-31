@@ -71,6 +71,34 @@ const packed = compress(new TextEncoder().encode("hello"), "zstd", 3);
 const plain = decompress(packed, "zstd");`,
     lang: 'javascript',
   },
+  {
+    kicker: 'Reproducible builds and CI',
+    title: 'Build artifacts should not change when the runner changes',
+    body: 'Build farms, container image builders and release pipelines need archives that stay identical across operating systems, CPU architectures and language runtimes. Omnizip provides deterministic archive creation and a single implementation across all four runtimes so the archive hash is part of the build identity.',
+    points: [
+      'Deterministic writers normalize timestamps and ordering; SOURCE_DATE_EPOCH is honored in the engine.',
+      'The same input produces the same bytes in Rust, Ruby, Python and TypeScript.',
+      'No external 7z, tar or zip binary whose version can vary between build agents.',
+    ],
+    code: `# Create an archive whose bytes are stable across builders
+ozip c release.tar.zst artifacts/`,
+    lang: 'text',
+  },
+  {
+    kicker: 'Extracting untrusted archives',
+    title: 'Treat every archive as hostile input',
+    body: 'Mail gateways, upload scanners, package registries and CI systems parse files supplied by outsiders. Omnizip rejects traversal, absolute paths, unsafe links and excessive expansion before writing files, and recursive extraction bounds descent depth.',
+    points: [
+      'Memory-safe Rust core and decoder property/fuzz-smoke suites.',
+      'Per-entry and total size caps plus compression-ratio limits; callers can tighten policy.',
+      'No external extractor process to sandbox or patch separately.',
+    ],
+    code: `# Rust — extraction security boundary
+use omnizip::archive_core::security::SecurityPolicy;
+let policy = SecurityPolicy::default();
+// Pass policy to ArchiveReader::extract_to or extraction walkers`,
+    lang: 'rust',
+  },
 ]
 ---
 
