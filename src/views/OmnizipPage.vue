@@ -188,7 +188,7 @@ const features = [
   { title: 'Archive formats in one layer', description: 'Omnizip::Formats covers CAB, CHM, HLP, LIT, KWAJ, SZDD and OAB in both directions, plus InstallShield cabinet sets, beside ZIP, 7z, RAR, TAR, ISO, XAR, RPM, OLE and PAR2.' },
   { title: 'Recursive extraction', description: 'Omnizip::Extraction::Archive walks archives inside archives, with file-list and glob selection, SFX detection and pure-Ruby fallbacks.' },
   { title: 'Deterministic writers', description: 'Same input and level produce the same bytes across runs and machines, matching the Rust engine and the other bindings.' },
-  { title: 'Ractor-safe architecture', description: 'Registries, caches and configuration live on a per-Ractor Omnizip::Context; codecs and archives run in Ractors on both tiers. Call Omnizip.preload_for_ractor! first on Ruby 3.3.' },
+  { title: 'Ractor-safe architecture', description: 'Registries, caches and configuration live on a per-Ractor Omnizip::Context; codecs and archives run in Ractors on both tiers, and Ruby 4.1 platform gems are included. Call Omnizip.preload_for_ractor! first on Ruby 3.3.' },
   { title: 'Encryption, parity and repair', description: 'AES-256, 7zAES, ZIP and RAR encryption, PBKDF2, CRC and SHA checksums, PAR2 create/verify/repair, archive verification, format conversion and compression profiles.' },
 ]
 
