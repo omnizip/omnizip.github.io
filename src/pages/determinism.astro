@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import vectors from '../../public/data/determinism-vectors.json'
+
+const rows = vectors.filter((v) => !v.error)
+const grouped = new Map()
+for (const row of rows) {
+  const key = `${row.fixture} / ${row.codec}${row.level === null ? '' : ' L' + row.level}`
+  if (!grouped.has(key)) grouped.set(key, { fixture: row.fixture, codec: row.codec, level: row.level, output_len: row.output_len, sha256: row.sha256 })
+}
+const matrixRows = [...grouped.values()]
+---
+
+<BaseLayout
+  title="Determinism proof — Omnizip"
+  description="Cross-runtime determinism vectors: fixed inputs and SHA-256 hashes of compressed output for the omnizip engine across Rust, Ruby, Python and TypeScript."
+  path="/determinism"
+>
+  <div class="section-padding">
+    <div class="container-wide">
+      <header class="mb-10 max-w-3xl">
+        <span class="eyebrow">Proof · Same bytes everywhere</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
+          Cross-runtime determinism vectors
+        </h1>
+        <p class="text-lg text-light-muted dark:text-dark-muted">
+          Fixed inputs encoded with the same codec and level must produce the same
+          SHA-256 hash in every runtime and on every platform. The table below is generated
+          from <code class="font-mono">tests/determinism/runtime_vectors.json</code>; the CI
+          matrix workflow runs Rust, Ruby, Python and Node/WASM on Linux, macOS and Windows.
+        </p>
+      </header>
+
+      <div class="glass-card overflow-x-auto mb-8">
+        <table class="det-table w-full text-sm">
+          <thead>
+            <tr>
+              <th scope="col" class="text-left">Fixture</th>
+              <th scope="col" class="text-left">Codec</th>
+              <th scope="col" class="text-right">Level</th>
+              <th scope="col" class="text-right">Bytes</th>
+              <th scope="col" class="text-left">SHA-256 of compressed output</th>
+            </tr>
+          </thead>
+          <tbody>
+            {matrixRows.map((r) => (
+              <tr>
+                <td class="font-mono">{r.fixture}</td>
+                <td class="font-mono">{r.codec}</td>
+                <td class="text-right font-mono">{r.level ?? '—'}</td>
+                <td class="text-right font-mono">{r.output_len}</td>
+                <td class="font-mono text-xs break-all">{r.sha256}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="glass-card p-6 mb-8">
+        <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">How it is generated</h2>
+        <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+          <span class="font-mono">scripts/determinism_matrix.py</span> encodes each fixture with
+          the Rust CLI (<span class="font-mono">ozip</span>), the Python wheel, the Ruby gem
+          and the Node WASM package and compares output length and SHA-256 against the
+          recorded vectors. Local verification confirms Python and TypeScript/WASM agree on
+          every row; the CI matrix (ubuntu-latest, macos-latest, windows-latest) verifies all
+          four runtimes and uploads JSON artifacts. Frozen Rust determinism vectors also run
+          in the regular multi-platform CI matrix.
+        </p>
+        <p class="text-sm text-light-muted dark:text-dark-muted mt-3">
+          Raw data: <a href="/data/determinism-vectors.json" class="text-brand-primary hover:underline">download determinism-vectors.json</a>.
+          The benchmark methodology and scope are on the
+          <a href="/benchmarks" class="text-brand-primary hover:underline">benchmarks page</a>.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/features#determinism" class="btn-primary">Determinism contract</a>
+        <a href="/docs" class="btn-secondary">Documentation map</a>
+        <a href="/benchmarks" class="btn-secondary">Benchmarks</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+@reference "../assets/styles/main.css";
+.eyebrow { @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest text-accent-purple; }
+.det-table { border-collapse: collapse; }
+.det-table th { @apply px-4 py-3 text-xs font-mono font-semibold uppercase tracking-widest text-light-muted dark:text-dark-muted; border-bottom: 1px solid var(--color-light-border); }
+.det-table td { @apply px-4 py-3 leading-relaxed align-top; border-bottom: 1px solid rgba(128,128,128,0.18); }
+.det-table tbody tr:last-child td { border-bottom: 0; }
+:global(.dark) .det-table th { border-bottom-color: var(--color-dark-border); }
+.btn-primary, .btn-secondary { @apply inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-medium transition-colors; }
+.btn-primary { @apply bg-brand-primary text-white hover:bg-brand-dark; }
+.btn-secondary { @apply bg-light-surface dark:bg-dark-surface text-light-text dark:text-dark-text border border-light-border dark:border-dark-border hover:border-brand-primary; }
+</style>

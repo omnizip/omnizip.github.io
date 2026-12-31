@@ -25,6 +25,7 @@ const CANONICAL_PAGES = [
   '/migrate',
   '/docs',
   '/security',
+  '/determinism',
   '/compatibility',
   '/cli',
   '/changelog',
@@ -145,7 +146,7 @@ for (const { route, file, isBlog } of allPages) {
     check(`${label} article og:type`, meta(html, 'property', 'og:type') === 'article')
     check(`${label} article published_time`, !!meta(html, 'property', 'article:published_time'))
     check(`${label} BlogPosting JSON-LD`, !!ldMatch && /"@type":"BlogPosting"/.test(ldMatch[1]))
-  } else if (['/features', '/formats', '/extraction', '/use-cases', '/benchmarks', '/blog', '/rust', '/ruby', '/python', '/typescript', '/security', '/compatibility', '/cli', '/changelog', '/faq', '/demo'].includes(route)) {
+  } else if (['/features', '/formats', '/extraction', '/use-cases', '/benchmarks', '/blog', '/rust', '/ruby', '/python', '/typescript', '/security', '/determinism', '/compatibility', '/cli', '/changelog', '/faq', '/demo'].includes(route)) {
     check(`${label} aria-current page`, /aria-current="page"/.test(html))
   }
 }
