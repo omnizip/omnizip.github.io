@@ -6,7 +6,7 @@
 
       <div class="container-narrow relative z-10">
         <div class="text-center">
-          <span class="eyebrow">New &middot; The Rust family</span>
+          <span class="eyebrow">Rust runtime &middot; The engine</span>
           <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mt-4 mb-4 text-light-text dark:text-dark-text">
             <span class="font-mono">omnizip-rs</span>
           </h1>
@@ -21,7 +21,15 @@
             (<span class="font-mono text-base">omnizip::extraction</span>), plus the
             <span class="font-mono text-base">ozip</span> CLI and
             <span class="font-mono text-base">omnizip-ffi</span> cdylib &mdash; verified
-            byte-identical against the Ruby and the reference tools on every fixture, on every release.
+            byte-identical against the Ruby reference and the reference tools on every release.
+            This is the same crate that powers the Ruby gem, Python wheel and TypeScript package.
+          </p>
+          <p class="mt-3 text-sm text-light-muted dark:text-dark-muted">
+            <a href="/formats" class="text-brand-primary hover:underline">Format catalog &rarr;</a>
+            &middot;
+            <a href="/extraction" class="text-brand-primary hover:underline">Recursive extraction &rarr;</a>
+            &middot;
+            <a href="/features" class="text-brand-primary hover:underline">All features &rarr;</a>
           </p>
 
           <!-- Signature: the compression strip — hydrates as a RustStrip island
@@ -225,13 +233,14 @@
         <div class="text-center mb-10">
           <span class="eyebrow">Measured, not promised</span>
           <h2 class="text-3xl sm:text-4xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
-            Calgary: parity with the reference tools
+            Calgary: ratios at reference parity
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
             The 18-file Calgary corpus (3,251,493 bytes), concatenated into one stream and compressed
             with <span class="font-mono text-sm">omnizip-bench</span> against the reference CLIs on the
-            same machine, single thread, release build. Every case also asserts a byte-identical
-            double-encode and a clean round trip.
+            same machine, single thread, release build. Ratios are measured against reference CLIs;
+            archive-level speed against libarchive and peak-memory benchmarks are not yet published.
+            Every case also asserts a byte-identical double-encode and a clean round trip.
           </p>
           <p class="mt-4">
             <a href="/benchmarks" class="text-brand-primary font-medium hover:underline">
@@ -331,8 +340,8 @@ import config from '../config'
 
 const stats = [
   { value: '40', label: 'modules in one crate' },
-  { value: '0', label: 'unsafe blocks in the crate' },
-  { value: '100%', label: 'deterministic encodes' },
+  { value: '0', label: 'unsafe blocks in the engine' },
+  { value: '100%', label: 'byte-deterministic encoders' },
   { value: 'v0.21.160', label: 'live on crates.io' },
   { value: '565k+', label: 'crate downloads' },
   { value: 'MIT/Apache', label: 'dual licensed' },
@@ -410,7 +419,7 @@ const crateGroups = [
   {
     name: 'Extraction',
     crates: [
-      { name: 'extraction', description: 'Recursive recursive archive extraction over zip, tar, gzip, xz, cpio, rpm, xar, OLE, CAB and 7z.', formats: ['ZIP', '7z', 'TAR', 'CAB'] },
+      { name: 'extraction', description: 'Recursive archive extraction over zip, tar, gzip, xz, cpio, rpm, xar, OLE, CAB and 7z.', formats: ['ZIP', '7z', 'TAR', 'CAB'] },
     ],
   },
   {
@@ -447,8 +456,8 @@ const architecturePoints = [
 const guarantees = [
   {
     icon: '🛡️',
-    title: 'No unsafe in the codecs',
-    description: '#![forbid(unsafe_code)] is workspace-wide — not a lint to be silenced, a hard error. The one exception is the C ABI shim in omnizip-ffi, which keeps its own #![deny(unsafe_code)] and documents the SAFETY contract of every entry point.',
+    title: 'No unsafe in the engine crate',
+    description: '#![forbid(unsafe_code)] is set workspace-wide and the omnizip library crate has zero unsafe blocks. The documented exception is the C ABI shim in omnizip-ffi, where every raw-pointer block carries its safety contract.',
     code: '#![forbid(unsafe_code)]',
   },
   {
@@ -459,9 +468,9 @@ const guarantees = [
   },
   {
     icon: '🚫',
-    title: 'No native dependencies',
-    description: 'Not a binding layer over C libraries. Each crate compiles to pure Rust on stable with no build-time code generation — the same property that made the Ruby original portable everywhere.',
-    code: '[dependencies] # none',
+    title: 'No C compression dependencies',
+    description: 'Not a binding layer over liblzma, zlib, zstd, brotli or libmspack. Modules compile from pure Rust on stable, and a trimmed build pulls only the modules its features call.',
+    code: 'default-features = false',
   },
 ]
 

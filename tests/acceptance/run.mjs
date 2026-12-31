@@ -60,33 +60,42 @@ const ROUTES = [
   {
     path: '/',
     markers: [
-      'Pure Ruby & Rust',
-      'Zero native dependencies. Zero unsafe code.',
-      'Supporting more formats than libarchive, libmspack, 7-zip, and xz.',
+      'Same bytes everywhere.',
+      'One engine for every format and runtime.',
+      'Why Omnizip?',
+      'One engine, four runtimes',
+      'Every format in the normal layer',
+      'Proof, not promises',
     ],
   },
   {
-    path: '/ruby/omnizip',
+    path: '/features',
     markers: [
-      'Pure Ruby · The flagship',
-      'Comprehensive compression library for Ruby — pure Ruby at the core, with the',
-      'Archive Formats (Read & Write)',
+      'Built around one promise',
+      'same bytes everywhere.',
+      'The same implementation, not four ports',
+      'Recursive extraction is its own feature',
+      'What we do not claim',
+      'Speed against libarchive is not yet measured.',
     ],
   },
   {
-    path: '/ruby/formats',
+    path: '/formats',
     markers: [
-      'Ruby + Rust engine · Omnizip::Formats',
-      'Archive and help formats in Ruby, with every format reader running on a',
-      'Seven formats are complete read/write; InstallShield cabinet sets are read and extracted.',
+      'Cross-runtime formats',
+      'How the format layer works',
+      'The same format access in every runtime',
+      'Microsoft and legacy formats',
     ],
   },
   {
-    path: '/ruby/extraction',
+    path: '/extraction',
     markers: [
-      'Ruby + Rust engine · Omnizip::Extraction',
-      'Unified extraction for nested archives.',
+      'Cross-runtime extraction',
+      'Recursive extraction for archives inside archives.',
       'the same signature, all the way down',
+      'Bounded descent',
+      'One operation, four runtimes',
     ],
   },
   {
@@ -95,6 +104,35 @@ const ROUTES = [
       'Every codec. Every format.',
       'Pure Rust. Zero unsafe.',
       'round trip: ok',
+      'No unsafe in the engine crate',
+      'Format catalog',
+    ],
+  },
+  {
+    path: '/ruby',
+    markers: [
+      'Ruby runtime',
+      'The Ruby binding to the same deterministic Rust engine behind Rust, Python and',
+      'Pure-Ruby fallback everywhere',
+      'Ractor-safe architecture',
+    ],
+  },
+  {
+    path: '/python',
+    markers: [
+      'Python runtime',
+      'The Python binding to the same deterministic Rust engine behind Rust, Ruby and',
+      'Precompiled abi3 wheels',
+      'One package, full engine',
+    ],
+  },
+  {
+    path: '/typescript',
+    markers: [
+      'TypeScript runtime',
+      'The same deterministic Rust engine compiled to WebAssembly.',
+      'One entry point, full engine',
+      'extraction.extractRecursive',
     ],
   },
   {
@@ -104,13 +142,16 @@ const ROUTES = [
       'reference tools',
       'All codecs vs the competition',
       'Audio: FLAC vs libFLAC',
+      'Scope and what is not yet measured',
+      'No claim in this release says Omnizip beats libarchive on speed or memory.',
     ],
   },
   {
     path: '/blog',
     markers: [
       'compression workshop',
-      'Announcements, benchmark write-ups, and format deep-dives from the team',
+      'Announcements, benchmark write-ups and format deep-dives from the team',
+      'building one deterministic engine in Rust and its Ruby, Python and TypeScript bindings',
     ],
   },
   // The blog posts — title + body strings from src/content/blog/*.md
@@ -217,11 +258,14 @@ const ROUTES = [
 // that replaced it, and the old URL must keep serving a redirect to that section
 // (checked with its fragment below, so a stale anchor fails the suite).
 const REDIRECTS = [
-  { from: '/omnizip', to: '/ruby/omnizip' },
-  { from: '/cabriolet', to: '/ruby/formats' },
-  { from: '/excavate', to: '/ruby/extraction' },
-  { from: '/ruby/cabriolet', to: '/ruby/formats' },
-  { from: '/ruby/excavate', to: '/ruby/extraction' },
+  { from: '/omnizip', to: '/ruby' },
+  { from: '/ruby/omnizip', to: '/ruby' },
+  { from: '/ruby/formats', to: '/formats' },
+  { from: '/ruby/extraction', to: '/extraction' },
+  { from: '/cabriolet', to: '/formats' },
+  { from: '/excavate', to: '/extraction' },
+  { from: '/ruby/cabriolet', to: '/formats' },
+  { from: '/ruby/excavate', to: '/extraction' },
   {
     from: '/blog/2026-12-12-rust-accelerated-gems',
     to: '/blog/2026-12-20-one-omnizip#the-rust-engine-is-shipped-precompiled-inside-each-package',

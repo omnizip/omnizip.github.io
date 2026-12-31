@@ -121,5 +121,5 @@ Digital preservation teams use the readers and validators when migrating legacy 
 
 ## The product and source links are listed below
 
-- The Ruby product page is [Omnizip::Formats](/ruby/formats).
+- The Ruby product page is [Omnizip::Formats](/formats).
 - The Rust and Ruby source repositories are [github.com/omnizip/omnizip-rs](https://github.com/omnizip/omnizip-rs) and [github.com/omnizip/omnizip](https://github.com/omnizip/omnizip).

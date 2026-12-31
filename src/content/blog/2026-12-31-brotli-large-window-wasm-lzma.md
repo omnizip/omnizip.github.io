@@ -91,7 +91,7 @@ Release 0.21.159 removes the vendor-named format grouping. CAB, CHM, HLP, LIT, K
 
 ## Release 0.21.160 uses the extraction namespace everywhere
 
-Release 0.21.160 renames the recursive extraction feature from `nested` to `extraction` in every runtime. The Rust crate exposes `omnizip::extraction` with the `extraction` Cargo feature, the Python package exposes `omnizip.extraction`, and the TypeScript package exposes the `extraction` object with `extract` and `extractRecursive`. The Ruby gem renames its native extension to `extraction_native`, its executable to `omnizip-extraction`, and its environment variables to `OMNIZIP_EXTRACTION_PURE_RUBY` and `OMNIZIP_EXTRACTION_NATIVE`, matching the `Omnizip::Extraction` namespace and the `/ruby/extraction` documentation page. The feature remains separate from the format layer.
+Release 0.21.160 renames the recursive extraction feature from `nested` to `extraction` in every runtime. The Rust crate exposes `omnizip::extraction` with the `extraction` Cargo feature, the Python package exposes `omnizip.extraction`, and the TypeScript package exposes the `extraction` object with `extract` and `extractRecursive`. The Ruby gem renames its native extension to `extraction_native`, its executable to `omnizip-extraction`, and its environment variables to `OMNIZIP_EXTRACTION_PURE_RUBY` and `OMNIZIP_EXTRACTION_NATIVE`, matching the `Omnizip::Extraction` namespace and the `/extraction` documentation page. The feature remains separate from the format layer.
 
 ## The releases are available through the following channels
 

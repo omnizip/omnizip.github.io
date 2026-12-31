@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import FormatsPage from '../views/FormatsPage.vue'
+import CodeBlock from '../components/molecules/CodeBlock.vue'
+
+const rustCode = `# Cargo.toml — enable only the format modules you need
+# omnizip = { version = "0.21", default-features = false, features = ["cab", "zip"] }
+
+use omnizip::cab::Cabinet;
+
+let cab = Cabinet::parse(std::fs::read("example.cab")?)?;
+for (index, data) in cab.extract_all()? {
+    println!("entry {index}: {} bytes", data.len());
+}`
+
+const rubyCode = `# gem install omnizip
+require "omnizip"
+
+# CAB archives (Omnizip::Formats)
+decompressor = Omnizip::Formats::CAB::Decompressor.new
+cabinet = decompressor.open("example.cab")
+cabinet.files.each { |file| puts file.filename }
+decompressor.extract_all(cabinet, "output/")
+
+# Create a CAB
+compressor = Omnizip::Formats::CAB::Compressor.new
+compressor.add_file("README.txt")
+compressor.generate("output.cab", compression: :mszip)`
+
+const pythonCode = `# pip install omnizip
+import omnizip
+
+# Detection and legacy format classes
+assert omnizip.detect(cab_bytes) == "cab"
+cab = omnizip.Cabinet.parse(cab_bytes)
+for name, size, folder in cab.files():
+    print(name, size, folder)
+
+# Archive containers
+blob = omnizip.create_bytes({"readme.txt": b"hello\\n"}, "zip")
+archive = omnizip.Archive.from_bytes(blob)
+print(archive.names())`
+
+const tsCode = `// npm install omnizip
+import { initSync, Cabinet, create_archive, detect_format } from "omnizip";
+import { readFileSync } from "node:fs";
+
+initSync({
+  module: readFileSync("node_modules/omnizip/omnizip_wasm_bg.wasm"),
+});
+
+const cabBytes = readFileSync("example.cab");
+assert(detect_format(cabBytes) === "cab");
+const cab = new Cabinet(cabBytes);
+for (const file of cab.files()) console.log(file.name, file.size);
+
+const zip = create_archive({ "readme.txt": new Uint8Array([104, 105]) }, "zip");`
+---
+
+<BaseLayout
+  title="Formats — Omnizip"
+  description="Codecs, archive containers and legacy Microsoft formats in one cross-runtime layer: Rust, Ruby, Python and TypeScript access the same omnizip engine."
+  path="/formats"
+>
+  <FormatsPage>
+    <CodeBlock client:visible slot="rust-code" language="rust">{rustCode}</CodeBlock>
+    <CodeBlock client:visible slot="ruby-code" language="ruby">{rubyCode}</CodeBlock>
+    <CodeBlock client:visible slot="python-code" language="python">{pythonCode}</CodeBlock>
+    <CodeBlock client:visible slot="ts-code" language="javascript">{tsCode}</CodeBlock>
+  </FormatsPage>
+</BaseLayout>

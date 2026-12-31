@@ -5,15 +5,23 @@ export const config = {
 
   // Documentation URLs
   docs: {
-    omnizip: 'https://www.omnizip.org/ruby/omnizip',
-    rust: 'https://github.com/omnizip/omnizip-rs',
-    python: 'https://github.com/omnizip/omnizip-py#readme',
-    ts: 'https://github.com/omnizip/omnizip-ts#readme',
+    omnizip: '/ruby',
+    rust: '/rust',
+    python: '/python',
+    ts: '/typescript',
   },
 
   // Internal site routes
   routes: {
+    features: '/features',
+    formats: '/formats',
+    extraction: '/extraction',
+    benchmarks: '/benchmarks',
     rust: '/rust',
+    ruby: '/ruby',
+    python: '/python',
+    typescript: '/typescript',
+    blog: '/blog',
     blogOmnizipRs: '/blog/2026-08-23-omnizip-rs-announcement',
   },
 
@@ -53,9 +61,26 @@ export const config = {
 
   // Site metadata
   site: {
-    title: 'Omnizip',
-    description: 'Pure Ruby and pure Rust compression libraries with zero native dependencies. Supports 7z, ZIP, RAR, TAR, ISO, XZ, GZIP, BZIP2, ZSTD, Brotli and more.',
-    keywords: ['ruby', 'rust', 'compression', 'archive', '7z', 'zip', 'rar', 'tar', 'gzip', 'bzip2', 'lzma', 'zstd', 'brotli', 'pure ruby', 'pure rust'],
+    title: 'Omnizip — One deterministic compression engine for every runtime',
+    description:
+      'One pure-Rust compression and archive engine behind Rust, Ruby, Python and TypeScript. Codecs, archive containers, legacy formats and recursive extraction with deterministic output and no external tools.',
+    keywords: [
+      'omnizip',
+      'compression',
+      'archive',
+      'rust',
+      'ruby',
+      'python',
+      'typescript',
+      'deterministic compression',
+      '7z',
+      'zip',
+      'rar',
+      'tar',
+      'cab',
+      'chm',
+      'extraction',
+    ],
   },
 }
 

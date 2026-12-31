@@ -2,7 +2,7 @@
   <header class="header" :class="{ 'header-scrolled': isScrolled }">
     <nav class="container-wide flex items-center justify-between h-16 sm:h-20">
       <!-- Logo -->
-      <a href="/" class="flex items-center gap-2 group">
+      <a href="/" class="flex items-center gap-2 group" aria-label="Omnizip home">
         <div class="w-24 sm:w-32">
           <Logo class="w-full h-auto" />
         </div>
@@ -10,14 +10,22 @@
 
       <!-- Desktop Navigation -->
       <div class="hidden lg:flex items-center gap-1">
-        <a href="/" class="nav-link" :class="{ 'active': isActiveRoute('/') }">
-          Home
+        <a href="/features" class="nav-link" :class="{ active: isActiveRoute('/features') }">
+          Features
+        </a>
+        <a href="/formats" class="nav-link" :class="{ active: isActiveRoute('/formats') }">
+          Formats
+        </a>
+        <a href="/extraction" class="nav-link" :class="{ active: isActiveRoute('/extraction') }">
+          Extraction
         </a>
 
-        <NavDropdown label="Ruby" :items="rubyItems" :active="rubyActive" />
-        <NavDropdown label="Rust" :items="rustItems" :active="rustActive" />
+        <NavDropdown label="Runtimes" :items="runtimeItems" :active="runtimeActive" />
 
-        <a href="/blog" class="nav-link" :class="{ 'active': isActiveRoute('/blog') }">
+        <a href="/benchmarks" class="nav-link" :class="{ active: isActiveRoute('/benchmarks') }">
+          Benchmarks
+        </a>
+        <a href="/blog" class="nav-link" :class="{ active: isActiveRoute('/blog') }">
           Blog
         </a>
 
@@ -30,7 +38,7 @@
           class="nav-link"
         >
           <span class="flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
             </svg>
             GitHub
@@ -63,23 +71,24 @@
     <transition name="slide">
       <div v-if="isMobileMenuOpen" class="lg:hidden border-t border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg">
         <div class="container-wide py-4 flex flex-col gap-1">
-          <a href="/" class="nav-link" :class="{ 'active': isActiveRoute('/') }" @click="closeMobileMenu">
-            Home
+          <a href="/features" class="nav-link" :class="{ active: isActiveRoute('/features') }" @click="closeMobileMenu">
+            Features
           </a>
-          <a href="/blog" class="nav-link" :class="{ 'active': isActiveRoute('/blog') }" @click="closeMobileMenu">
+          <a href="/formats" class="nav-link" :class="{ active: isActiveRoute('/formats') }" @click="closeMobileMenu">
+            Formats
+          </a>
+          <a href="/extraction" class="nav-link" :class="{ active: isActiveRoute('/extraction') }" @click="closeMobileMenu">
+            Extraction
+          </a>
+          <a href="/benchmarks" class="nav-link" :class="{ active: isActiveRoute('/benchmarks') }" @click="closeMobileMenu">
+            Benchmarks
+          </a>
+          <a href="/blog" class="nav-link" :class="{ active: isActiveRoute('/blog') }" @click="closeMobileMenu">
             Blog
           </a>
 
-          <div class="mobile-group-label">Ruby</div>
-          <template v-for="item in rubyItems" :key="'m-ruby-' + item.label">
-            <div v-if="item.divider" class="nav-divider !h-px !w-auto my-1" />
-            <a v-else :href="item.href" :target="item.external ? '_blank' : undefined" :rel="item.external ? 'noopener' : undefined" class="nav-link" @click="closeMobileMenu">
-              {{ item.label }}<span v-if="item.external" class="text-[10px] opacity-60 ml-1">↗</span>
-            </a>
-          </template>
-
-          <div class="mobile-group-label">Rust</div>
-          <template v-for="item in rustItems" :key="'m-rust-' + item.label">
+          <div class="mobile-group-label">Runtimes</div>
+          <template v-for="item in runtimeItems" :key="'m-runtime-' + item.label">
             <div v-if="item.divider" class="nav-divider !h-px !w-auto my-1" />
             <a v-else :href="item.href" :target="item.external ? '_blank' : undefined" :rel="item.external ? 'noopener' : undefined" class="nav-link" @click="closeMobileMenu">
               {{ item.label }}<span v-if="item.external" class="text-[10px] opacity-60 ml-1">↗</span>
@@ -118,21 +127,15 @@ const { initTheme } = useTheme()
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 
-const rubyItems = [
-  { label: 'Omnizip', href: '/ruby/omnizip', hint: 'The complete Ruby library' },
-  { label: 'Archive formats', href: '/ruby/formats', hint: 'Omnizip::Formats' },
-  { label: 'Extraction', href: '/ruby/extraction', hint: 'Omnizip::Extraction' },
+const runtimeItems = [
+  { label: 'Rust', href: '/rust', hint: 'Core crate, ozip CLI and FFI' },
+  { label: 'Ruby', href: '/ruby', hint: 'Platform gems with pure-Ruby fallback' },
+  { label: 'Python', href: '/python', hint: 'abi3 wheels, no compiler' },
+  { label: 'TypeScript', href: '/typescript', hint: 'WebAssembly for browser and Node' },
   { divider: true },
-  { label: 'Omnizip Docs', href: config.docs.omnizip, external: true },
-]
-
-const rustItems = [
-  { label: 'omnizip-rs', href: '/rust', hint: '40 modules in one Rust crate' },
-  { label: 'Benchmarks', href: '/benchmarks', hint: 'Every codec vs the reference tools' },
-  { divider: true },
+  { label: 'Benchmarks', href: '/benchmarks', hint: 'Measured ratios and directional speed' },
   { label: 'Crate on crates.io', href: config.crates.omnizip, external: true },
   { label: 'API docs on docs.rs', href: config.docsrs.omnizip, external: true },
-  { label: 'GitHub', href: config.github.rust, external: true },
 ]
 
 const isActiveRoute = (path) => {
@@ -142,11 +145,8 @@ const isActiveRoute = (path) => {
   return props.currentPath === path
 }
 
-const rubyActive = computed(() =>
-  ['/ruby/omnizip', '/ruby/formats', '/ruby/extraction'].some((p) => props.currentPath.startsWith(p))
-)
-const rustActive = computed(() =>
-  ['/rust', '/benchmarks'].includes(props.currentPath)
+const runtimeActive = computed(() =>
+  ['/rust', '/ruby', '/python', '/typescript'].includes(props.currentPath)
 )
 
 const closeMobileMenu = () => {

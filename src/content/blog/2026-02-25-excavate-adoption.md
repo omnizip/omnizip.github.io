@@ -91,5 +91,5 @@ Two boundaries apply to untrusted input. Recursive descent is capped, so a compo
 
 ## The product and source links are listed below
 
-- The Ruby product page is [Omnizip::Extraction](/ruby/extraction).
+- The Ruby product page is [Omnizip::Extraction](/extraction).
 - The Rust and Ruby source repositories are [github.com/omnizip/omnizip-rs](https://github.com/omnizip/omnizip-rs) and [github.com/omnizip/omnizip](https://github.com/omnizip/omnizip).
