@@ -65,7 +65,7 @@ end
 cab = Omnizip::Formats::CAB::Decompressor.new.open('example.cab')
 cab.files.each { |file| puts file.filename }
 
-# Nested extraction (Omnizip::Extraction)
+# Extraction (Omnizip::Extraction)
 Omnizip::Extraction::Archive.new('installer.msi')
   .extract(recursive_packages: true)`,
 
@@ -87,7 +87,7 @@ assert_eq!(compressed, codec.compress(data, CompressionLevel::new(9))?);`,
 pip install omnizip
 
 import omnizip
-from omnizip import nested
+from omnizip import extraction
 
 # Codecs and archives
 blob = omnizip.compress(b'hello', 'zstd')
@@ -97,8 +97,8 @@ assert omnizip.decompress(blob, 'zstd') == b'hello'
 assert omnizip.detect(open('example.cab', 'rb').read()) == 'cab'
 cab = omnizip.Cabinet.parse(open('example.cab', 'rb').read())
 
-# Nested extraction
-files = nested.extract(open('hello.zip', 'rb').read(), 'hello.zip')`,
+# Extraction
+files = extraction.extract(open('hello.zip', 'rb').read(), 'hello.zip')`,
 
   typescript: `// npm install omnizip
 import { readFileSync } from "node:fs";
@@ -108,7 +108,7 @@ import {
   decompress,
   detect_format,
   Cabinet,
-  nested,
+  extraction,
 } from "omnizip";
 
 initSync({
@@ -118,7 +118,7 @@ initSync({
 const packed = compress(data, "zstd", 9);
 const format = detect_format(cabBytes); // "cab"
 const cab = new Cabinet(cabBytes);
-const files = nested.extract(zipBytes, "hello.zip");`,
+const files = extraction.extract(zipBytes, "hello.zip");`,
 }
 
 const currentTab = computed(() => {

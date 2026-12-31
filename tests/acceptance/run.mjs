@@ -207,7 +207,7 @@ const ROUTES = [
       'Zstandard compression is faster and matches reference ratios',
       'The release line also fixes a Brotli large-window block-switch defect',
       '+0.32%',
-      '0.21.159',
+      '0.21.160',
     ],
   },
 ]

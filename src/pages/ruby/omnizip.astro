@@ -52,7 +52,7 @@ entries = Omnizip.list_archive('archive.zip')
 cab = Omnizip::Formats::CAB::Decompressor.new.open('setup.cab')
 cab.files.each { |file| puts file.filename }
 
-# === Nested Extraction (Omnizip::Extraction) ===
+# === Extraction (Omnizip::Extraction) ===
 Omnizip::Extraction::Archive.new('installer.msi')
   .extract(recursive_packages: true)
 

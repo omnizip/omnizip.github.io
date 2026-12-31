@@ -11,7 +11,7 @@
           <p class="text-lg text-light-muted dark:text-dark-muted">
             Comprehensive compression library for Ruby — pure Ruby at the core, with the
             Rust engine (omnizip-rs) accelerating codecs, whole-archive reads, archive
-            formats (Omnizip::Formats), nested extraction (Omnizip::Extraction) and
+            formats (Omnizip::Formats), extraction (Omnizip::Extraction) and
             format-reader extraction through the same API. Supports more formats than
             libarchive, libmspack, 7-zip, and xz combined.
           </p>
@@ -182,7 +182,7 @@ const features = [
   { title: 'Prebuilt Rust Engine', description: 'Platform gems ship the omnizip-rs cdylib — codecs, whole-archive reads, format-reader extraction and MSI install paths run on Rust with zero compilation; prebuilt for Ruby 3.2–4.1. OMNIZIP_NO_RUST=1 forces pure Ruby' },
   { title: 'Rust Archive Tier', description: 'Format-reader extraction — ZIP, 7z, TAR, cpio, ISO, XAR, RAR — routes through the cdylib archive tier (ozip_arch_read_entry), with the pure-Ruby readers as the fallback' },
   { title: 'Archive Formats', description: 'Omnizip::Formats — archive formats including CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield, complete read/write, with every reader on the in-gem Rust engine' },
-  { title: 'Nested Extraction', description: 'Omnizip::Extraction::Archive walks nested archives (ZIP, 7z, TAR, GZIP, XZ, CAB, RPM, CPIO) recursively — a native engine pass with the pure-Ruby extractors as the fallback' },
+  { title: 'Extraction', description: 'Omnizip::Extraction::Archive walks nested archives (ZIP, 7z, TAR, GZIP, XZ, CAB, RPM, CPIO) recursively — a native engine pass with the pure-Ruby extractors as the fallback' },
   { title: '7-Zip Format', description: 'Full read/write with solid compression, multi-volume' },
   { title: 'XZ Format', description: 'Complete LZMA2 support with XZ Utils compatibility' },
   { title: 'RAR Support', description: 'RAR4 read all/write some, RAR5 full read/write' },

@@ -1,7 +1,7 @@
 ---
 title: "The omnizip crate provides compression codecs and archive formats in Rust without unsafe code"
 date: 2026-08-23
-excerpt: "The omnizip crate is a single pure-Rust library with 40 feature-gated modules that cover codecs, archive formats and recursive nested extraction. The crate enforces #![forbid(unsafe_code)] across the workspace, contains no C libraries, produces deterministic output for identical input and parameters, and keeps a pure-Ruby reference implementation byte-identical in continuous integration. The crate is published on crates.io at version 0.21.159, and its command-line companion ozip exposes the same formats and codecs."
+excerpt: "The omnizip crate is a single pure-Rust library with 40 feature-gated modules that cover codecs, archive formats and recursive extraction. The crate enforces #![forbid(unsafe_code)] across the workspace, contains no C libraries, produces deterministic output for identical input and parameters, and keeps a pure-Ruby reference implementation byte-identical in continuous integration. The crate is published on crates.io at version 0.21.160, and its command-line companion ozip exposes the same formats and codecs."
 stats:
   - value: "33"
     label: "The omnizip crate contains 40 feature-gated modules."
@@ -9,13 +9,13 @@ stats:
     label: "The workspace contains no unsafe code blocks."
   - value: "100%"
     label: "Codec encodes are deterministic for the same input and parameters."
-  - value: "0.21.159"
-    label: "The current omnizip crate release is 0.21.159."
+  - value: "0.21.160"
+    label: "The current omnizip crate release is 0.21.160."
 ---
 
 ## Rust applications need compression libraries that do not wrap external C toolchains
 
-Rust applications that handle archives and compression frequently combine several crates, shell out to command-line tools such as `xz`, `zstd` and `7zz`, or bind C libraries. Each additional dependency adds build requirements, platform constraints and a separate release cadence. Omnizip addresses that problem by providing one crate, `omnizip`, whose modules implement codecs, archive formats and nested extraction in pure Rust. This article describes the crate surface and verification model of release 0.21.159.
+Rust applications that handle archives and compression frequently combine several crates, shell out to command-line tools such as `xz`, `zstd` and `7zz`, or bind C libraries. Each additional dependency adds build requirements, platform constraints and a separate release cadence. Omnizip addresses that problem by providing one crate, `omnizip`, whose modules implement codecs, archive formats and extraction in pure Rust. This article describes the crate surface and verification model of release 0.21.160.
 
 ## The omnizip crate contains 40 feature-gated modules
 
@@ -23,7 +23,7 @@ Rust applications that handle archives and compression frequently combine severa
 
 - The codecs are `lzma` for LZMA, LZMA2, XZ and lzip; `zstd` for Zstandard; `brotli`; `deflate`; `deflate64`; `libdeflate`; `bzip2`; `lz4`; `snappy`; `ppmd` for PPMd7 and PPMd8; `zpaq`; `glza`; `fsst`; `ricepp`; `flac`; and `blosc`.
 - The archive containers are `zip` with ZIP64, `tar`, `sevenzip`, `rar`, `iso`, `xar`, `cpio`, `rpm`, `par2`, `ole` and `archive_core`.
-- The archive format modules are `cab`, `chm`, `hlp`, `lit`, `kwaj`, `szdd`, `oab` and `installshield`, each a top-level module beside `zip`, `tar` and the other containers; `nested` provides the separate recursive extraction feature.
+- The archive format modules are `cab`, `chm`, `hlp`, `lit`, `kwaj`, `szdd`, `oab` and `installshield`, each a top-level module beside `zip`, `tar` and the other containers; `extraction` provides the separate recursive extraction feature.
 - The infrastructure modules are `codecs`, which provides the shared `Codec` trait and registry; `filters`, which provides branch/call/jump (BCJ) and delta filters; `checksum`; and `crypto`.
 
 The default feature set is `all`, and a trimmed build requests only the needed modules.

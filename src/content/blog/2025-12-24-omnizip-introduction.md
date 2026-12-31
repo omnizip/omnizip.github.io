@@ -1,7 +1,7 @@
 ---
 title: "Omnizip has introduced one compression engine for every supported runtime"
 date: 2025-12-24
-excerpt: "Omnizip provides Rust, Ruby, Python and TypeScript with one shared compression engine that consists of a pure-Ruby reference implementation and a pure-Rust engine with no unsafe code. One crate, one Ruby gem, one Python wheel and one npm package expose archive formats, codec algorithms and nested extraction through matching APIs. The engine enforces deterministic output, compiles without C libraries and is compared with the reference command-line tools on a shared benchmark corpus."
+excerpt: "Omnizip provides Rust, Ruby, Python and TypeScript with one shared compression engine that consists of a pure-Ruby reference implementation and a pure-Rust engine with no unsafe code. One crate, one Ruby gem, one Python wheel and one npm package expose archive formats, codec algorithms and extraction through matching APIs. The engine enforces deterministic output, compiles without C libraries and is compared with the reference command-line tools on a shared benchmark corpus."
 stats:
   - value: "4"
     label: "The engine supports four runtimes: Rust, Ruby, Python and TypeScript."
@@ -25,11 +25,11 @@ The Ruby implementation is the algorithmic reference. It runs on Matz's Ruby Int
 
 Installing one package for a runtime provides both implementations. The Rust path runs first when its extension is available, and the pure-language implementation takes over when no precompiled binary matches. The same operation returns the same bytes on either path.
 
-## The engine covers archive formats, codecs, filters and nested extraction
+## The engine covers archive formats, codecs, filters and extraction
 
 The archive layer reads and writes ZIP and ZIP64, 7z with solid archives and 7zAES, TAR with POSIX and pax records, cpio, ISO 9660 with Rock Ridge and Joliet, XAR, RPM, RAR5 with Advanced Encryption Standard (AES) 256-bit encryption and multi-volume support, PAR2 verification and repair, Object Linking and Embedding (OLE) compound documents and Microsoft Installer (MSI) packages. RAR4 is read-only.
 
-The codec layer implements LZMA, LZMA2, XZ, lzip, Zstandard (Zstd), Brotli at qualities 0 through 11, bzip2, PPMd7, PPMd8, DEFLATE in zlib, gzip and raw forms, libdeflate, Deflate64, LZ4, LZ4HC, Snappy, ZPAQ, GLZA, FSST, FLAC, rice++, and BLOSC2. The filter layer implements the BCJ family for x86, ARM, ARM64, PowerPC, SPARC and IA-64 executable code, BCJ2 and the delta filters. The archive format modules cover ZIP, TAR, 7z, RAR, ISO, XAR, CPIO, RPM, OLE and PAR2 beside CAB, CHM, HLP, LIT, SZDD, KWAJ, OAB and InstallShield, and the separate nested extraction module expands archives contained inside other archives recursively. CRC-32 and CRC-64 checksums, PAR2 parity sets, and pure-Rust AES, SHA-2, HMAC, PBKDF2 and BLAKE2sp support the formats that require integrity or encryption.
+The codec layer implements LZMA, LZMA2, XZ, lzip, Zstandard (Zstd), Brotli at qualities 0 through 11, bzip2, PPMd7, PPMd8, DEFLATE in zlib, gzip and raw forms, libdeflate, Deflate64, LZ4, LZ4HC, Snappy, ZPAQ, GLZA, FSST, FLAC, rice++, and BLOSC2. The filter layer implements the BCJ family for x86, ARM, ARM64, PowerPC, SPARC and IA-64 executable code, BCJ2 and the delta filters. The archive format modules cover ZIP, TAR, 7z, RAR, ISO, XAR, CPIO, RPM, OLE and PAR2 beside CAB, CHM, HLP, LIT, SZDD, KWAJ, OAB and InstallShield, and the separate extraction module expands archives contained inside other archives recursively. CRC-32 and CRC-64 checksums, PAR2 parity sets, and pure-Rust AES, SHA-2, HMAC, PBKDF2 and BLAKE2sp support the formats that require integrity or encryption.
 
 ## One package per runtime provides the engine across Rust, Ruby, Python and TypeScript
 

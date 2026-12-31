@@ -1,21 +1,21 @@
 ---
 title: "Omnizip has added large-window Brotli encoding and WebAssembly (wasm32) support, and has accelerated Zstandard, LZ4 and libdeflate compression"
 date: 2026-12-31
-excerpt: "Omnizip 0.21.154 through 0.21.159 has added large-window Brotli encoding for inputs that require window sizes above 16 MiB, WebAssembly (wasm32) support for codec paths, an opt-in fast LZMA warm-start mode, and faster Zstandard (Zstd), LZ4, LZ4HC and libdeflate compression. Measured output on the 3,251,493-byte Calgary corpus and on 100 MB of enwik8 is reported against Zstandard 1.6.0, libdeflate-gzip 1.25, lz4 1.11.1, xz 5.8.4 and brotli 1.2.1. The release line has also improved LZMA level 9 compression, corrected a block-type switch defect in large-window quality-11 Brotli streams, and flattened the archive format API so every format is a normal top-level module and recursive extraction remains a separate feature."
+excerpt: "Omnizip 0.21.154 through 0.21.160 has added large-window Brotli encoding for inputs that require window sizes above 16 MiB, WebAssembly (wasm32) support for codec paths, an opt-in fast LZMA warm-start mode, and faster Zstandard (Zstd), LZ4, LZ4HC and libdeflate compression. Measured output on the 3,251,493-byte Calgary corpus and on 100 MB of enwik8 is reported against Zstandard 1.6.0, libdeflate-gzip 1.25, lz4 1.11.1, xz 5.8.4 and brotli 1.2.1. The release line has also improved LZMA level 9 compression, corrected a block-type switch defect in large-window quality-11 Brotli streams, and flattened the archive format API so every format is a normal top-level module and recursive extraction remains a separate feature."
 stats:
-  - value: "0.21.154–0.21.159"
-    label: "The release line spans omnizip 0.21.154 through 0.21.159."
+  - value: "0.21.154–0.21.160"
+    label: "The release line spans omnizip 0.21.154 through 0.21.160."
   - value: "+0.32%"
     label: "Brotli quality 11 at window 26 produces 24,952,312 bytes on 100 MB of enwik8, 0.32% above the 24,873,772 bytes produced by brotli 1.2.1."
   - value: "1.08×"
     label: "The fast LZMA warm-start mode uses 1.08 times the instruction count of a cold encode on an 8 MiB max-ratio input."
-  - value: "0.4.60"
-    label: "The Ruby gem release 0.4.60 carries the 0.21.159 engine, and PyPI and npm are at 0.21.159."
+  - value: "0.4.61"
+    label: "The Ruby gem release 0.4.61 carries the 0.21.160 engine, and PyPI and npm are at 0.21.160."
 ---
 
 ## Large inputs, browser targets and reference-level efficiency define the requirements
 
-Workloads that compress solid groups above 16 MiB with Brotli require window sizes that exceed the standard 24-bit limit; applications compiled for WebAssembly (wasm32) require codec paths that do not call a native wall clock; and production systems that compare encoders with the reference command-line tools expect competitive speed without a loss of ratio. Omnizip 0.21.154 through 0.21.159 adds large-window Brotli encoding, removes the wall-clock dependency from wasm32 codec paths, adds an opt-in fast LZMA warm-start mode, and accelerates Zstandard (Zstd), LZ4, LZ4HC, libdeflate and LZMA while recording the measured results against the reference implementations.
+Workloads that compress solid groups above 16 MiB with Brotli require window sizes that exceed the standard 24-bit limit; applications compiled for WebAssembly (wasm32) require codec paths that do not call a native wall clock; and production systems that compare encoders with the reference command-line tools expect competitive speed without a loss of ratio. Omnizip 0.21.154 through 0.21.160 adds large-window Brotli encoding, removes the wall-clock dependency from wasm32 codec paths, adds an opt-in fast LZMA warm-start mode, and accelerates Zstandard (Zstd), LZ4, LZ4HC, libdeflate and LZMA while recording the measured results against the reference implementations.
 
 ## Large-window Brotli encoding supports window sizes from WBITS 25 to 30
 
@@ -87,15 +87,19 @@ Release 0.21.156 also corrects a Brotli quality 10 and 11 continuation defect, w
 
 ## Release 0.21.159 flattens the archive format modules and keeps extraction separate
 
-Release 0.21.159 removes the vendor-named format grouping. CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield are now top-level `omnizip::cab`, `omnizip::chm`, `omnizip::hlp`, `omnizip::lit`, `omnizip::kwaj`, `omnizip::szdd`, `omnizip::oab` and `omnizip::installshield` modules, each with its own Cargo feature beside `zip`, `tar`, `sevenzip`, `rar`, `iso`, `xar`, `cpio`, `rpm` and `ole`. Shared format detection, validation, streaming and error types live in `omnizip::format_support`, and format detection uses the unified `FormatKind` returned by `detect_format`. The Python package exposes the format classes at the top level of `omnizip`, the TypeScript package uses the same flat classes and `detect_format`, and the Ruby gem names its native extension `formats_native`, its executable `omnizip-formats` and its environment variables `OMNIZIP_FORMATS_PURE_RUBY` and `OMNIZIP_FORMATS_NATIVE`. Recursive nested archive extraction remains the separate `nested` feature in Rust, `omnizip.nested` in Python, the `nested` object in TypeScript and `Omnizip::Extraction` in Ruby.
+Release 0.21.159 removes the vendor-named format grouping. CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield are now top-level `omnizip::cab`, `omnizip::chm`, `omnizip::hlp`, `omnizip::lit`, `omnizip::kwaj`, `omnizip::szdd`, `omnizip::oab` and `omnizip::installshield` modules, each with its own Cargo feature beside `zip`, `tar`, `sevenzip`, `rar`, `iso`, `xar`, `cpio`, `rpm` and `ole`. Shared format detection, validation, streaming and error types live in `omnizip::format_support`, and format detection uses the unified `FormatKind` returned by `detect_format`. The Python package exposes the format classes at the top level of `omnizip`, the TypeScript package uses the same flat classes and `detect_format`, and the Ruby gem names its native extension `formats_native`, its executable `omnizip-formats` and its environment variables `OMNIZIP_FORMATS_PURE_RUBY` and `OMNIZIP_FORMATS_NATIVE`. Recursive archive extraction remains the separate `extraction` feature in Rust, `omnizip.extraction` in Python, the `extraction` object in TypeScript and `Omnizip::Extraction` in Ruby. 
+
+## Release 0.21.160 uses the extraction namespace everywhere
+
+Release 0.21.160 renames the recursive extraction feature from `nested` to `extraction` in every runtime. The Rust crate exposes `omnizip::extraction` with the `extraction` Cargo feature, the Python package exposes `omnizip.extraction`, and the TypeScript package exposes the `extraction` object with `extract` and `extractRecursive`. The Ruby gem renames its native extension to `extraction_native`, its executable to `omnizip-extraction`, and its environment variables to `OMNIZIP_EXTRACTION_PURE_RUBY` and `OMNIZIP_EXTRACTION_NATIVE`, matching the `Omnizip::Extraction` namespace and the `/ruby/extraction` documentation page. The feature remains separate from the format layer.
 
 ## The releases are available through the following channels
 
-The Rust crate is available at version 0.21.159 on [crates.io](https://crates.io/crates/omnizip), and the release assets are published on [omnizip-ffi-v0.21.159](https://github.com/omnizip/omnizip-rs/releases/tag/omnizip-ffi-v0.21.159). The Ruby gem is available at version 0.4.60, and the Python and npm packages are available at version 0.21.159.
+The Rust crate is available at version 0.21.160 on [crates.io](https://crates.io/crates/omnizip), and the release assets are published on [omnizip-ffi-v0.21.160](https://github.com/omnizip/omnizip-rs/releases/tag/omnizip-ffi-v0.21.160). The Ruby gem is available at version 0.4.61, and the Python and npm packages are available at version 0.21.160.
 
-- The Rust crate is installed with `cargo add omnizip@0.21.159`.
-- The Python package is installed with `pip install omnizip==0.21.159`.
-- The JavaScript package is installed with `npm install omnizip@0.21.159`.
-- The Ruby gem is installed with `gem install omnizip -v 0.4.60`.
+- The Rust crate is installed with `cargo add omnizip@0.21.160`.
+- The Python package is installed with `pip install omnizip==0.21.160`.
+- The JavaScript package is installed with `npm install omnizip@0.21.160`.
+- The Ruby gem is installed with `gem install omnizip -v 0.4.61`.
 - The benchmark data is published on the [benchmarks page](/benchmarks) and in [the codec benchmark reference](/blog/2026-12-21-all-codec-benchmarks).
 - The source changes are recorded in pull requests [#942](https://github.com/omnizip/omnizip-rs/pull/942), [#947](https://github.com/omnizip/omnizip-rs/pull/947), [#949](https://github.com/omnizip/omnizip-rs/pull/949), [#950](https://github.com/omnizip/omnizip-rs/pull/950), [#954](https://github.com/omnizip/omnizip-rs/pull/954), [#955](https://github.com/omnizip/omnizip-rs/pull/955), [#957](https://github.com/omnizip/omnizip-rs/pull/957), [#958](https://github.com/omnizip/omnizip-rs/pull/958), [#960](https://github.com/omnizip/omnizip-rs/pull/960), [#961](https://github.com/omnizip/omnizip-rs/pull/961) and [#963](https://github.com/omnizip/omnizip-rs/pull/963), [#969](https://github.com/omnizip/omnizip-rs/pull/969) and [#970](https://github.com/omnizip/omnizip-rs/pull/970).

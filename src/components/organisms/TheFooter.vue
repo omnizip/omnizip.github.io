@@ -34,7 +34,7 @@
             </li>
             <li>
               <a href="/ruby/extraction" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
-                Nested extraction
+                Extraction
               </a>
             </li>
             <li>

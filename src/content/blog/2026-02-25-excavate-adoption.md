@@ -29,7 +29,7 @@ The interface provides recursive extraction, unified format handling, selective 
 - The same extraction call handles ZIP, 7z, TAR, GZIP, XZ, BZIP2, cabinet (CAB), MSI, RPM, PKG, CPIO, XAR and OLE formats.
 - Selective extraction accepts a file list, a glob filter or an arbitrary predicate and applies the selection during the walk, so files that do not match are not extracted and discarded.
 - CAB and 7-Zip self-extracting executables are recognized and unpacked because installers frequently carry embedded archives.
-- The command-line interface `omnizip-nested` exposes the same operations outside a language runtime.
+- The command-line interface `omnizip-extraction` exposes the same operations outside a language runtime.
 
 The unified interface removes the repeated dispatcher that every consumer would otherwise write: sniff the magic bytes, select a library, extract the payload and walk the output to sniff again. The detection uses content rather than the file extension, so a TAR.GZ file renamed to `.bin` remains a gzip stream to the extractor.
 
@@ -38,8 +38,8 @@ The unified interface removes the repeated dispatcher that every consumer would 
 | Runtime | API |
 |---|---|
 | Ruby | `Omnizip::Extraction::Archive`, with the Rust engine in `Omnizip::Extraction::Native` |
-| Rust | `omnizip::nested` under the `nested` Cargo feature |
-| Python | `omnizip.nested`, with `extract`, `extract_recursive` and `detect` |
+| Rust | `omnizip::extraction` under the `extraction` Cargo feature |
+| Python | `omnizip.extraction`, with `extract`, `extract_recursive` and `detect` |
 | TypeScript | `detect_archive`, `extract` and `extract_recursive` from `omnizip` |
 
 ```ruby
@@ -52,25 +52,25 @@ Omnizip::Extraction::Archive.new("data.tar.gz").extract(files: ["config/settings
 ```
 
 ```python
-from omnizip import nested
+from omnizip import extraction
 
-files = nested.extract(open("hello.zip", "rb").read(), "hello.zip")
-files = nested.extract_recursive(open("installer.zip", "rb").read(), "installer.zip")
+files = extraction.extract(open("hello.zip", "rb").read(), "hello.zip")
+files = extraction.extract_recursive(open("installer.zip", "rb").read(), "installer.zip")
 for name, data in files:
     print(name, len(data))
 ```
 
 ```js
-import init, { extract_recursive } from "omnizip";
+import init, { extraction } from "omnizip";
 
 await init();
-const files = extract_recursive(nestedBytes, "fonts.zip");
+const files = extraction.extractRecursive(nestedBytes, "fonts.zip");
 for (const file of files) console.log(file.path, file.content.length);
 ```
 
 ```sh
-omnizip-nested installer.msi --recursive
-omnizip-nested fonts.7z --filter '**/*.ttf'
+omnizip-extraction installer.msi --recursive
+omnizip-extraction fonts.7z --filter '**/*.ttf'
 ```
 
 The API returns a flat list of paths relative to the extraction root, each with its decoded content. The nesting remains visible in the paths, so the caller does not need to walk the tree separately. This article describes the format layer in the current unified `omnizip` packages.
@@ -85,7 +85,7 @@ The file list, glob filter and predicate are applied by the walker rather than a
 
 ## The Rust engine supplies the fast path and a bounded recursive walk
 
-On Ruby, the recursive walk runs in the in-gem Rust extension `Omnizip::Extraction::Native`, which uses magnus over `omnizip::nested`. Nested archives are detected by content and expanded in place, and a sub-archive that the engine cannot parse remains a leaf file. An engine error falls back to the pure-Ruby extractors unchanged, and `OMNIZIP_NESTED_PURE_RUBY=1` forces the pure-Ruby path. The same Rust walker backs the Python, TypeScript and command-line entry points.
+On Ruby, the recursive walk runs in the in-gem Rust extension `Omnizip::Extraction::Native`, which uses magnus over `omnizip::extraction`. Nested archives are detected by content and expanded in place, and a sub-archive that the engine cannot parse remains a leaf file. An engine error falls back to the pure-Ruby extractors unchanged, and `OMNIZIP_EXTRACTION_PURE_RUBY=1` forces the pure-Ruby path. The same Rust walker backs the Python, TypeScript and command-line entry points.
 
 Two boundaries apply to untrusted input. Recursive descent is capped, so a composite chain such as a gzip stream inside a gzip stream inside an xz stream cannot cause unbounded descent. A sub-archive whose format the engine does not parse remains a file rather than being guessed at.
 

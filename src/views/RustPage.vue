@@ -14,11 +14,11 @@
             <span class="gradient-text">Every codec. Every format.</span> Pure Rust. Zero unsafe.
           </p>
           <p class="text-lg text-light-muted dark:text-dark-muted max-w-2xl mx-auto mb-10">
-            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.159
+            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.160
             &mdash; with 40 feature-gated modules: the codec family ported line by line from the
             Ruby reference, the archive formats including CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB
             and InstallShield, and recursive extraction
-            (<span class="font-mono text-base">omnizip::nested</span>), plus the
+            (<span class="font-mono text-base">omnizip::extraction</span>), plus the
             <span class="font-mono text-base">ozip</span> CLI and
             <span class="font-mono text-base">omnizip-ffi</span> cdylib &mdash; verified
             byte-identical against the Ruby and the reference tools on every fixture, on every release.
@@ -99,7 +99,7 @@
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
             The whole engine is one published crate, <span class="font-mono text-sm">omnizip</span>
-            0.21.159 &mdash; 40 modules, each a Cargo feature. The default feature set is everything;
+            0.21.160 &mdash; 40 modules, each a Cargo feature. The default feature set is everything;
             trim the build with <span class="font-mono text-sm">default-features = false</span> and
             just the modules you need. Every dependency is optional behind the feature that calls
             it, so a trimmed build carries nothing it does not use &mdash; <span class="font-mono text-sm">features = ["lzma"]</span>
@@ -333,7 +333,7 @@ const stats = [
   { value: '40', label: 'modules in one crate' },
   { value: '0', label: 'unsafe blocks in the crate' },
   { value: '100%', label: 'deterministic encodes' },
-  { value: 'v0.21.159', label: 'live on crates.io' },
+  { value: 'v0.21.160', label: 'live on crates.io' },
   { value: '565k+', label: 'crate downloads' },
   { value: 'MIT/Apache', label: 'dual licensed' },
 ]
@@ -410,7 +410,7 @@ const crateGroups = [
   {
     name: 'Extraction',
     crates: [
-      { name: 'nested', description: 'Recursive nested-archive extraction over zip, tar, gzip, xz, cpio, rpm, xar, OLE, CAB and 7z.', formats: ['ZIP', '7z', 'TAR', 'CAB'] },
+      { name: 'extraction', description: 'Recursive recursive archive extraction over zip, tar, gzip, xz, cpio, rpm, xar, OLE, CAB and 7z.', formats: ['ZIP', '7z', 'TAR', 'CAB'] },
     ],
   },
   {

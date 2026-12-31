@@ -216,7 +216,7 @@ const rustCodecs = [
   { name: 'lit', tooltip: 'LIT eBooks' },
   { name: 'oab', tooltip: 'Offline Address Books' },
   { name: 'szdd', tooltip: 'SZDD compressed files' },
-  { name: 'nested', tooltip: 'Recursive nested-archive extraction' },
+  { name: 'extraction', tooltip: 'Recursive recursive archive extraction' },
 ]
 </script>
 
