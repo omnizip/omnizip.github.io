@@ -10,27 +10,12 @@
 
       <!-- Desktop Navigation -->
       <div class="hidden lg:flex items-center gap-1">
-        <a href="/features" class="nav-link" :class="{ active: isActiveRoute('/features') }" :aria-current="isActiveRoute('/features') ? 'page' : undefined">
-          Features
-        </a>
-        <a href="/formats" class="nav-link" :class="{ active: isActiveRoute('/formats') }" :aria-current="isActiveRoute('/formats') ? 'page' : undefined">
-          Formats
-        </a>
-        <a href="/extraction" class="nav-link" :class="{ active: isActiveRoute('/extraction') }" :aria-current="isActiveRoute('/extraction') ? 'page' : undefined">
-          Extraction
-        </a>
+        <NavDropdown label="Capabilities" :items="capabilityItems" :active="capabilityActive" />
         <a href="/use-cases" class="nav-link" :class="{ active: isActiveRoute('/use-cases') }" :aria-current="isActiveRoute('/use-cases') ? 'page' : undefined">
           Use cases
         </a>
-
         <NavDropdown label="Runtimes" :items="runtimeItems" :active="runtimeActive" />
-
-        <a href="/benchmarks" class="nav-link" :class="{ active: isActiveRoute('/benchmarks') }" :aria-current="isActiveRoute('/benchmarks') ? 'page' : undefined">
-          Benchmarks
-        </a>
-        <a href="/blog" class="nav-link" :class="{ active: isActiveRoute('/blog') }" :aria-current="isActiveRoute('/blog') ? 'page' : undefined">
-          Blog
-        </a>
+        <NavDropdown label="Resources" :items="resourceItems" :active="resourceActive" />
 
         <span class="nav-divider" aria-hidden="true" />
 
@@ -74,29 +59,30 @@
     <transition name="slide">
       <div v-if="isMobileMenuOpen" class="lg:hidden border-t border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg">
         <div class="container-wide py-4 flex flex-col gap-1">
-          <a href="/features" class="nav-link" :class="{ active: isActiveRoute('/features') }" :aria-current="isActiveRoute('/features') ? 'page' : undefined" @click="closeMobileMenu">
-            Features
-          </a>
-          <a href="/formats" class="nav-link" :class="{ active: isActiveRoute('/formats') }" :aria-current="isActiveRoute('/formats') ? 'page' : undefined" @click="closeMobileMenu">
-            Formats
-          </a>
-          <a href="/extraction" class="nav-link" :class="{ active: isActiveRoute('/extraction') }" :aria-current="isActiveRoute('/extraction') ? 'page' : undefined" @click="closeMobileMenu">
-            Extraction
-          </a>
+          <div class="mobile-group-label">Capabilities</div>
+          <template v-for="item in capabilityItems" :key="'m-cap-' + item.label">
+            <div v-if="item.divider" class="nav-divider !h-px !w-auto my-1" />
+            <a v-else :href="item.href" :target="item.external ? '_blank' : undefined" :rel="item.external ? 'noopener' : undefined" class="nav-link" :class="{ active: isActiveRoute(item.href) }" :aria-current="isActiveRoute(item.href) ? 'page' : undefined" @click="closeMobileMenu">
+              {{ item.label }}<span v-if="item.external" class="text-[10px] opacity-60 ml-1">↗</span>
+            </a>
+          </template>
+
           <a href="/use-cases" class="nav-link" :class="{ active: isActiveRoute('/use-cases') }" :aria-current="isActiveRoute('/use-cases') ? 'page' : undefined" @click="closeMobileMenu">
             Use cases
-          </a>
-          <a href="/benchmarks" class="nav-link" :class="{ active: isActiveRoute('/benchmarks') }" :aria-current="isActiveRoute('/benchmarks') ? 'page' : undefined" @click="closeMobileMenu">
-            Benchmarks
-          </a>
-          <a href="/blog" class="nav-link" :class="{ active: isActiveRoute('/blog') }" :aria-current="isActiveRoute('/blog') ? 'page' : undefined" @click="closeMobileMenu">
-            Blog
           </a>
 
           <div class="mobile-group-label">Runtimes</div>
           <template v-for="item in runtimeItems" :key="'m-runtime-' + item.label">
             <div v-if="item.divider" class="nav-divider !h-px !w-auto my-1" />
-            <a v-else :href="item.href" :target="item.external ? '_blank' : undefined" :rel="item.external ? 'noopener' : undefined" class="nav-link" @click="closeMobileMenu">
+            <a v-else :href="item.href" :target="item.external ? '_blank' : undefined" :rel="item.external ? 'noopener' : undefined" class="nav-link" :class="{ active: isActiveRoute(item.href) }" :aria-current="isActiveRoute(item.href) ? 'page' : undefined" @click="closeMobileMenu">
+              {{ item.label }}<span v-if="item.external" class="text-[10px] opacity-60 ml-1">↗</span>
+            </a>
+          </template>
+
+          <div class="mobile-group-label">Resources</div>
+          <template v-for="item in resourceItems" :key="'m-res-' + item.label">
+            <div v-if="item.divider" class="nav-divider !h-px !w-auto my-1" />
+            <a v-else :href="item.href" :target="item.external ? '_blank' : undefined" :rel="item.external ? 'noopener' : undefined" class="nav-link" :class="{ active: isActiveRoute(item.href) }" :aria-current="isActiveRoute(item.href) ? 'page' : undefined" @click="closeMobileMenu">
               {{ item.label }}<span v-if="item.external" class="text-[10px] opacity-60 ml-1">↗</span>
             </a>
           </template>
@@ -133,26 +119,56 @@ const { initTheme } = useTheme()
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 
+const capabilityItems = [
+  { label: 'Features', href: '/features', hint: 'Why Omnizip and explicit boundaries' },
+  { label: 'Formats', href: '/formats', hint: 'Codecs, containers and legacy formats' },
+  { label: 'Extraction', href: '/extraction', hint: 'Recursive archive extraction' },
+  { label: 'Benchmarks', href: '/benchmarks', hint: 'Measured ratios and current scope' },
+  { label: 'Compare', href: '/compare', hint: 'Capabilities vs libarchive, 7-Zip, libmspack' },
+]
+
 const runtimeItems = [
   { label: 'Rust', href: '/rust', hint: 'Core crate, ozip CLI and FFI' },
   { label: 'Ruby', href: '/ruby', hint: 'Platform gems with pure-Ruby fallback' },
   { label: 'Python', href: '/python', hint: 'abi3 wheels, no compiler' },
   { label: 'TypeScript', href: '/typescript', hint: 'WebAssembly for browser and Node' },
   { divider: true },
-  { label: 'Benchmarks', href: '/benchmarks', hint: 'Measured ratios and directional speed' },
   { label: 'Crate on crates.io', href: config.crates.omnizip, external: true },
   { label: 'API docs on docs.rs', href: config.docsrs.omnizip, external: true },
+]
+
+const resourceItems = [
+  { label: 'Docs', href: '/docs', hint: 'Documentation map' },
+  { label: 'CLI', href: '/cli', hint: 'ozip command-line tool' },
+  { label: 'Security', href: '/security', hint: 'Memory safety, extraction defaults and disclosure' },
+  { label: 'Compatibility', href: '/compatibility', hint: 'Runtime and format support matrix' },
+  { label: 'Changelog', href: '/changelog', hint: 'Human release highlights' },
+  { label: 'FAQ', href: '/faq', hint: 'Common adoption questions' },
+  { label: 'Blog', href: '/blog', hint: 'Release notes and deep dives' },
+  { divider: true },
+  { label: 'Migrate', href: '/migrate', hint: 'From Cabriolet, Excavate or rubyzip' },
 ]
 
 const isActiveRoute = (path) => {
   if (path === '/blog') {
     return props.currentPath === '/blog' || props.currentPath.startsWith('/blog/')
   }
+  if (path === '/docs') {
+    return props.currentPath === '/docs'
+  }
   return props.currentPath === path
 }
 
+const capabilityActive = computed(() =>
+  ['/features', '/formats', '/extraction', '/benchmarks', '/compare'].some((p) => props.currentPath.startsWith(p))
+)
 const runtimeActive = computed(() =>
   ['/rust', '/ruby', '/python', '/typescript'].includes(props.currentPath)
+)
+const resourceActive = computed(() =>
+  ['/docs', '/cli', '/security', '/compatibility', '/changelog', '/faq', '/blog', '/migrate'].some((p) =>
+    p === '/blog' ? props.currentPath === '/blog' || props.currentPath.startsWith('/blog/') : props.currentPath === p
+  )
 )
 
 const closeMobileMenu = () => {
@@ -217,7 +233,7 @@ onUnmounted(() => {
 }
 
 .mobile-group-label {
-  @apply px-3 pt-4 pb-1 text-xs font-mono font-semibold uppercase tracking-widest;
+  @apply px-3 pt-4 pb-1 text-xs font-mono uppercase tracking-widest;
   @apply text-light-muted dark:text-dark-muted;
 }
 

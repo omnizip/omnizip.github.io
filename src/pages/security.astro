@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="Security — Omnizip"
+  description="Omnizip security posture: memory-safe Rust core, extraction safety defaults, untrusted archive handling, vulnerability reporting and security assurance roadmap."
+  path="/security"
+>
+  <div class="section-padding">
+    <div class="container-wide">
+      <header class="mb-12 max-w-3xl">
+        <span class="eyebrow">Security · Untrusted archives are the default threat model</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
+          Memory-safe parsing and defensive extraction
+        </h1>
+        <p class="text-lg text-light-muted dark:text-dark-muted">
+          Archive libraries parse attacker-controlled bytes. Omnizip is built in
+          <code class="font-mono">#![forbid(unsafe_code)]</code> Rust, validates entries before
+          writing them, and bounds recursive extraction.
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+        <div class="glass-card p-6">
+          <h2 class="text-xl font-bold mb-3 text-light-text dark:text-dark-text">Memory-safe core</h2>
+          <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+            The <span class="font-mono">omnizip</span> library crate forbids unsafe code across
+            the workspace. The C ABI shim in <span class="font-mono">omnizip-ffi</span> is the
+            documented exception where raw pointers cross into the Ruby binding; every unsafe
+            block there carries a safety contract.
+          </p>
+        </div>
+        <div class="glass-card p-6">
+          <h2 class="text-xl font-bold mb-3 text-light-text dark:text-dark-text">No external tools</h2>
+          <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+            No 7z, tar, unzip, unrar, cabextract or libarchive process is launched to inspect
+            or extract an archive, and the core does not link C compression libraries. The
+            parser and codec paths are the same in every binding.
+          </p>
+        </div>
+        <div class="glass-card p-6">
+          <h2 class="text-xl font-bold mb-3 text-light-text dark:text-dark-text">Extraction defaults</h2>
+          <ul class="list-disc pl-5 space-y-1 text-sm text-light-muted dark:text-dark-muted">
+            <li>Traversal, absolute paths, drive prefixes and unsafe symlinks are rejected.</li>
+            <li>Entry and total expansion limits: 2 GiB per entry, 4 GiB total, ratio cap 1000.</li>
+            <li>Recursive extraction depth is capped at 16 levels.</li>
+            <li>Entries are validated before writing; callers can tighten policy limits.</li>
+          </ul>
+        </div>
+        <div class="glass-card p-6">
+          <h2 class="text-xl font-bold mb-3 text-light-text dark:text-dark-text">Reporting a vulnerability</h2>
+          <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+            Report suspected vulnerabilities through GitHub private vulnerability reporting on
+            the affected repository:
+            <a href="https://github.com/omnizip/omnizip-rs/security/advisories/new" target="_blank" rel="noopener" class="text-brand-primary hover:underline">omnizip-rs</a>,
+            <a href="https://github.com/omnizip/omnizip/security/advisories/new" target="_blank" rel="noopener" class="text-brand-primary hover:underline">omnizip</a>,
+            <a href="https://github.com/omnizip/omnizip-py/security/advisories/new" target="_blank" rel="noopener" class="text-brand-primary hover:underline">omnizip-py</a> or
+            <a href="https://github.com/omnizip/omnizip-ts/security/advisories/new" target="_blank" rel="noopener" class="text-brand-primary hover:underline">omnizip-ts</a>.
+            Include the affected version, runtime, a minimal reproducer and impact.
+          </p>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 mb-10">
+        <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">Current assurance status and roadmap</h2>
+        <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+          The engine ships fuzz-smoke, property, differential and extraction-security suites,
+          and every release is built through OIDC trusted publishing. Still in progress and
+          tracked publicly: archive-parser fuzz targets and 2026 hostile-corpus regressions,
+          CycloneDX SBOMs and signed provenance for every artifact, a formal coordinated
+          disclosure policy and security advisories feed, extraction-policy hardening
+          (entry-count and shared nested budgets) and OpenSSF Scorecard / OSS-Fuzz participation.
+          This page records current defaults; it is not a certification or a bug bounty.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/features#boundaries" class="btn-primary">Feature boundaries</a>
+        <a href="/compatibility" class="btn-secondary">Compatibility matrix</a>
+        <a href="/faq" class="btn-secondary">FAQ</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+@reference "../assets/styles/main.css";
+.eyebrow { @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest text-accent-teal; }
+.btn-primary, .btn-secondary { @apply inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-medium transition-colors; }
+.btn-primary { @apply bg-brand-primary text-white hover:bg-brand-dark; }
+.btn-secondary { @apply bg-light-surface dark:bg-dark-surface text-light-text dark:text-dark-text border border-light-border dark:border-dark-border hover:border-brand-primary; }
+</style>

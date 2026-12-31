@@ -86,6 +86,31 @@
               </a>
             </li>
             <li>
+              <a href="/cli" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                CLI
+              </a>
+            </li>
+            <li>
+              <a href="/security" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Security
+              </a>
+            </li>
+            <li>
+              <a href="/compatibility" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Compatibility
+              </a>
+            </li>
+            <li>
+              <a href="/changelog" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                Changelog
+              </a>
+            </li>
+            <li>
+              <a href="/faq" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
+                FAQ
+              </a>
+            </li>
+            <li>
               <a href="/blog" class="text-sm text-light-muted dark:text-dark-muted hover:text-brand-primary transition-colors">
                 Blog
               </a>

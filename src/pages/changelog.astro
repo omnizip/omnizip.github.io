@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const releases = [
+  {
+    version: '0.21.160 / Ruby 0.4.61',
+    date: '2026-12-31',
+    summary: 'Unified the extraction namespace across every runtime: Rust omnizip::extraction and the extraction Cargo feature, Python omnizip.extraction, TypeScript extraction object, Ruby extraction_native / omnizip-extraction and OMNIZIP_EXTRACTION_* environment variables. The website moved to a capability and audience-led IA.',
+    links: [{ label: 'Release post', href: '/blog/2026-12-31-brotli-large-window-wasm-lzma' }],
+  },
+  {
+    version: '0.21.159 / Ruby 0.4.60',
+    date: '2026-12-30',
+    summary: 'Flattened the archive format layer: CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield are top-level modules beside the other containers, with no vendor-named grouping. Python and TypeScript expose the same top-level classes.',
+    links: [{ label: 'Codec and format benchmarks', href: '/blog/2026-12-21-all-codec-benchmarks' }],
+  },
+  {
+    version: '0.21.150–0.21.158',
+    date: '2026-12-29',
+    summary: 'PPMd7 parity with 7-Zip, GLZA batching, LZMA warm start and preset dictionaries, Zstd/LZMA/libdeflate ratio parity, Brotli large-window encoding and block-switch fix, and WASM codec fixes.',
+    links: [{ label: 'Release line', href: '/blog/2026-12-31-brotli-large-window-wasm-lzma' }, { label: 'PPMd7, GLZA and LZMA warm start', href: '/blog/2026-12-29-ppmd7-glza-lzma-warm-start' }],
+  },
+  {
+    version: '0.21.139–0.21.147',
+    date: '2026-12-24',
+    summary: 'Streaming TAR/ZIP/gzip/raw DEFLATE readers, resumable raw DEFLATE decoding, bounded-memory gzip encoder, block-level Zstandard decoder, Deflate64 creation, FLAC ratio improvements and XZ dictionary handling.',
+    links: [{ label: 'Streaming and codec release', href: '/blog/2026-12-24-codecs-reach-parity' }],
+  },
+  {
+    version: '0.21.138',
+    date: '2026-12-20',
+    summary: 'Consolidated the Rust engine and archive formats into the single omnizip package per runtime, with precompiled engines shipped inside each package and existing migration names for the former standalone packages.',
+    links: [{ label: 'One omnizip announcement', href: '/blog/2026-12-20-one-omnizip' }],
+  },
+]
+---
+
+<BaseLayout
+  title="Changelog — Omnizip"
+  description="Human release notes for Omnizip engine and binding releases, with links to the detailed blog posts and RSS feed."
+  path="/changelog"
+>
+  <div class="section-padding">
+    <div class="container-wide">
+      <header class="mb-10 max-w-3xl">
+        <span class="eyebrow">Changelog · Release highlights</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
+          What changed recently
+        </h1>
+        <p class="text-lg text-light-muted dark:text-dark-muted">
+          Human release notes for the engine and binding releases. Detailed write-ups live on the
+          blog; the RSS feed carries every new post.
+        </p>
+      </header>
+
+      <div class="space-y-5">
+        {releases.map((release) => (
+          <article class="glass-card p-6">
+            <div class="flex flex-wrap items-baseline gap-3 mb-3">
+              <h2 class="text-xl font-bold text-light-text dark:text-dark-text">{release.version}</h2>
+              <span class="font-mono text-xs text-light-muted dark:text-dark-muted">{release.date}</span>
+            </div>
+            <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed mb-3">{release.summary}</p>
+            <div class="flex flex-wrap gap-4 text-sm">
+              {release.links.map((link) => (
+                <a href={link.href} class="text-brand-primary hover:underline">{link.label} &rarr;</a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/rss.xml" class="btn-primary">RSS feed</a>
+        <a href="/blog" class="btn-secondary">All blog posts</a>
+        <a href="/docs" class="btn-secondary">Documentation map</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+@reference "../assets/styles/main.css";
+.eyebrow { @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest text-brand-primary; }
+.btn-primary, .btn-secondary { @apply inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-medium transition-colors; }
+.btn-primary { @apply bg-brand-primary text-white hover:bg-brand-dark; }
+.btn-secondary { @apply bg-light-surface dark:bg-dark-surface text-light-text dark:text-dark-text border border-light-border dark:border-dark-border hover:border-brand-primary; }
+</style>

@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const rows = [
+  { capability: 'Core engine', rust: 'Native crate, 40 feature-gated modules', ruby: 'Platform gems + pure-Ruby fallback', python: 'abi3 wheel (cp310-abi3)', ts: 'WebAssembly module' },
+  { capability: 'Codecs', rust: 'All codec families', ruby: 'Ruby core + Rust engine codecs', python: '22 codec names', ts: '22 codec names; Brotli excluded from WASM build' },
+  { capability: 'Archive containers', rust: 'Read/write: ZIP/ZIP64, TAR, 7z, RAR4/RAR5, CPIO, ISO, XAR, RPM, OLE, PAR2', ruby: 'Same containers through Omnizip and Omnizip::Formats', python: 'Archive + create_bytes/create_archive for ZIP, TAR, 7z, CPIO, XAR, ISO, RPM, OLE and compressed tar', ts: 'Archive + create_archive for ZIP, TAR, 7z, CPIO, XAR, ISO, RPM, OLE and compressed tar' },
+  { capability: 'Legacy Microsoft formats', rust: 'CAB/CHM/HLP/LIT/KWAJ/SZDD/OAB read/write; InstallShield read/extract', ruby: 'CAB/CHM/HLP/LIT/KWAJ/SZDD/OAB read/write; InstallShield read/extract', python: 'Cabinet/Chm/Hlp/Lit/InstallShield classes and kwaj/szdd/oab helpers — parse and extract', ts: 'Cabinet/Chm/Lit/Hlp/InstallShieldHeader classes and helpers — parse and extract' },
+  { capability: 'Recursive extraction', rust: 'omnizip::extraction', ruby: 'Omnizip::Extraction', python: 'omnizip.extraction', ts: 'extraction object' },
+  { capability: 'Encryption and recovery', rust: 'AES-256, 7zAES, ZIP/RAR encryption, PBKDF2, PAR2; verify/repair', ruby: 'Same engine capabilities through gem API', python: 'Read/extract encrypted archives where format and API expose it', ts: 'Read/extract encrypted archives where format and API expose it' },
+  { capability: 'Determinism', rust: 'Frozen vectors and differential CI', ruby: 'Rust engine path; pure-Ruby fallback', python: 'Same engine', ts: 'Same engine compiled to WASM' },
+  { capability: 'Platforms', rust: 'Linux, macOS, Windows, WASM target', ruby: 'Prebuilt gems Ruby 3.2–4.1; pure Ruby on JRuby/TruffleRuby', python: '15 wheel targets; CPython 3.10+ GIL builds; free-threaded pending', ts: 'Browsers and Node.js' },
+]
+---
+
+<BaseLayout
+  title="Compatibility — Omnizip"
+  description="Omnizip compatibility matrix across Rust, Ruby, Python and TypeScript: codecs, archive containers, legacy Microsoft formats, extraction, encryption, determinism and platforms."
+  path="/compatibility"
+>
+  <div class="section-padding">
+    <div class="container-wide">
+      <header class="mb-10 max-w-3xl">
+        <span class="eyebrow">Compatibility · One engine, binding-specific surfaces</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
+          What each runtime exposes
+        </h1>
+        <p class="text-lg text-light-muted dark:text-dark-muted">
+          All four runtimes wrap the same engine, but their public APIs are not identical.
+          This matrix states what each package exposes today; for per-format read/write detail see
+          <a href="/formats" class="text-brand-primary hover:underline">the format catalog</a>.
+        </p>
+      </header>
+
+      <div class="glass-card overflow-x-auto mb-8">
+        <table class="compat-table w-full text-sm">
+          <thead>
+            <tr>
+              <th scope="col" class="text-left">Capability</th>
+              <th scope="col" class="text-left">Rust</th>
+              <th scope="col" class="text-left">Ruby</th>
+              <th scope="col" class="text-left">Python</th>
+              <th scope="col" class="text-left">TypeScript / WASM</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <td class="font-semibold align-top text-light-text dark:text-dark-text">{row.capability}</td>
+                <td class="align-top text-light-muted dark:text-dark-muted">{row.rust}</td>
+                <td class="align-top text-light-muted dark:text-dark-muted">{row.ruby}</td>
+                <td class="align-top text-light-muted dark:text-dark-muted">{row.python}</td>
+                <td class="align-top text-light-muted dark:text-dark-muted">{row.ts}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="glass-card p-6 mb-10">
+        <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">Known boundaries</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+          <li>Python free-threaded builds (<code>cp313t</code>/<code>cp314t</code>) are not covered by prebuilt wheels; standard GIL CPython 3.10+ is.</li>
+          <li>The WebAssembly package excludes Brotli because its encoder observes a clock that traps on wasm32-unknown-unknown.</li>
+          <li>Legacy Microsoft writer APIs are exposed in Rust and Ruby; Python and TypeScript expose parsing and extraction for those formats.</li>
+          <li>Performance and memory versus libarchive and 7-Zip are not yet benchmarked; see <a href="/benchmarks#scope" class="text-brand-primary hover:underline">benchmark scope</a>.</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/formats" class="btn-primary">Format catalog</a>
+        <a href="/security" class="btn-secondary">Security posture</a>
+        <a href="/docs" class="btn-secondary">Documentation map</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+@reference "../assets/styles/main.css";
+.eyebrow { @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest text-accent-purple; }
+.compat-table { border-collapse: collapse; }
+.compat-table th { @apply px-4 py-3 text-xs font-mono font-semibold uppercase tracking-widest text-light-muted dark:text-dark-muted; border-bottom: 1px solid var(--color-light-border); }
+.compat-table td { @apply px-4 py-4 leading-relaxed; border-bottom: 1px solid rgba(128,128,128,0.18); min-width: 10rem; }
+.compat-table tbody tr:last-child td { border-bottom: 0; }
+:global(.dark) .compat-table th { border-bottom-color: var(--color-dark-border); }
+.btn-primary, .btn-secondary { @apply inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-medium transition-colors; }
+.btn-primary { @apply bg-brand-primary text-white hover:bg-brand-dark; }
+.btn-secondary { @apply bg-light-surface dark:bg-dark-surface text-light-text dark:text-dark-text border border-light-border dark:border-dark-border hover:border-brand-primary; }
+</style>

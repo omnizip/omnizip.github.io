@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="CLI — Omnizip"
+  description="The ozip command-line tool: build from the omnizip-rs workspace, commands for codecs, archives, verification, conversion and PAR2 parity. Prebuilt binaries are on the roadmap."
+  path="/cli"
+>
+  <div class="section-padding">
+    <div class="container-wide">
+      <header class="mb-10 max-w-3xl">
+        <span class="eyebrow">CLI · ozip</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
+          One binary, every format
+        </h1>
+        <p class="text-lg text-light-muted dark:text-dark-muted">
+          <span class="font-mono">ozip</span> is the command-line front end to the same engine.
+          It is currently built from the workspace; prebuilt release binaries and package-manager
+          artifacts are tracked in
+          <a href="https://github.com/omnizip/omnizip-rs/issues/983" target="_blank" rel="noopener" class="text-brand-primary hover:underline">omnizip-rs#983</a>.
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+        <div class="glass-card p-6">
+          <h2 class="text-lg font-bold mb-3 text-light-text dark:text-dark-text">Build from source</h2>
+          <pre class="code-block"><code>git clone https://github.com/omnizip/omnizip-rs
+cd omnizip-rs
+cargo build --release -p ozip
+./target/release/ozip --help</code></pre>
+          <h2 class="text-lg font-bold mt-6 mb-3 text-light-text dark:text-dark-text">Core commands</h2>
+          <pre class="code-block"><code>ozip xz -6 file            # compress (xz/zstd/gzip/bzip2/lzip/lzma)
+ozip -d file.xz            # decompress (codec from suffix/magic)
+ozip c backup.tar.gz dir/  # create archive (format by ext or -f)
+ozip x archive.zip -C out/ # extract (auto-detected)
+ozip t archive.7z          # list entry names
+ozip l archive.rar         # long listing
+ozip verify ARCHIVE        # structural + checksum verification
+ozip convert SRC DST       # re-encode into another format
+ozip parity create|verify|repair   # PAR2 recovery sets
+ozip --formats             # container registry</code></pre>
+        </div>
+        <div class="glass-card p-6">
+          <h2 class="text-lg font-bold mb-3 text-light-text dark:text-dark-text">Behaviour</h2>
+          <ul class="list-disc pl-5 space-y-2 text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+            <li>Codec and archive dispatch comes from the same registry as the libraries; format is chosen by extension or explicit flag.</li>
+            <li>Deterministic creation is the default: timestamps are normalized and entry ordering is fixed where the format supports it.</li>
+            <li>Passwords use <span class="font-mono">-p</span>; <span class="font-mono">--volume</span> splits 7z output; <span class="font-mono">--threads</span> controls parallel ZIP without changing bytes.</li>
+            <li>No Rust toolchain is needed at runtime once built; the binary is self-contained and does not spawn external archive tools.</li>
+          </ul>
+          <p class="text-sm text-light-muted dark:text-dark-muted mt-4">
+            The library APIs are documented on the runtime pages:
+            <a href="/rust" class="text-brand-primary hover:underline">Rust</a>,
+            <a href="/ruby" class="text-brand-primary hover:underline">Ruby</a>,
+            <a href="/python" class="text-brand-primary hover:underline">Python</a>,
+            <a href="/typescript" class="text-brand-primary hover:underline">TypeScript</a>.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/docs" class="btn-primary">Documentation map</a>
+        <a href="/compatibility" class="btn-secondary">Compatibility</a>
+        <a href="https://github.com/omnizip/omnizip-rs" target="_blank" rel="noopener" class="btn-secondary">Source on GitHub</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+@reference "../assets/styles/main.css";
+.eyebrow { @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest text-accent-teal; }
+.code-block { @apply p-4 rounded-xl overflow-x-auto text-xs leading-relaxed bg-dark-bg text-dark-text; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.btn-primary, .btn-secondary { @apply inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-medium transition-colors; }
+.btn-primary { @apply bg-brand-primary text-white hover:bg-brand-dark; }
+.btn-secondary { @apply bg-light-surface dark:bg-dark-surface text-light-text dark:text-dark-text border border-light-border dark:border-dark-border hover:border-brand-primary; }
+</style>

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const faqs = [
+  { q: 'What is Omnizip?', a: 'Omnizip is one deterministic pure-Rust compression and archive engine exposed through Rust, Ruby, Python and TypeScript/JavaScript packages. It covers codecs, archive containers, legacy Microsoft formats and recursive extraction in one layer.' },
+  { q: 'How is this different from libarchive or 7-Zip?', a: 'libarchive and 7-Zip are mature C/C++ tools. Omnizip focuses on one engine shared across four runtimes with byte-identical output, memory-safe Rust, legacy Microsoft format writers and built-in recursive extraction. We do not yet claim faster speed or lower memory than libarchive: those comparisons are not published.' },
+  { q: 'Is the output really byte-identical?', a: 'Every encoder is tested for a byte-identical double encode and reference decoders validate the streams; archive writers that support deterministic creation normalize metadata and ordering. The contract and test gates are described on the Features page under Determinism.' },
+  { q: 'Does it depend on C libraries or external binaries?', a: 'No. The engine is pure Rust with #![forbid(unsafe_code)] in the library crate, and bindings ship the engine precompiled. The documented exception is the minimal C ABI shim in omnizip-ffi used by the Ruby binding. No 7z, tar, unzip, unrar or libarchive process is spawned.' },
+  { q: 'Which formats are supported?', a: 'Codecs include LZMA/XZ/lzip, Zstd, Brotli, DEFLATE/Deflate64/libdeflate, bzip2, LZ4, Snappy, PPMd7/8, ZPAQ, GLZA, FSST, Rice++, FLAC and BLOSC2. Containers include ZIP, TAR, 7z, RAR4/5, CPIO, ISO, XAR, RPM, OLE, MSI and PAR2, plus CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield. See the format catalog and compatibility page for exact runtimes and directions.' },
+  { q: 'How does recursive extraction differ from format reading?', a: 'Single-format readers parse one container. Extraction is a separate feature that detects archives by content and walks archives inside archives with bounded depth, selection filters and safety caps. It is exposed as omnizip::extraction in Rust, Omnizip::Extraction in Ruby, omnizip.extraction in Python and the extraction object in TypeScript.' },
+  { q: 'Why are the benchmarks marked directional?', a: 'The published codec tables use the 3.25 MB Calgary corpus on one host, and reference throughput includes CLI process startup. Ratios are exact; timings are directional. Archive-level libarchive/7-Zip comparisons, peak memory and cross-platform measurements are being built and are not claimed yet.' },
+  { q: 'Are there prebuilt packages for my platform?', a: 'Ruby ships platform gems for Ruby 3.2–4.1 with a pure-Ruby fallback, Python ships cp310-abi3 wheels for 15 targets on GIL-enabled CPython 3.10+, TypeScript ships a precompiled WebAssembly package for browser and Node, and Rust is a crates.io crate. Free-threaded Python wheels are not yet available.' },
+  { q: 'How do I report a security issue?', a: 'Use GitHub private vulnerability reporting on the affected repository; see the Security page for links and what to include. Please do not open a public issue for an unpatched vulnerability.' },
+  { q: 'What license is used?', a: 'The Rust crate and bindings are MIT OR Apache-2.0. The Ruby gem inherits MIT headers from the original implementations; see each repository for details.' },
+]
+---
+
+<BaseLayout
+  title="FAQ — Omnizip"
+  description="Frequently asked questions about Omnizip: what it is, how it differs from libarchive and 7-Zip, determinism, formats, extraction, benchmarks, packages, security and licensing."
+  path="/faq"
+>
+  <div class="section-padding">
+    <div class="container-wide">
+      <header class="mb-10 max-w-3xl">
+        <span class="eyebrow">FAQ · Straight answers</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4 text-light-text dark:text-dark-text">
+          Questions teams ask before adopting Omnizip
+        </h1>
+        <p class="text-lg text-light-muted dark:text-dark-muted">
+          Short answers with links to the detailed pages. Where something is not measured or
+          not supported, it is stated here.
+        </p>
+      </header>
+
+      <div class="space-y-4">
+        {faqs.map((item) => (
+          <section class="glass-card p-6">
+            <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">{item.q}</h2>
+            <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">{item.a}</p>
+          </section>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/docs" class="btn-primary">Documentation map</a>
+        <a href="/compatibility" class="btn-secondary">Compatibility</a>
+        <a href="/security" class="btn-secondary">Security</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+@reference "../assets/styles/main.css";
+.eyebrow { @apply inline-block text-xs font-mono font-semibold uppercase tracking-widest text-accent-gold; }
+.btn-primary, .btn-secondary { @apply inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-medium transition-colors; }
+.btn-primary { @apply bg-brand-primary text-white hover:bg-brand-dark; }
+.btn-secondary { @apply bg-light-surface dark:bg-dark-surface text-light-text dark:text-dark-text border border-light-border dark:border-dark-border hover:border-brand-primary; }
+</style>
