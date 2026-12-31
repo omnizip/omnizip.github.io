@@ -267,6 +267,12 @@ const ROUTES = [
       'building one deterministic engine in Rust and its Ruby, Python and TypeScript bindings',
     ],
   },
+  {
+    path: '/blog/',
+    markers: [
+      'The blog index is at',
+    ],
+  },
   // The blog posts — title + body strings from src/content/blog/*.md
   {
     path: '/blog/2027-01-01-year-in-review',
