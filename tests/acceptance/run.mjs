@@ -142,6 +142,7 @@ const ROUTES = [
       'Capabilities, not rankings',
       'What Omnizip covers that other tools leave to you',
       'Speed and memory vs libarchive',
+      'Compared with stdlibs and other Rust crates',
       'The 2026–2027 archive landscape',
       'Reference tools keep moving',
       'What we still have to prove',

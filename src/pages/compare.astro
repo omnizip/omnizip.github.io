@@ -115,6 +115,42 @@ const rows = [
 
       <section class="mb-10">
         <h2 class="text-2xl font-bold mb-4 text-light-text dark:text-dark-text">
+          Compared with stdlibs and other Rust crates
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="glass-card p-5">
+            <h3 class="font-semibold mb-2 text-light-text dark:text-dark-text">Python standard library</h3>
+            <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+              Python 3.14 adds <span class="font-mono">compression.zstd</span> alongside gzip, bz2
+              and lzma, with zipfile and tarfile for two containers. That is the right choice when
+              one stdlib format is all you need. Omnizip adds one deterministic engine across all
+              codecs and containers, legacy Microsoft formats, recursive extraction and matching
+              APIs in three other runtimes.
+            </p>
+          </div>
+          <div class="glass-card p-5">
+            <h3 class="font-semibold mb-2 text-light-text dark:text-dark-text">Node.js zlib and Web Streams</h3>
+            <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+              Node 26 <span class="font-mono">node:zlib</span> includes Zstandard, and the Web
+              Compression Streams API covers gzip/deflate in browsers. Neither provides archive
+              containers, legacy Microsoft formats, recursive extraction or byte-identical output
+              shared with native runtimes; Omnizip packages those in one WebAssembly module.
+            </p>
+          </div>
+          <div class="glass-card p-5">
+            <h3 class="font-semibold mb-2 text-light-text dark:text-dark-text">Focused Rust crates</h3>
+            <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+              zip2, sevenz-rust2, libarchive-pure and hivepack each cover a container or an archive
+              suite. Pick them for a focused Rust use case. Omnizip's difference is the
+              combination of codecs, containers, legacy formats and extraction behind one engine,
+              with frozen determinism vectors and bindings for four runtimes.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-2xl font-bold mb-4 text-light-text dark:text-dark-text">
           The 2026–2027 archive landscape
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
