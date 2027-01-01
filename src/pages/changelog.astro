@@ -3,6 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 
 const releases = [
   {
+    version: '0.21.163 / Ruby 0.4.63',
+    date: '2027-01-01',
+    summary: 'Fixed the 7z number encoder at varint boundary values (16 KiB and 2 MiB payload sizes produced headers that 7zz and the native reader rejected), added boundary encoding and writer/reader roundtrip tests, and rolled the fix into the Ruby, Python and TypeScript packages.',
+    links: [{ label: 'Compatibility', href: '/compatibility' }, { label: 'Benchmarks', href: '/benchmarks' }],
+  },
+  {
     version: '0.21.162 / Ruby 0.4.62',
     date: '2027-01-01',
     summary: 'Fixed an XZ block-header size overflow on the legal 0xFF header byte (1024-byte headers) found by downstream fuzzing, hardened footer backward-size arithmetic, and rolled the hardened engine into the Ruby, Python and TypeScript packages. Release 0.21.161 contains the Zstandard 1.6 decoder hardening: FSE zero-run termination, FSE/Huffman table validation, frame-content-size checks, Block_Maximum_Size enforcement and regression tests.',
