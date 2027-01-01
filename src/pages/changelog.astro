@@ -3,6 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 
 const releases = [
   {
+    version: '0.21.169 / Ruby 0.4.69',
+    date: '2027-01-01',
+    summary: 'Added bounded-memory streaming extraction (TAR/TAR.GZ/TAR.BZ2/TAR.ZST/ZIP/gzip), streaming TAR and ZIP writers, complete Codec capabilities/MemoryBudget metadata, chunked file APIs, ZIP streaming for bzip2/Zstd/LZFSE, compressed-TAR streaming, solid-folder caps, pre-allocation bounds across all readers, fuzz-crash fixes (RAR/CAB/Brotli/RPM) and sparse TAR stream metadata; Python, TypeScript and Ruby bindings gained bounded streaming file/directory APIs and TypeScript Web Streams are incremental for five codecs.',
+    links: [{ label: 'Security', href: '/security' }, { label: 'Benchmarks', href: '/benchmarks' }],
+  },
+  {
     version: '0.21.168 / Ruby 0.4.68',
     date: '2027-01-01',
     summary: 'Added pure-Rust bzip3 and LZFSE codecs with reference fixtures and byte-parity tests; deterministic IDML/EPUB ZIP package writing and bounded ZIP reading; ZIP method 99 IPA LZFSE; slicing-by-8 CRC-32; byte-identical Deflate64 encode/inflate optimizations and streaming archive extraction; synced the crate and bindings.',

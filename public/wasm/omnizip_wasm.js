@@ -488,6 +488,19 @@ export class Chm {
         wasm.__wbg_chm_free(ptr, 0);
     }
     /**
+     * Extract every regular file.
+     * @returns {WasmNamedBytes[]}
+     */
+    extract_all() {
+        const ret = wasm.chm_extract_all(this.__wbg_ptr);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
      * Extract a file by directory name, or `undefined` when absent.
      * @param {string} name
      * @returns {Uint8Array | undefined}
@@ -505,19 +518,6 @@ export class Chm {
             wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
         }
         return v2;
-    }
-    /**
-     * Extract every regular file.
-     * @returns {WasmNamedBytes[]}
-     */
-    extract_all() {
-        const ret = wasm.chm_extract_all(this.__wbg_ptr);
-        if (ret[3]) {
-            throw takeFromExternrefTable0(ret[2]);
-        }
-        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
-        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
-        return v1;
     }
     /**
      * Regular directory entries.
@@ -572,6 +572,16 @@ export class Hlp {
         wasm.__wbg_hlp_free(ptr, 0);
     }
     /**
+     * Extract every WinHelp internal file.
+     * @returns {WasmNamedBytes[]}
+     */
+    extract_all() {
+        const ret = wasm.hlp_extract_all(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
      * Extract a WinHelp internal file by name, or `undefined`.
      * @param {string} name
      * @returns {Uint8Array | undefined}
@@ -589,16 +599,6 @@ export class Hlp {
             wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
         }
         return v2;
-    }
-    /**
-     * Extract every WinHelp internal file.
-     * @returns {WasmNamedBytes[]}
-     */
-    extract_all() {
-        const ret = wasm.hlp_extract_all(this.__wbg_ptr);
-        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
-        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
-        return v1;
     }
     /**
      * WinHelp internal file entries (empty for QuickHelp).
@@ -845,6 +845,157 @@ export class Lit {
     }
 }
 if (Symbol.dispose) Lit.prototype[Symbol.dispose] = Lit.prototype.free;
+
+/**
+ * Incremental codec decoder state (incremental engine state only).
+ *
+ * ```js
+ * const dec = new StreamDecoder("zstd");
+ * const a = dec.push(chunk1);          // decoded bytes available so far
+ * const b = dec.push(chunk2, true);    // feed + finish, returns the tail
+ * ```
+ */
+export class StreamDecoder {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        StreamDecoderFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_streamdecoder_free(ptr, 0);
+    }
+    /**
+     * Finish the stream and return the remaining plaintext.
+     * @returns {Uint8Array}
+     */
+    finish() {
+        const ret = wasm.streamdecoder_finish(this.__wbg_ptr);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v1 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        return v1;
+    }
+    /**
+     * Create a decoder for `codec`. When `expected_size` is given, finishing
+     * verifies the total decoded length matches.
+     * @param {string} codec
+     * @param {number | null} [expected_size]
+     */
+    constructor(codec, expected_size) {
+        const val2 = +(isLikeNone(expected_size) ? Number.MAX_SAFE_INTEGER : (expected_size) >>> 0);
+        const ptr0 = passStringToWasm0(codec, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.streamdecoder_new(ptr0, len0, val2);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        this.__wbg_ptr = ret[0];
+        StreamDecoderFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * Feed compressed bytes; returns the plaintext decoded so far. When
+     * `is_final` is truthy the stream is also finished and any remaining
+     * plaintext is appended to the returned bytes.
+     * @param {Uint8Array | number[]} chunk
+     * @param {boolean | null} [is_final]
+     * @returns {Uint8Array}
+     */
+    push(chunk, is_final) {
+        const ptr0 = passArray8ToWasm0(chunk, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.streamdecoder_push(this.__wbg_ptr, ptr0, len0, isLikeNone(is_final) ? 0xFFFFFF : is_final ? 1 : 0);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v2 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        return v2;
+    }
+}
+if (Symbol.dispose) StreamDecoder.prototype[Symbol.dispose] = StreamDecoder.prototype.free;
+
+/**
+ * Incremental codec encoder state (incremental engine state only).
+ *
+ * ```js
+ * const enc = new StreamEncoder("zstd", 3);
+ * const a = enc.push(chunk1);          // compressed bytes so far
+ * const b = enc.push(chunk2, true);    // feed + finish, returns the tail
+ * // or feed everything with push(chunk) and call enc.finish()
+ * ```
+ */
+export class StreamEncoder {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        StreamEncoderFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_streamencoder_free(ptr, 0);
+    }
+    /**
+     * Finish the stream and return the remaining compressed bytes.
+     * @returns {Uint8Array}
+     */
+    finish() {
+        const ret = wasm.streamencoder_finish(this.__wbg_ptr);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v1 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        return v1;
+    }
+    /**
+     * Create an encoder for `codec` at optional `level` (codec default when
+     * omitted). `chunk_size` (bytes) applies to the chunked codecs (`zstd`,
+     * `bzip2`) and defaults to [`DEFAULT_CHUNK_SIZE`].
+     * @param {string} codec
+     * @param {number | null} [level]
+     * @param {number | null} [chunk_size]
+     */
+    constructor(codec, level, chunk_size) {
+        const val2 = +(isLikeNone(level) ? 0xFFFFFF : level);
+        const val3 = +(isLikeNone(chunk_size) ? Number.MAX_SAFE_INTEGER : (chunk_size) >>> 0);
+        const ptr0 = passStringToWasm0(codec, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.streamencoder_new(ptr0, len0, val2, val3);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        this.__wbg_ptr = ret[0];
+        StreamEncoderFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * Feed plaintext bytes; returns whatever compressed bytes have been
+     * produced. When `is_final` is truthy the stream is also finished and
+     * the remaining tail (header/trailer/final block/final frame) is
+     * appended to the returned bytes.
+     * @param {Uint8Array | number[]} chunk
+     * @param {boolean | null} [is_final]
+     * @returns {Uint8Array}
+     */
+    push(chunk, is_final) {
+        const ptr0 = passArray8ToWasm0(chunk, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.streamencoder_push(this.__wbg_ptr, ptr0, len0, isLikeNone(is_final) ? 0xFFFFFF : is_final ? 1 : 0);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v2 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        return v2;
+    }
+}
+if (Symbol.dispose) StreamEncoder.prototype[Symbol.dispose] = StreamEncoder.prototype.free;
 
 /**
  * One CHM directory entry.
@@ -2099,6 +2250,28 @@ export function oab_decompress_incremental(patch, base) {
 }
 
 /**
+ * Codecs accepted by [`StreamDecoder`] (incremental engine decoders).
+ * @returns {string[]}
+ */
+export function streaming_decoder_codecs() {
+    const ret = wasm.streaming_decoder_codecs();
+    var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+    wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+    return v1;
+}
+
+/**
+ * Codecs accepted by [`StreamEncoder`] (incremental engine encoders).
+ * @returns {string[]}
+ */
+export function streaming_encoder_codecs() {
+    const ret = wasm.streaming_encoder_codecs();
+    var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+    wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+    return v1;
+}
+
+/**
  * Decompress an SZDD file.
  * @param {Uint8Array | number[]} data
  * @returns {Uint8Array}
@@ -2283,6 +2456,12 @@ const InstallShieldHeaderFinalization = (typeof FinalizationRegistry === 'undefi
 const LitFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_lit_free(ptr, 1));
+const StreamDecoderFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_streamdecoder_free(ptr, 1));
+const StreamEncoderFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_streamencoder_free(ptr, 1));
 const WasmChmFileFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmchmfile_free(ptr, 1));
