@@ -14,7 +14,7 @@
             <span class="gradient-text">Every codec. Every format.</span> Pure Rust. Zero unsafe.
           </p>
           <p class="text-lg text-light-muted dark:text-dark-muted max-w-2xl mx-auto mb-10">
-            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.168
+            One crate on crates.io &mdash; <span class="font-mono text-base">omnizip</span> 0.21.169
             &mdash; with 40 feature-gated modules: the codec family ported line by line from the
             Ruby reference, the archive formats including CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB
             and InstallShield, and recursive extraction
@@ -107,7 +107,7 @@
           </h2>
           <p class="text-light-muted dark:text-dark-muted max-w-2xl mx-auto">
             The whole engine is one published crate, <span class="font-mono text-sm">omnizip</span>
-            0.21.168 &mdash; 40 modules, each a Cargo feature. The default feature set is everything;
+            0.21.169 &mdash; 40 modules, each a Cargo feature. The default feature set is everything;
             trim the build with <span class="font-mono text-sm">default-features = false</span> and
             just the modules you need. Every dependency is optional behind the feature that calls
             it, so a trimmed build carries nothing it does not use &mdash; <span class="font-mono text-sm">features = ["lzma"]</span>
@@ -360,7 +360,7 @@ const stats = [
   { value: '40', label: 'modules in one crate' },
   { value: '0', label: 'unsafe blocks in the engine' },
   { value: '100%', label: 'byte-deterministic encoders' },
-  { value: 'v0.21.168', label: 'live on crates.io' },
+  { value: 'v0.21.169', label: 'live on crates.io' },
   { value: '565k+', label: 'crate downloads' },
   { value: 'MIT/Apache', label: 'dual licensed' },
 ]
