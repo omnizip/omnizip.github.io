@@ -101,8 +101,8 @@ const archiveErrors = archiveRows.filter((r) => r.error)
         <p>
           This page publishes codec ratios and directional throughput on the Calgary corpus for
           one Apple M1 Max host, archive create/extract measurements against libarchive
-          (<span class="font-mono">bsdtar</span>) and <span class="font-mono">7zz</span> on five
-          platform runners, and gzip one-shot versus streaming peak-memory measurements. It does
+          (<span class="font-mono">bsdtar</span>) and <span class="font-mono">7zz</span> on the
+          included platform runners, and gzip one-shot versus streaming peak-memory measurements. It does
           <strong class="text-light-text dark:text-dark-text">not</strong> yet include large-corpus
           or production-workload rankings, and the archive comparison uses one synthetic 4.06 MiB
           tree. No claim in this release says Omnizip generally beats libarchive on speed or memory.
@@ -123,7 +123,7 @@ const archiveErrors = archiveRows.filter((r) => r.error)
         <p class="text-light-muted dark:text-dark-muted mb-4 max-w-3xl">
           The archive comparison creates and extracts a synthetic tree of 4,063,316 bytes in TAR,
           TAR.GZ, ZIP and 7z. It ran on {archivePlatforms.join(', ')} in workflow run 53033573352
-          for omnizip 0.21.162. The table below shows the Linux-X64 runner; the raw JSON contains
+          for omnizip 0.21.163. The table below shows the Linux-X64 runner; the raw JSON contains
           every platform row. External tool timings include process startup, while the omnizip
           worker runs in a child process so peak resident memory can be measured. Windows runners
           did not have bsdtar or 7zz installed, so those comparison rows report tool-not-found errors.
@@ -164,10 +164,13 @@ const archiveErrors = archiveRows.filter((r) => r.error)
           <p class="text-sm text-light-muted dark:text-dark-muted mb-3 max-w-3xl">
             The raw run reports <span class="font-mono">roundtrip_ok=false</span> for
             {archiveFailures.map((r) => `${r.format}/${r.tool}/${r.mode}`).join(', ')} on
-            every platform where the row ran. The cause was the 7z number encoder setting the
-            varint terminator bit for sizes such as 16 KiB and 2 MiB; release 0.21.163 fixes
-            the encoder and adds boundary roundtrip tests. The 0.21.162 rows are published
-            unchanged, and the benchmark workflow re-runs on the next release tag.
+            the platforms where the row ran. These rows are published unchanged.
+          </p>
+        )}
+        {!archivePlatforms.includes('macOS-X64') && (
+          <p class="text-sm text-light-muted dark:text-dark-muted mb-3 max-w-3xl">
+            The macOS-X64 benchmark job was still in its reference-tool installation step when
+            this artifact set was collected, so the table covers four platforms for this run.
           </p>
         )}
         {archiveErrors.length > 0 && (
