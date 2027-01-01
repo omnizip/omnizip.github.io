@@ -1,7 +1,7 @@
 ---
-title: "Omnizip has added 7-Zip PPMd7 support, faster GLZA compression and preset-dictionary LZMA/XZ compression"
+title: "PPMd7 parity, faster GLZA and warm-start LZMA and XZ"
 date: 2026-12-29
-excerpt: "Omnizip 0.21.148 through 0.21.153 has added bidirectional support for the PPMd7 codec used by 7-Zip, faster GLZA grammar compression and preset-dictionary LZMA2 and XZ compression. The PPMd7 encoder produces the same packed sizes as 7zz on the 14-file Calgary corpus (3,141,622 bytes), the GLZA encoder reduces 32 KiB inputs in milliseconds, and the warm-start LZMA and XZ functions compress deduplicated chunks against a previous dictionary. The release line also updates the RustCrypto dependency stack, corrects the PPMd7 container header for the foreign function interface (FFI) layer and the Python and TypeScript bindings, and adds Windows native bundles for Ruby 4.1."
+excerpt: "Omnizip 0.21.148 through 0.21.153 matches 7-Zip PPMd7 packed sizes, speeds up GLZA grammar compression and adds preset-dictionary LZMA2 and XZ compression."
 stats:
   - value: "0.21.153"
     label: "The latest Rust crate release in this line is omnizip 0.21.153."
@@ -15,7 +15,7 @@ stats:
 
 ## Archives, grammars and deduplicated data require codecs that interoperate with existing tools
 
-Users who read 7-Zip archives that use PPMd7, compress grammar-structured data with GLZA, or store similar chunks through LZMA2 and XZ need codec output that interoperates with the established implementations and with the other tools that read those outputs. Omnizip 0.21.148 through 0.21.153 adds those capabilities: PPMd7 follows the 7-Zip model and container, GLZA reduces batch overhead in the grammar builder, and the LZMA2 and XZ application programming interfaces (APIs) accept a preset dictionary for warm-start compression. The same line updates the dependency stack and corrects the PPMd7 container header used by the FFI layer and the Python and TypeScript bindings.
+If you read 7-Zip archives that use PPMd7, compress grammar-structured data with GLZA, or store similar chunks through LZMA2 and XZ, you need codec output that interoperates with the established implementations and with the other tools that read those outputs. Omnizip has added 7-Zip PPMd7 support, faster GLZA compression and preset-dictionary LZMA/XZ compression in releases 0.21.148 through 0.21.153. PPMd7 follows the 7-Zip model and container, GLZA reduces batch overhead in the grammar builder, and the LZMA2 and XZ application programming interfaces (APIs) accept a preset dictionary for warm-start compression. The same line updates the dependency stack and corrects the PPMd7 container header used by the FFI layer and the Python and TypeScript bindings. Do you need PPMd7 archives written by 7-Zip to open in Omnizip, or Omnizip archives to open in 7-Zip? Both directions are covered below.
 
 ## PPMd7 matches the 7-Zip Ppmd7 format and packed sizes
 
@@ -28,7 +28,7 @@ The PPMd7 codec is now a port of 7-Zip's public-domain Ppmd7 implementation, whi
 | Decode throughput | 0.3–0.5 MiB/s | **~14 MiB/s** |
 | Encode throughput | 0.3–1.5 MiB/s | **~14 MiB/s** |
 
-`SevenZipReader` decodes `PPMd` folders, and `SevenZipWriter` gains `SevenZipMethod::Ppmd`, so 7z archives that use PPMd work in both directions. The container consists of a 14-byte header, containing `PPMD\0`, the order, the arena size and the uncompressed size, around the raw 7z Ppmd7 stream. The change addresses issue [#897](https://github.com/omnizip/omnizip-rs/issues/897) in release 0.21.150.
+`SevenZipReader` decodes `PPMd` folders, and `SevenZipWriter` gains `SevenZipMethod::Ppmd`, so 7z archives that use PPMd work in both directions. The container consists of a 14-byte header, containing `PPMD\0`, the order, the arena size and the uncompressed size, around the raw 7z Ppmd7 stream. The change addresses issue [#897](https://github.com/omnizip/omnizip-rs/issues/897) in release 0.21.150. When you use 7-Zip with the same order and memory size, the packed sizes match.
 
 ## GLZA encodes at approximately 1.8 MiB/s on a 1 MiB text corpus
 
@@ -40,11 +40,11 @@ The GLZA grammar builder no longer rebuilds a comparison-sorted suffix array for
 | DNA | 0.2991 | **0.2970** | 19.19 s | **17 ms** |
 | All zero | 0.0398 | **0.0024** | 36 ms | 7 ms |
 
-A 1 MiB text corpus encodes at approximately 1.8 MiB/s, compared with approximately 0.0044 MiB/s before the change. The change addresses issue [#901](https://github.com/omnizip/omnizip-rs/issues/901) in release 0.21.149.
+A 1 MiB text corpus encodes at approximately 1.8 MiB/s, compared with approximately 0.0044 MiB/s before the change. The change addresses issue [#901](https://github.com/omnizip/omnizip-rs/issues/901) in release 0.21.149. If you compress grammar-structured text, the speedup comes with the same wire format, so existing streams decode unchanged.
 
 ## LZMA2 and XZ support preset dictionaries for warm-start compression
 
-For deduplicated groups and workloads that compress similar chunks, LZMA2 and XZ now compress against a preset dictionary with the semantics of liblzma's `preset_dict` option.
+For deduplicated groups and workloads that compress similar chunks, LZMA2 and XZ now compress against a preset dictionary with the semantics of liblzma's `preset_dict` option. You pass the previous chunk as the prefix:
 
 ```rust
 use omnizip::lzma::encoder::lzma2::encode_lzma2_stream_with_prefix;
@@ -55,7 +55,7 @@ let stream = encode_lzma2_stream_with_prefix(&new_chunk, &options, &previous_chu
 
 The release provides the match-finder constructors `HashChainMatchFinder::new_seeded` and `Bt4MatchFinder::new_seeded`, which initialize a finder from a prefix. It also provides `LzmaCodec::compress_with_prefix`, `LzmaCodec::decompress_with_prefix`, `xz_compress_with_options_and_prefix`, `xz_decompress_with_prefix`, `encode_lzma2_stream_with_prefix` and `decode_lzma2_stream_with_prefix`; `has_static_dictionary` now returns true.
 
-Interoperability has been verified in both directions against liblzma 5.8.4's raw LZMA2 encoder and decoder with `preset_dict`. Only the final `dict_size` bytes of the prefix are used, and the first chunk is a reset-level-2 chunk with new properties and the carried dictionary. XZ has no field for a preset dictionary, so warmed streams decode with the same prefix, while cold streams remain compatible with `xz -d`.
+We verified interoperability in both directions against liblzma 5.8.4's raw LZMA2 encoder and decoder with `preset_dict`. We use only the final `dict_size` bytes of the prefix, and the first chunk is a reset-level-2 chunk with new properties and the carried dictionary. XZ doesn't have a field for a preset dictionary, so warmed streams decode with the same prefix, while cold streams remain compatible with `xz -d`.
 
 The max-ratio path also benefits from an output-identical speed increase. The binary-tree match finder sizes its cyclic window to the buffer, and the walk hot loops hoist their local variables. On a 6.36 MiB source corpus, level 9 encoding decreased from 3.76 s to 3.11 s, and the LimniFS max-ratio options decreased from 3.85 s to 2.94 s; the 4-byte fixed cost decreased from 64 ms to 8 ms. The remaining bound is documented in `docs/lzma-warm-start.md`: the binary-tree tree walk is memory-latency bound at approximately 7.13 steps per byte, within approximately 10% of C XZ in instruction count, and a change to the parse would change the output bytes. The change addresses issue [#902](https://github.com/omnizip/omnizip-rs/issues/902) in release 0.21.151.
 
@@ -63,9 +63,13 @@ The max-ratio path also benefits from an output-identical speed increase. The bi
 
 Release 0.21.148 updates the cryptographic dependencies to the RustCrypto 0.11 series, including `sha2` 0.11, `sha1` 0.11, `md-5` 0.11, `hmac` 0.13, `pbkdf2` 0.13, `digest` 0.11, `aes` 0.9, `ctr` 0.10, `cipher` 0.5 and `thiserror` 2. The change brings consumers such as LimniFS onto one RustCrypto stack instead of two, and the declared minimum supported Rust version follows the 0.11 floor at `rust-version = "1.85"` ([#928](https://github.com/omnizip/omnizip-rs/issues/928)).
 
-The 7-Zip-compatible PPMd7 header places the arena size at bytes 6 through 10 and the uncompressed size at bytes 10 through 14. The unknown-length decode path used by the Ruby tier and the Python and TypeScript bindings read the previous offset, so PPMd7 decoding through the FFI layer failed with a size mismatch. Release 0.21.153 corrects the header handling in `omnizip-ffi`, `omnizip-py` and `omnizip-ts` and adds regression tests ([#939](https://github.com/omnizip/omnizip-rs/pull/939)). The Ruby gem release 0.4.53 also adds Windows native bundles for Ruby 4.1 through magnus 0.9.5, which fixes the 64-bit `rb_len_t` build.
+The 7-Zip-compatible PPMd7 header places the arena size at bytes 6 through 10 and the uncompressed size at bytes 10 through 14. The unknown-length decode path used by the Ruby tier and the Python and TypeScript bindings read the previous offset, so PPMd7 decoding through the FFI layer failed with a size mismatch. Release 0.21.153 corrects the header handling in `omnizip-ffi`, `omnizip-py` and `omnizip-ts` and adds regression tests ([#939](https://github.com/omnizip/omnizip-rs/pull/939)). The Ruby gem release 0.4.53 also adds Windows native bundles for Ruby 4.1 through magnus 0.9.5, which fixes the 64-bit `rb_len_t` build. If you decode PPMd7 through the FFI layer, the Python package or the TypeScript package, upgrade to 0.21.153 or later.
 
 The `omnizip::zpaq` module remains Omnizip's own format, and interoperability with the third-party `zpaq` 7.15 command-line format is outside the project's scope ([#900](https://github.com/omnizip/omnizip-rs/issues/900)).
+
+## Limitations and compatibility
+
+Only the final `dict_size` bytes of the prefix are used, and a warmed XZ stream decodes only with the same prefix because XZ doesn't have a field for a preset dictionary; cold streams remain compatible with `xz -d`. The max-ratio tree walk is memory-latency bound at approximately 7.13 steps per byte, within approximately 10% of C XZ in instruction count, and a change to the parse would change the output bytes. The `omnizip::zpaq` module remains Omnizip's own format, and interoperability with the third-party `zpaq` 7.15 command-line format is outside the project's scope. Release 0.21.153 corrects the PPMd7 header handling in the FFI, Python and TypeScript layers; the Ruby gem needs release 0.4.53 for the 0.21.153 engine and the Windows native bundles for Ruby 4.1. The RustCrypto 0.11 update sets the minimum supported Rust version at 1.85.
 
 ## The releases are available through the following channels
 

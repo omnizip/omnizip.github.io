@@ -1,7 +1,7 @@
 ---
-title: "Omnizip has added large-window Brotli encoding and WebAssembly (wasm32) support, and has accelerated Zstandard, LZ4 and libdeflate compression"
+title: "Large-window Brotli, wasm32 support and faster Zstandard, LZ4 and libdeflate"
 date: 2026-12-31
-excerpt: "Omnizip 0.21.154 through 0.21.160 has added large-window Brotli encoding for inputs that require window sizes above 16 MiB, WebAssembly (wasm32) support for codec paths, an opt-in fast LZMA warm-start mode, and faster Zstandard (Zstd), LZ4, LZ4HC and libdeflate compression. Measured output on the 3,251,493-byte Calgary corpus and on 100 MB of enwik8 is reported against Zstandard 1.6.0, libdeflate-gzip 1.25, lz4 1.11.1, xz 5.8.4 and brotli 1.2.1. The release line has also improved LZMA level 9 compression, corrected a block-type switch defect in large-window quality-11 Brotli streams, and flattened the archive format API so every format is a normal top-level module and recursive extraction remains a separate feature."
+excerpt: "Omnizip 0.21.154 through 0.21.160 adds large-window Brotli, wasm32 codec paths, fast LZMA warm start and faster Zstandard, LZ4, LZ4HC and libdeflate."
 stats:
   - value: "0.21.154–0.21.160"
     label: "The release line spans omnizip 0.21.154 through 0.21.160."
@@ -15,11 +15,28 @@ stats:
 
 ## Large inputs, browser targets and reference-level efficiency define the requirements
 
-Workloads that compress solid groups above 16 MiB with Brotli require window sizes that exceed the standard 24-bit limit; applications compiled for WebAssembly (wasm32) require codec paths that do not call a native wall clock; and production systems that compare encoders with the reference command-line tools expect competitive speed without a loss of ratio. Omnizip 0.21.154 through 0.21.160 adds large-window Brotli encoding, removes the wall-clock dependency from wasm32 codec paths, adds an opt-in fast LZMA warm-start mode, and accelerates Zstandard (Zstd), LZ4, LZ4HC, libdeflate and LZMA while recording the measured results against the reference implementations.
+If you compress solid groups above 16 MiB with Brotli, you need window sizes that exceed the standard 24-bit limit. If you compile applications for WebAssembly (wasm32), your codec paths must not call a native wall clock. If your production systems compare encoders with the reference command-line tools, you expect competitive speed without a loss of ratio. Omnizip has added large-window Brotli encoding, removed the wall-clock dependency from wasm32 codec paths, and added an opt-in fast LZMA warm-start mode across releases 0.21.154 through 0.21.160. The same release line accelerates Zstandard (Zstd), LZ4, LZ4HC, libdeflate and LZMA. We record the measured results against the reference implementations below.
 
 ## Large-window Brotli encoding supports window sizes from WBITS 25 to 30
 
-`BrotliOptions { quality: Some(11), window_size: Some(26), .. }` now selects the RFC 7932 large-window encoding format with WBITS values from 25 through 30. The stream uses the 14-bit header with the large-window flag, the full `(1 << window_size) - 16` backward-distance window and the large-window distance alphabet. The decoder accepts both the standard WBITS 24 streams and the large-window streams. The standard WBITS 24 format remains the default, and its output is unchanged.
+`BrotliOptions { quality: Some(11), window_size: Some(26), .. }` now selects the RFC 7932 large-window encoding format with WBITS values from 25 through 30. You select a large window explicitly with the codec API:
+
+```rust
+use omnizip::brotli::{BrotliCodec, BrotliOptions};
+use omnizip::codecs::Codec;
+
+// WBITS 26 selects the RFC 7932 large-window format.
+let options = BrotliOptions {
+    quality: Some(11),
+    window_size: Some(26),
+    ..BrotliOptions::default()
+};
+let packed = BrotliCodec::new()
+    .compress_with_options(&input, options)
+    .unwrap();
+```
+
+The stream uses the 14-bit header with the large-window flag, the full `(1 << window_size) - 16` backward-distance window and the large-window distance alphabet. The decoder accepts both the standard WBITS 24 streams and the large-window streams. The standard WBITS 24 format remains the default, and its output doesn't change.
 
 The encoder seeds a history-only hash chain from the previous chunks and walks an improving-length ladder for distant matches, which prevents current-chunk occurrences from consuming shared chain slots. Large-window quality 10 and 11 use 16 MiB metablocks, the largest legal 24-bit match length, which maximizes the chunk-local H10 window and halves the number of resets. The decoder parses the 14-bit large-window header, rejects reserved flag bits and WBITS values outside the range 10 through 30, and uses the large distance alphabet with up to 1,128 symbols in both decode paths.
 
@@ -39,7 +56,7 @@ On LimniFS's 64 MiB solid groups, a warm-started encode previously cost approxim
 
 The existing prefix application programming interfaces (APIs), `encode_lzma2_stream_with_prefix`, `xz_compress_with_options_and_prefix` and `LzmaCodec::compress_with_prefix`, keep their output byte-identical. A single store-only `prime_prefix` pass replaces the duplicated stride-1 replay, while the legacy strided pass remains available when `skip_insert_stride > 1`. Pinned hashes in `tests/lzma_warm_start.rs` cover both stride 1 and stride 2.
 
-The opt-in fast entry points `encode_lzma2_stream_with_prefix_fast`, `xz_compress_with_options_and_prefix_fast` and `LzmaCodec::compress_with_prefix_fast` index every eighth prefix position and skip the historical strided replay. Their output is deterministic and decodes with the same prefix through the normal prefix decoders and liblzma `preset_dict`, but it can differ from the exact API. Priming therefore costs approximately one eighth of the exact pass. Matches anchored at unsampled prefix positions are not found, while long cross-prefix matches still appear with at most seven leading literals.
+The opt-in fast entry points `encode_lzma2_stream_with_prefix_fast`, `xz_compress_with_options_and_prefix_fast` and `LzmaCodec::compress_with_prefix_fast` index every eighth prefix position and skip the historical strided replay. Their output is deterministic and decodes with the same prefix through the normal prefix decoders and liblzma `preset_dict`, but it can differ from the exact API. Priming therefore costs approximately one eighth of the exact pass. Matches anchored at unsampled prefix positions are not found, while long cross-prefix matches still appear with at most seven leading literals. You opt in through the `_fast` entry points; if you need byte-identical warm-start output, keep the exact API.
 
 | Configuration | Cold | Exact warm | Fast warm |
 |---|---:|---:|---:|
@@ -50,7 +67,7 @@ On the 8 MiB max-ratio pair, the cold output is 2,313,340 bytes, the exact warm 
 
 ## WebAssembly (wasm32) builds execute codec paths without a wall-clock call
 
-In release 0.21.154, the codec paths called `Instant::now()` unconditionally, and on `wasm32-unknown-unknown` that call panics with the message `time not implemented on this platform`. A browser build could therefore not use the Brotli codec through the unified engine. Codec timing now goes through a `Clock` abstraction that uses `Instant` on native targets and a zero `Duration` on wasm32. The trapped `Instant::now()` calls have been removed from Brotli encode and decode, decoder selection and progress reporting. The `omnizip/tests/wasm_smoke.rs` test round-trips Brotli quality 5 and quality 11 and exercises `ProgressTracker` under Node through the `wasm-bindgen-test-runner`; the rlib and the LLVM intermediate representation contain no `Instant` or `time not implemented` references. The WebAssembly Build workflow compiles the wasm32 target and runs the Node smoke test. The change addresses issue [#944](https://github.com/omnizip/omnizip-rs/issues/944) in release 0.21.155.
+In release 0.21.154, the codec paths called `Instant::now()` unconditionally, and on `wasm32-unknown-unknown` that call panics with the message `time not implemented on this platform`. Why did browser builds fail? A browser build couldn't use the Brotli codec through the unified engine because of that panic. Codec timing now goes through a `Clock` abstraction that uses `Instant` on native targets and a zero `Duration` on wasm32. The trapped `Instant::now()` calls have been removed from Brotli encode and decode, decoder selection and progress reporting. The `omnizip/tests/wasm_smoke.rs` test round-trips Brotli quality 5 and quality 11 and exercises `ProgressTracker` under Node through the `wasm-bindgen-test-runner`; the rlib and the LLVM intermediate representation contain no `Instant` or `time not implemented` references. The WebAssembly Build workflow compiles the wasm32 target and runs the Node smoke test. The change addresses issue [#944](https://github.com/omnizip/omnizip-rs/issues/944) in release 0.21.155.
 
 ## Zstandard compression is faster and matches reference ratios
 
@@ -62,11 +79,11 @@ Release 0.21.156 and release 0.21.157 accelerate Zstandard (Zstd) encode and dec
 | Zstandard | 9 | 966,097 B | 967,667 B | **−0.16%** |
 | Zstandard | 19 | 892,070 B | 892,465 B | **−0.04%** |
 
-The reference tool is `zstd` 1.6.0 at the matching level. All rows round-trip and every encoder remains deterministic.
+The reference tool is `zstd` 1.6.0 at the matching level. All rows round-trip and every encoder remains deterministic, so you keep byte-identical output at the faster speed.
 
 ## The LZ4, LZ4HC and libdeflate encoders have been measured against reference tools
 
-Release 0.21.154 ports the reference algorithms for LZ4, LZ4HC and libdeflate and reduces their ratio differences on the Calgary corpus.
+We ported the reference algorithms for LZ4, LZ4HC and libdeflate in release 0.21.154 and reduced their ratio differences on the Calgary corpus.
 
 | Codec | Level | Before | After | Reference tool |
 |---|---|---:|---:|---|
@@ -75,23 +92,27 @@ Release 0.21.154 ports the reference algorithms for LZ4, LZ4HC and libdeflate an
 | libdeflate | 6 | +0.80% (17.3 MiB/s encode) | **+0.005%** | libdeflate-gzip 1.25 |
 | libdeflate | 9 | +1.30% (9.1 MiB/s encode) | **+0.005%** | libdeflate-gzip 1.25 |
 
-The LZ4 port adds the version 1.11 post-match resume test from `lz4.c`, which tests the position after the previous occurrence of `ip-1` with an 8-byte comparison before probing the hash table. The LZ4HC port follows `LZ4HC_compress_hashChain` with 4-byte hash chains, lazy overlap search, backward match extension and the per-level search-depth table of 4 through 256 attempts. The libdeflate port adds the `hc_matchfinder`, lazy and lazy2 parsers with the minimum-match-length heuristic, and the observation-based adaptive block splitter from the earlier release. Release 0.21.157 further reduces the libdeflate difference by recalculating the minimum match length from the running literal distribution at each block boundary ([#960](https://github.com/omnizip/omnizip-rs/pull/960)).
+If you use LZ4HC at level 9, encode throughput rises from 10.4 MiB/s to 26.9 MiB/s while the ratio difference falls from +2.05% to +0.008%. The LZ4 port adds the version 1.11 post-match resume test from `lz4.c`, which tests the position after the previous occurrence of `ip-1` with an 8-byte comparison before probing the hash table. The LZ4HC port follows `LZ4HC_compress_hashChain` with 4-byte hash chains, lazy overlap search, backward match extension and the per-level search-depth table of 4 through 256 attempts. The libdeflate port adds the `hc_matchfinder`, lazy and lazy2 parsers with the minimum-match-length heuristic, and the observation-based adaptive block splitter from the earlier release. Release 0.21.157 further reduces the libdeflate difference by recalculating the minimum match length from the running literal distribution at each block boundary ([#960](https://github.com/omnizip/omnizip-rs/pull/960)).
 
 Release 0.21.157 also raises the LZMA level 9 nice length to 273, matching `xz -9e` ([#958](https://github.com/omnizip/omnizip-rs/pull/958)). The level 9 Calgary output changes from 852,840 bytes to 851,764 bytes, compared with 850,592 bytes from xz 5.8.4, which is a delta of +0.14%.
 
 ## The release line also fixes a Brotli large-window block-switch defect
 
-Release 0.21.158 corrects a defect in the block-type switch metadata of quality-11 large-window Brotli streams ([#963](https://github.com/omnizip/omnizip-rs/pull/963), fixing issue [#959](https://github.com/omnizip/omnizip-rs/issues/959)). The encoder stored the switch codes in a `Vec<u8>`, although an explicit code is `type + 2` and can reach 257 with 256 block types. On a 33,622,491-byte input at quality 11 and window 26, the second 16 MiB chunk used 255 command block types, and the explicit code 256 for type 254 wrapped to 0 when stored in the byte vector. The decoder interpreted the wrapped code as the second-last type and desynchronised near the end of the chunk. The switch code vectors now use `u16`, and a unit test covers codes 256 and 257. The fixed encoder produces a 6,836,149-byte stream that the Omnizip decoder and reference brotli 1.2.1 decode to the original bytes; the previous 6,836,148-byte stream was rejected by both decoders.
+Release 0.21.158 corrects a defect in the block-type switch metadata of quality-11 large-window Brotli streams ([#963](https://github.com/omnizip/omnizip-rs/pull/963), fixing issue [#959](https://github.com/omnizip/omnizip-rs/issues/959)). The encoder stored the switch codes in a `Vec<u8>`, although an explicit code is `type + 2` and can reach 257 with 256 block types. On a 33,622,491-byte input at quality 11 and window 26, the second 16 MiB chunk used 255 command block types, and the explicit code 256 for type 254 wrapped to 0 when stored in the byte vector. The decoder interpreted the wrapped code as the second-last type and desynchronised near the end of the chunk. The switch code vectors now use `u16`, and a unit test covers codes 256 and 257. The fixed encoder produces a 6,836,149-byte stream that the Omnizip decoder and reference brotli 1.2.1 decode to the original bytes; the previous 6,836,148-byte stream was rejected by both decoders. If you encode large inputs at quality 11 with window 26, upgrade to 0.21.158 or later.
 
 Release 0.21.156 also corrects a Brotli quality 10 and 11 continuation defect, where a continuation chunk could reuse a stale short distance-code hint from the previous chunk and produce incorrect decoded bytes. The hint is now validated against the repcode buffer or resolved fresh ([#954](https://github.com/omnizip/omnizip-rs/pull/954)). Release 0.21.154 includes a follow-up fix for a streaming DEFLATE regression introduced by the adaptive block planner, so the streaming encoder again produces blocks consistent with the one-shot encoder ([#948](https://github.com/omnizip/omnizip-rs/pull/948)).
 
 ## Release 0.21.159 flattens the archive format modules and keeps extraction separate
 
-Release 0.21.159 removes the vendor-named format grouping. CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield are now top-level `omnizip::cab`, `omnizip::chm`, `omnizip::hlp`, `omnizip::lit`, `omnizip::kwaj`, `omnizip::szdd`, `omnizip::oab` and `omnizip::installshield` modules, each with its own Cargo feature beside `zip`, `tar`, `sevenzip`, `rar`, `iso`, `xar`, `cpio`, `rpm` and `ole`. Shared format detection, validation, streaming and error types live in `omnizip::format_support`, and format detection uses the unified `FormatKind` returned by `detect_format`. The Python package exposes the format classes at the top level of `omnizip`, the TypeScript package uses the same flat classes and `detect_format`, and the Ruby gem names its native extension `formats_native`, its executable `omnizip-formats` and its environment variables `OMNIZIP_FORMATS_PURE_RUBY` and `OMNIZIP_FORMATS_NATIVE`. Recursive archive extraction remains the separate `extraction` feature in Rust, `omnizip.extraction` in Python, the `extraction` object in TypeScript and `Omnizip::Extraction` in Ruby. 
+Release 0.21.159 removes the vendor-named format grouping. CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield are now top-level `omnizip::cab`, `omnizip::chm`, `omnizip::hlp`, `omnizip::lit`, `omnizip::kwaj`, `omnizip::szdd`, `omnizip::oab` and `omnizip::installshield` modules, each with its own Cargo feature beside `zip`, `tar`, `sevenzip`, `rar`, `iso`, `xar`, `cpio`, `rpm` and `ole`. Shared format detection, validation, streaming and error types live in `omnizip::format_support`, and format detection uses the unified `FormatKind` returned by `detect_format`. With 0.21.159 you can import every format as a normal top-level module. The Python package exposes the format classes at the top level of `omnizip`, the TypeScript package uses the same flat classes and `detect_format`, and the Ruby gem names its native extension `formats_native`, its executable `omnizip-formats` and its environment variables `OMNIZIP_FORMATS_PURE_RUBY` and `OMNIZIP_FORMATS_NATIVE`. Recursive archive extraction remains the separate `extraction` feature in Rust, `omnizip.extraction` in Python, the `extraction` object in TypeScript and `Omnizip::Extraction` in Ruby.
 
 ## Release 0.21.160 uses the extraction namespace everywhere
 
-Release 0.21.160 renames the recursive extraction feature from `nested` to `extraction` in every runtime. The Rust crate exposes `omnizip::extraction` with the `extraction` Cargo feature, the Python package exposes `omnizip.extraction`, and the TypeScript package exposes the `extraction` object with `extract` and `extractRecursive`. The Ruby gem renames its native extension to `extraction_native`, its executable to `omnizip-extraction`, and its environment variables to `OMNIZIP_EXTRACTION_PURE_RUBY` and `OMNIZIP_EXTRACTION_NATIVE`, matching the `Omnizip::Extraction` namespace and the `/extraction` documentation page. The feature remains separate from the format layer.
+Release 0.21.160 renames the recursive extraction feature from `nested` to `extraction` in every runtime. The Rust crate exposes `omnizip::extraction` with the `extraction` Cargo feature, the Python package exposes `omnizip.extraction`, and the TypeScript package exposes the `extraction` object with `extract` and `extractRecursive`. The Ruby gem renames its native extension to `extraction_native`, its executable to `omnizip-extraction`, and its environment variables to `OMNIZIP_EXTRACTION_PURE_RUBY` and `OMNIZIP_EXTRACTION_NATIVE`, matching the `Omnizip::Extraction` namespace and the `/extraction` documentation page. If you use recursive extraction, the namespace is now `extraction` in every runtime. The feature remains separate from the format layer.
+
+## Limitations and compatibility
+
+Large-window Brotli streams are not standard WBITS 24 streams; you need a decoder that accepts the RFC 7932 large-window extension, and Omnizip's decoder accepts both formats. The standard WBITS 24 format remains the default and its output is unchanged. The fast LZMA warm-start mode can produce different bytes from the exact prefix API. It does not find matches anchored at unsampled prefix positions; use the exact APIs when a byte-identical warm-start result matters. On wasm32, the `Clock` abstraction returns a zero `Duration`, so codec timing is not available there; the codec paths themselves operate without a wall-clock call. Release 0.21.159 removes the vendor-named format grouping, and recursive extraction remains a separate `extraction` feature rather than part of the format layer. The ratios and throughput figures above come from the listed Calgary, enwik8 and fixture inputs on the listed reference versions; they are measurements on those inputs, not a guarantee for other data.
 
 ## The releases are available through the following channels
 
