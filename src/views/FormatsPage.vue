@@ -257,9 +257,13 @@ const features = [
 ]
 
 const containers = [
-  { name: 'ZIP', variant: 'rw', access: 'Read & write', description: 'ZIP and ZIP64 — verified past 4 GiB and 65,535 entries; WinZip AES; deterministic creation' },
-  { name: 'TAR', variant: 'rw', access: 'Read & write', description: 'POSIX/pax extensions; deterministic creation; streaming reader with entry data offsets; compressed tar (.gz/.bz2/.xz/.zst)' },
-  { name: '7z', variant: 'rw', access: 'Read & write', description: 'Solid archives, multi-volume output and 7zAES encryption' },
+  { name: 'ZIP', variant: 'rw', access: 'Read & write', description: 'ZIP and ZIP64 — verified past 4 GiB and 65,535 entries; WinZip AES; methods 0/8/9/12/14/93/95/98 (Store, Deflate, Deflate64, BZip2, LZMA, Zstd, XZ, PPMd); deterministic creation' },
+  { name: 'TAR', variant: 'rw', access: 'Read & write', description: 'POSIX/pax extensions; deterministic creation; streaming reader with entry data offsets; compressed tar (.gz/.bz2/.xz/.zst); GNU sparse maps validated and rejected explicitly from extraction until reconstruction is implemented' },
+  { name: '7z', variant: 'rw', access: 'Read & write', description: 'Solid archives, multi-volume output, 7zAES encryption and a Delta/BCJ filter pipeline (x86, ARM, ARMThumb, ARM64, PPC, IA64, SPARC)' },
+  { name: 'ar / .deb', variant: 'rw', access: 'Read & write / .deb layout read', description: 'GNU and BSD ar long names and deterministic ar writer; .deb validation of debian-binary plus control.tar.* and data.tar.* members' },
+  { name: 'LHA / LZH', variant: 'rw', access: 'Read & read-stored write', description: 'Header levels 0–3, -lh0-/-lh5-/-lh6-/-lh7- decoding and deterministic stored -lh0- writing' },
+  { name: 'WARC', variant: 'rw', access: 'Read & write', description: 'WARC 1.x record parsing and deterministic record writing' },
+  { name: 'mtree', variant: 'read', access: 'Manifest read / verify / write', description: 'BSD mtree parser, filesystem verification and canonical writer' },
   { name: 'RAR4', variant: 'rw', access: 'Read all / write basic', description: 'Reads LZSS, PPMd and VM filters; writes STORE, FASTEST and NORMAL' },
   { name: 'RAR5', variant: 'rw', access: 'Read & write', description: 'AES-256, encrypted headers, solid archives, multi-volume and recovery' },
   { name: 'CPIO', variant: 'rw', access: 'Read & write', description: 'newc and CRC formats — also the payload container inside RPM' },
@@ -292,7 +296,7 @@ const algorithms = [
 
 const codecs = [
   { name: 'LZMA / LZMA2', desc: 'LZMA, XZ, lzip and lzma-alone containers' },
-  { name: 'ZSTD', desc: 'Zstandard frames, dictionaries and bounded-window streaming' },
+  { name: 'ZSTD', desc: 'Zstandard frames, dictionaries, bounded-window streaming, seekable frames, patch-from/prefix and RFC 9842 dcz framing' },
   { name: 'Brotli', desc: 'RFC 7932 quality 0–11 and large-window encoding' },
   { name: 'DEFLATE', desc: 'zlib, gzip and raw with resumable decoding' },
   { name: 'Deflate64', desc: 'ZIP method 9 with a 64 KB window' },
