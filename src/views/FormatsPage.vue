@@ -257,7 +257,7 @@ const features = [
 ]
 
 const containers = [
-  { name: 'ZIP', variant: 'rw', access: 'Read & write', description: 'ZIP and ZIP64 — verified past 4 GiB and 65,535 entries; WinZip AES; methods 0/8/9/12/14/93/95/98 (Store, Deflate, Deflate64, BZip2, LZMA, Zstd, XZ, PPMd); deterministic creation' },
+  { name: 'ZIP', variant: 'rw', access: 'Read & write', description: 'ZIP and ZIP64 — verified past 4 GiB and 65,535 entries; WinZip AES; methods 0/8/9/12/14/93/95/98/99 (Store, Deflate, Deflate64, BZip2, LZMA, Zstd, XZ, PPMd, IPA LZFSE); deterministic IDML/EPUB package mode and bounded reader policy' },
   { name: 'TAR', variant: 'rw', access: 'Read & write', description: 'POSIX/pax extensions; deterministic creation; streaming reader with entry data offsets; compressed tar (.gz/.bz2/.xz/.zst); GNU sparse maps validated and rejected explicitly from extraction until reconstruction is implemented' },
   { name: '7z', variant: 'rw', access: 'Read & write', description: 'Solid archives, multi-volume output, 7zAES encryption and a Delta/BCJ filter pipeline (x86, ARM, ARMThumb, ARM64, PPC, IA64, SPARC)' },
   { name: 'ar / .deb', variant: 'rw', access: 'Read & write / .deb layout read', description: 'GNU and BSD ar long names and deterministic ar writer; .deb validation of debian-binary plus control.tar.* and data.tar.* members' },
@@ -297,6 +297,8 @@ const algorithms = [
 const codecs = [
   { name: 'LZMA / LZMA2', desc: 'LZMA, XZ, lzip and lzma-alone containers' },
   { name: 'ZSTD', desc: 'Zstandard frames, dictionaries, bounded-window streaming, seekable frames, patch-from/prefix and RFC 9842 dcz framing' },
+  { name: 'bzip3', desc: 'BWT + LZP + RLE + context-mixing, file and frame formats' },
+  { name: 'LZFSE', desc: 'Apple LZFSE/LZVN/FSE blocks; ZIP method 99 IPA' },
   { name: 'Brotli', desc: 'RFC 7932 quality 0–11 and large-window encoding' },
   { name: 'DEFLATE', desc: 'zlib, gzip and raw with resumable decoding' },
   { name: 'Deflate64', desc: 'ZIP method 9 with a 64 KB window' },
