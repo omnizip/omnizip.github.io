@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import data from '../data/benchmarks-2026-12-21.json'
 import archiveData from '../../public/data/archive-compare-2027-01-01.json'
 import memoryData from '../../public/data/memory-scaling-2027-01-01.json'
+import largeData from '../../public/data/large-corpora-2027-01-01.json'
 
 const ratio = (v) => (v === null || v === undefined ? '—' : Number(v).toFixed(4))
 const speed = (v) => (v === null || v === undefined ? '—' : Number(v).toFixed(1))
@@ -26,6 +27,7 @@ const fmtNum = (v, digits = 1) => (v === null || v === undefined ? '—' : Numbe
 const fmtBool = (v) => (v === null || v === undefined ? '—' : v ? 'yes' : 'no')
 const archiveFailures = archiveRows.filter((r) => r.roundtrip_ok === false)
 const archiveErrors = archiveRows.filter((r) => r.error)
+const largeRows = largeData.rows
 ---
 
 <BaseLayout
@@ -224,6 +226,59 @@ const archiveErrors = archiveRows.filter((r) => r.error)
           Raw data: <a href="/data/memory-scaling-2027-01-01.json" class="text-brand-primary hover:underline">download memory-scaling-2027-01-01.json</a>.
           These rows are single-run shared-runner measurements; they show the memory shape
           of one-shot versus streaming code, not a ranking against libarchive.
+        </p>
+      </section>
+
+      <!-- Large corpora -->
+      <section id="large-corpora" class="mb-12">
+        <h2 class="text-2xl font-bold mb-2 text-light-text dark:text-dark-text">Silesia and enwik8 large-corpus comparisons</h2>
+        <p class="text-light-muted dark:text-dark-muted mb-4 max-w-3xl">
+          A representative codec set compared against reference CLIs on the full Silesia corpus
+          ({largeData.corpora.silesia.bytes.toLocaleString('en-US')} bytes) and enwik8
+          ({largeData.corpora.enwik8.bytes.toLocaleString('en-US')} bytes), single iteration,
+          Ubuntu runner. All rows round-trip and report deterministic output; level mappings and
+          reference-tool notes are preserved in the raw JSON. Timing columns are directional on
+          the shared runner; ratios are exact.
+        </p>
+        <div class="glass-card overflow-x-auto mb-4">
+          <table class="bench-table w-full text-sm">
+            <thead>
+              <tr>
+                <th scope="col" class="text-left">Codec</th>
+                <th scope="col" class="text-right">Level</th>
+                <th scope="col" class="text-left">Corpus</th>
+                <th scope="col" class="text-right">Input bytes</th>
+                <th scope="col" class="text-right">omnizip ratio</th>
+                <th scope="col" class="text-right">ref ratio</th>
+                <th scope="col" class="text-right">omnizip enc MiB/s</th>
+                <th scope="col" class="text-right">ref enc MiB/s</th>
+                <th scope="col" class="text-right">omnizip dec MiB/s</th>
+                <th scope="col" class="text-right">ref dec MiB/s</th>
+                <th scope="col" class="text-left">Reference</th>
+              </tr>
+            </thead>
+            <tbody>
+              {largeRows.map((r) => (
+                <tr>
+                  <td class="font-mono">{r.codec}</td>
+                  <td class="text-right font-mono">{r.level}</td>
+                  <td class="font-mono">{r.corpus}</td>
+                  <td class="text-right font-mono">{r.input_bytes.toLocaleString('en-US')}</td>
+                  <td class="text-right font-mono">{ratio(r.ours_ratio)}</td>
+                  <td class="text-right font-mono">{ratio(r.ref_ratio)}</td>
+                  <td class="text-right font-mono">{speed(r.ours_encode_mib_s)}</td>
+                  <td class="text-right font-mono">{speed(r.ref_encode_mib_s)}</td>
+                  <td class="text-right font-mono">{speed(r.ours_decode_mib_s)}</td>
+                  <td class="text-right font-mono">{speed(r.ref_decode_mib_s)}</td>
+                  <td class="font-mono">{r.reference}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm text-light-muted dark:text-dark-muted mb-6">
+          Raw data: <a href="/data/large-corpora-2027-01-01.json" class="text-brand-primary hover:underline">download large-corpora-2027-01-01.json</a>
+          (workflow run 53089356166 for omnizip 0.21.165 on 2027-01-01).
         </p>
       </section>
 
