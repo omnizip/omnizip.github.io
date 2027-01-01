@@ -1,7 +1,7 @@
 ---
-title: "Omnizip has added support for cabinet, compiled help, eBook and installer archive formats"
+title: "Cabinet, help, eBook and installer formats are now available"
 date: 2026-01-15
-excerpt: "Omnizip reads eight archive and help formats through one Rust engine and its Ruby, Python and TypeScript bindings: cabinet (CAB) files, compiled HTML Help (CHM), WinHelp and QuickHelp (HLP), LIT eBooks, the SZDD and KWAJ single-file compressor formats, Exchange Offline Address Books (OAB) and InstallShield 5 and later cabinet sets. Seven of the eight formats are supported in both directions, while InstallShield cabinet sets are read and extracted. Compatibility is measured with 73 parity tests against libmspack, and the Rust engine supplies validation at three depths, an in-place modifier and a repair and salvage path."
+excerpt: "Omnizip reads and writes eight archive and help formats, from CAB and CHM to LIT and InstallShield, through one Rust engine and its bindings."
 stats:
   - value: "8"
     label: "Omnizip supports eight archive and help formats."
@@ -15,11 +15,13 @@ stats:
 
 ## Cabinet, help, eBook and installer archive formats remain in use in installers and documentation
 
-Cabinet files, compiled HTML Help, Windows Help, LIT eBooks, single-file compressed installation media, Offline Address Books and InstallShield cabinet sets remain present in installers, enterprise documentation, Exchange data and legacy media. `libmspack` and `cabextract` read some of these formats, while tools that create valid CHM files or rebuild multi-part cabinet sets are rare.
+Do you still ship installers or documentation that contain `.cab`, `.chm`, `.hlp` or `.lit` files? Cabinet files, compiled HTML Help, Windows Help, LIT eBooks, single-file compressed installation media, Offline Address Books and InstallShield cabinet sets remain present in installers, enterprise documentation, Exchange data and legacy media. `libmspack` and `cabextract` read some of these formats, while tools that create valid CHM files or rebuild multi-part cabinet sets are rare.
 
-Omnizip provides read and write support for this format family in both the pure-Ruby reference implementation and the Rust engine. The implementation covers the formats supported by `libmspack` and `cabextract`, and it adds writers, validation, modification, repair and salvage operations through the unified Omnizip API. This article describes the format layer in the current unified `omnizip` packages.
+Omnizip has added support for cabinet, compiled help, eBook and installer archive formats in both the pure-Ruby reference implementation and the Rust engine. If you maintain an installer pipeline, migrate legacy documentation or inspect Exchange data, you can read, validate, modify, repair and salvage these formats through the unified Omnizip API. Our implementation covers the formats supported by `libmspack` and `cabextract`, and it adds writers, validation, modification, repair and salvage operations. This article describes the format layer in the current unified `omnizip` packages.
 
 ## Omnizip reads and writes eight archive and help format families
+
+You can work with all eight families through the same API:
 
 | Format | Scope |
 |---|---|
@@ -35,6 +37,8 @@ Omnizip provides read and write support for this format family in both the pure-
 Seven of the eight formats are complete in both directions; InstallShield cabinet sets are read and extracted. The five compression methods range from plain storage and a 4 KiB-window LZSS to MSZIP over DEFLATE, LZX with x86 call-target preprocessing, and Quantum adaptive arithmetic coding.
 
 ## The Ruby, Rust, Python and TypeScript bindings expose the formats through one application programming interface (API)
+
+The same formats read through any binding. Choose the runtime you use:
 
 | Runtime | API |
 |---|---|
@@ -98,11 +102,13 @@ Omnizip::Formats::CAB::Compressor.new.tap { |compressor|
 
 ## The Rust engine supplies validation, repair and salvage operations
 
-Every format reader runs on the Rust engine first through the top-level format modules (`omnizip::cab`, `omnizip::chm`, `omnizip::hlp`, `omnizip::lit`, `omnizip::kwaj`, `omnizip::oab`, `omnizip::szdd` and `omnizip::installshield`), which are modules of the shared `omnizip` crate and also back the Python and TypeScript bindings. The engine contains the writers, which produce output byte-identical to the Ruby reference, a validator at quick, standard and thorough depths, a modifier that adds, updates or removes files in place, and a repair and salvage path. Compatibility is measured with 73 parity tests against `libmspack`, which report 100% compatible extraction. The command-line front end is `omnizip-formats`, with more than 30 commands across the interface.
+Every format reader runs on the Rust engine first through the top-level format modules (`omnizip::cab`, `omnizip::chm`, `omnizip::hlp`, `omnizip::lit`, `omnizip::kwaj`, `omnizip::oab`, `omnizip::szdd` and `omnizip::installshield`), which are modules of the shared `omnizip` crate and also back the Python and TypeScript bindings. The engine contains the writers, which produce output byte-identical to the Ruby reference, a validator at quick, standard and thorough depths, a modifier that adds, updates or removes files in place, and a repair and salvage path. We measure compatibility with 73 parity tests against `libmspack`, which report 100% compatible extraction. The command-line front end is `omnizip-formats`, with more than 30 commands across the interface.
+
+What happens when a damaged archive cannot be opened? The validator, modifier and repair path let the same API that extracts a clean installer report why the archive cannot be opened.
 
 ## The Rust path is faster than the pure-Ruby implementation on the measured corpus
 
-The readers and writers run on the Rust engine first through the in-gem extension `Omnizip::Formats::Native` on Ruby, `omnizip._native` on Python and WebAssembly on npm, with the pure-Ruby implementation as the fallback. The measurements below were taken on an Apple M-series machine in release builds, extracting to resolved install paths.
+The readers and writers run on the Rust engine first through the in-gem extension `Omnizip::Formats::Native` on Ruby, `omnizip._native` on Python and WebAssembly on npm, with the pure-Ruby implementation as the fallback. We measured the results below on an Apple M-series machine in release builds, extracting to resolved install paths.
 
 | Workload | Pure Ruby | Rust engine | Speedup |
 |---|---|---|---:|
@@ -111,13 +117,17 @@ The readers and writers run on the Rust engine first through the in-gem extensio
 | Apple 40 MB MSI, 360 unique paths | fails | **1.53 s** | — |
 | Apple cabinet raw, 499 files | fails | **1.21 s** | — |
 
-`cabextract` decodes the raw Apple cabinet in 0.63 s and 7-Zip decodes it in 0.62 s, because their LZX decoders are hand-tuned C implementations. Neither tool resolves MSI install paths, recurses into nested archives or embeds in a Ruby or Python process without an external process call. The pure-Ruby path could not extract the 40 MB installer.
+`cabextract` decodes the raw Apple cabinet in 0.63 s and 7-Zip decodes it in 0.62 s, because their LZX decoders are hand-tuned C implementations. Neither tool resolves MSI install paths, recurses into nested archives or embeds in a Ruby or Python process without an external process call. The pure-Ruby path couldn't extract the 40 MB installer.
 
-Setting `OMNIZIP_FORMATS_PURE_RUBY=1` forces the pure-Ruby readers. Without that variable, an engine error falls back to the pure-language implementation and the same API returns the same files.
+Setting `OMNIZIP_FORMATS_PURE_RUBY=1` forces the pure-Ruby readers. Without that variable, an engine error falls back to the pure-language implementation and the same API returns the same files. If you target a platform without a prebuilt native extension, this fallback is what keeps the library usable.
+
+## Limitations and compatibility
+
+The scope is explicit. Seven of the eight formats are complete in both directions; InstallShield cabinet sets are read and extracted but not written. The LIT support covers LIT eBooks without Digital Rights Management (DRM). The pure-Ruby path couldn't extract the 40 MB Apple installer or the raw Apple cabinet in the measurements above, so those workloads need the Rust engine. Which formats have writers? CAB, CHM, HLP, LIT, SZDD, KWAJ and OAB work in both directions; InstallShield remains read-only.
 
 ## The formats serve preservation, forensics and packaging workflows
 
-Digital preservation teams use the readers and validators when migrating legacy documentation. Forensics and malware research teams inspect installers as evidence. Packaging teams need to produce these formats for older toolchains rather than only read them, and maintainers of software that receives Offline Address Books still require OAB support. The validator, modifier and repair path allow the same API that extracts a clean installer to report why a damaged archive cannot be opened.
+If you work in digital preservation, you can use the readers and validators when migrating legacy documentation. Forensics and malware research teams inspect installers as evidence. Packaging teams need to produce these formats for older toolchains rather than only read them, and maintainers of software that receives Offline Address Books still require OAB support. The validator, modifier and repair path allow the same API that extracts a clean installer to report why a damaged archive cannot be opened.
 
 ## The product and source links are listed below
 

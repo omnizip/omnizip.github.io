@@ -1,7 +1,7 @@
 ---
 title: "Omnizip has added recursive extraction for nested archives and installers"
 date: 2026-02-25
-excerpt: "Omnizip::Extraction expands archives and installers recursively through one interface in Ruby, Rust, Python and TypeScript. The extraction module recognizes 13 archive and package formats by content, supports selective extraction during the walk, and bounds recursive descent for untrusted input. The design originated in Fontist, where it has been used in production for five years."
+excerpt: "Omnizip::Extraction walks archives inside installers across Ruby, Rust, Python and TypeScript, with content-based detection, filters and bounded descent."
 stats:
   - value: "5 years"
     label: "The extraction design has been used in production inside Fontist for five years."
@@ -15,15 +15,15 @@ stats:
 
 ## Font package installation exposes nested packaging as a recurring problem
 
-Installing a font programmatically usually requires unpacking packaging rather than handling a single font file. Fonts arrive as ZIP, 7z, TAR.GZ, Microsoft Installer (MSI) and RPM Package Manager (RPM) archives, and those archives often contain further archives. A font bundle can consist of several nested wrappers, and the outline file that the application needs may sit three levels below the top level.
+Installing a font programmatically usually means unpacking packaging rather than handling a single font file. If your application installs fonts, you know the routine: fonts arrive as ZIP, 7z, TAR.GZ, Microsoft Installer (MSI) and RPM Package Manager (RPM) archives, and those archives often contain further archives. A font bundle can consist of several nested wrappers, and the outline file that your application needs may sit three levels below the top level. Sound familiar?
 
-In 2021, Fontist needed a component that could unpack arbitrary packages recursively without a set of format-specific handlers in every caller. The extractor that was developed for that purpose became the Excavate library and was exercised for five years on real font packages, installers and nested distributions. The edge cases in the implementation therefore come from real downloads rather than synthetic fixtures.
+In 2021, Fontist needed a component that could unpack arbitrary packages recursively without a set of format-specific handlers in every caller. We developed the extractor for that purpose, and it became the Excavate library. It has been exercised for five years on real font packages, installers and nested distributions. The edge cases in the implementation therefore come from real downloads rather than synthetic fixtures.
 
-The alternative for many teams is a shell script that checks for `7z` in the container image, runs it, parses the listing and runs it again with different flags for the cabinet inside the archive. That approach fails when the binary is absent from the container, when output formats change between tool versions, or when the result must be processed inside a Ruby process rather than in a temporary directory.
+If your team's alternative is a shell script that checks for `7z` in the container image, runs it, parses the listing and runs it again with different flags for the cabinet inside the archive, you have probably seen it fail. It fails when the binary is absent from the container, when output formats change between tool versions, or when you need the result inside a Ruby process rather than in a temporary directory.
 
 ## The extraction engine walks nested archives behind one extraction interface
 
-The interface provides recursive extraction, unified format handling, selective extraction and recognition of self-extracting executables.
+The interface gives you recursive extraction, unified format handling, selective extraction and recognition of self-extracting executables.
 
 - Recursive extraction expands archives inside archives in place under their own paths and handles multiple nesting levels automatically.
 - The same extraction call handles ZIP, 7z, TAR, GZIP, XZ, BZIP2, cabinet (CAB), MSI, RPM, PKG, CPIO, XAR and OLE formats.
@@ -31,9 +31,11 @@ The interface provides recursive extraction, unified format handling, selective 
 - CAB and 7-Zip self-extracting executables are recognized and unpacked because installers frequently carry embedded archives.
 - The command-line interface `omnizip-extraction` exposes the same operations outside a language runtime.
 
-The unified interface removes the repeated dispatcher that every consumer would otherwise write: sniff the magic bytes, select a library, extract the payload and walk the output to sniff again. The detection uses content rather than the file extension, so a TAR.GZ file renamed to `.bin` remains a gzip stream to the extractor.
+The unified interface removes the repeated dispatcher that every consumer would otherwise write: sniff the magic bytes, select a library, extract the payload and walk the output to sniff again. Detection uses content rather than the file extension, so a TAR.GZ file renamed to `.bin` remains a gzip stream to the extractor.
 
 ## The four bindings expose the extractor through matching application programming interfaces (APIs)
+
+You call the same extraction through any of the four bindings:
 
 | Runtime | API |
 |---|---|
@@ -73,11 +75,11 @@ omnizip-extraction installer.msi --recursive
 omnizip-extraction fonts.7z --filter '**/*.ttf'
 ```
 
-The API returns a flat list of paths relative to the extraction root, each with its decoded content. The nesting remains visible in the paths, so the caller does not need to walk the tree separately. This article describes the format layer in the current unified `omnizip` packages.
+The API returns a flat list of paths relative to the extraction root, each with its decoded content. The nesting remains visible in the paths, so you don't need to walk the tree separately. This article describes the format layer in the current unified `omnizip` packages.
 
 ## Selection and recursive extraction are applied during extraction
 
-`extract` unpacks one level, while `extract_recursive` continues through nested archives. A single-level extraction is appropriate when the archive itself is the unit of work and nested archives should remain as files. Recursive extraction is appropriate when the archive is packaging rather than payload, such as an MSI file that contains a cabinet which contains the required font.
+Which call should you use? `extract` unpacks one level, while `extract_recursive` continues through nested archives. Use single-level extraction when the archive itself is the unit of work and nested archives should remain as files. Use recursive extraction when the archive is packaging rather than payload, such as an MSI file that contains a cabinet which contains the required font.
 
 Each layer is handled according to its format. A gzip or xz stream is decompressed and passed to the inner format it wraps. Container formats such as ZIP, TAR, CPIO, OLE and XAR are listed and their entries are extracted at the root. An RPM payload is written out as a cpio stream, a cabinet is extracted directly, and a self-extracting executable is processed through the embedded-cabinet search.
 
@@ -87,7 +89,9 @@ The file list, glob filter and predicate are applied by the walker rather than a
 
 On Ruby, the recursive walk runs in the in-gem Rust extension `Omnizip::Extraction::Native`, which uses magnus over `omnizip::extraction`. Nested archives are detected by content and expanded in place, and a sub-archive that the engine cannot parse remains a leaf file. An engine error falls back to the pure-Ruby extractors unchanged, and `OMNIZIP_EXTRACTION_PURE_RUBY=1` forces the pure-Ruby path. The same Rust walker backs the Python, TypeScript and command-line entry points.
 
-Two boundaries apply to untrusted input. Recursive descent is capped, so a composite chain such as a gzip stream inside a gzip stream inside an xz stream cannot cause unbounded descent. A sub-archive whose format the engine does not parse remains a file rather than being guessed at.
+### Limitations for untrusted input
+
+Two limitations apply to untrusted input. Recursive descent is capped, so a composite chain such as a gzip stream inside a gzip stream inside an xz stream cannot cause unbounded descent. An unsupported sub-archive remains a leaf file rather than being guessed at; the walker does not try to interpret a format it doesn't know.
 
 ## The product and source links are listed below
 

@@ -1,7 +1,7 @@
 ---
-title: "The omnizip crate provides compression codecs and archive formats in Rust without unsafe code"
+title: "The omnizip crate provides compression codecs and archive formats in Rust"
 date: 2026-08-23
-excerpt: "The omnizip crate is a single pure-Rust library with 40 feature-gated modules that cover codecs, archive formats and recursive extraction. The crate enforces #![forbid(unsafe_code)] across the workspace, contains no C libraries, produces deterministic output for identical input and parameters, and keeps a pure-Ruby reference implementation byte-identical in continuous integration. The crate is published on crates.io at version 0.21.171, and its command-line companion ozip exposes the same formats and codecs."
+excerpt: "One pure-Rust crate with 40 feature-gated modules covers codecs, archive formats and extraction, with #![forbid(unsafe_code)] and deterministic output."
 stats:
   - value: "33"
     label: "The omnizip crate contains 40 feature-gated modules."
@@ -15,18 +15,18 @@ stats:
 
 ## Rust applications need compression libraries that do not wrap external C toolchains
 
-Rust applications that handle archives and compression frequently combine several crates, shell out to command-line tools such as `xz`, `zstd` and `7zz`, or bind C libraries. Each additional dependency adds build requirements, platform constraints and a separate release cadence. Omnizip addresses that problem by providing one crate, `omnizip`, whose modules implement codecs, archive formats and extraction in pure Rust. This article describes the crate surface and verification model of release 0.21.171.
+If you write Rust applications that handle archives and compression, you have probably combined several crates, shelled out to command-line tools such as `xz`, `zstd` and `7zz`, or bound C libraries. Have you ever done all three in one project? Each additional dependency adds build requirements, platform constraints and a separate release cadence. Omnizip addresses that problem by giving you one crate, `omnizip`, whose modules implement codecs, archive formats and extraction in pure Rust. This article describes the crate surface and verification model of release 0.21.171.
 
 ## The omnizip crate contains 40 feature-gated modules
 
-`cargo add omnizip` installs one crate with 40 feature-gated modules.
+Run `cargo add omnizip` to install one crate with 40 feature-gated modules.
 
 - The codecs are `lzma` for LZMA, LZMA2, XZ and lzip; `zstd` for Zstandard; `brotli`; `deflate`; `deflate64`; `libdeflate`; `bzip2`; `lz4`; `snappy`; `ppmd` for PPMd7 and PPMd8; `zpaq`; `glza`; `fsst`; `ricepp`; `flac`; and `blosc`.
 - The archive containers are `zip` with ZIP64, `tar`, `sevenzip`, `rar`, `iso`, `xar`, `cpio`, `rpm`, `par2`, `ole` and `archive_core`.
 - The archive format modules are `cab`, `chm`, `hlp`, `lit`, `kwaj`, `szdd`, `oab` and `installshield`, each a top-level module beside `zip`, `tar` and the other containers; `extraction` provides the separate recursive extraction feature.
 - The infrastructure modules are `codecs`, which provides the shared `Codec` trait and registry; `filters`, which provides branch/call/jump (BCJ) and delta filters; `checksum`; and `crypto`.
 
-The default feature set is `all`, and a trimmed build requests only the needed modules.
+The default feature set is `all`, and a trimmed build requests only the needed modules you select.
 
 ```toml
 [dependencies]
@@ -37,7 +37,7 @@ Cross-module dependencies are declared automatically. A build with `default-feat
 
 ## The Codec trait and registry provide one dispatch interface
 
-Every codec implements the shared `Codec` trait and registers with `CodecRegistry`, so dispatch by `CodecId` does not branch per codec. Adding a codec requires a new module, a Cargo feature and one `register()` call; calling code remains unchanged.
+Every codec implements the shared `Codec` trait and registers with `CodecRegistry`, so dispatch by `CodecId` doesn't branch per codec. Adding a codec requires a new module, a Cargo feature and one `register()` call; your calling code remains unchanged.
 
 ```rust
 use omnizip::codecs::{CodecId, CodecRegistry, CompressionLevel};
@@ -70,7 +70,7 @@ let best = xz_compress_with_options(data, &options)?;
 
 ## The ozip command-line tool exercises the same engine
 
-The repository ships a command-line front end, `ozip`, which is built with `cargo build --release -p ozip`.
+The repository ships a command-line front end, `ozip`, which you build with `cargo build --release -p ozip`.
 
 ```text
 ozip xz -6 file            compress (xz/zstd/gzip/bzip2/lzip/lzma)
@@ -86,13 +86,13 @@ The command-line tool covers TAR and compressed TAR archives, ZIP, cpio, 7z, RPM
 
 ## Determinism is enforced by tests and content-addressed consumers
 
-Every codec produces byte-identical output for the same input and parameters across runs, machines and Rust versions. Content-addressed storage depends on that property: the first consumer, [LimniFS](https://github.com/limnifs/limnifs), derives every block identifier as `BLAKE3(plaintext)`, so two different byte streams for the same input would break deduplication. Tests compress twice and assert equality, encode paths use no hash-map iteration and no time-seeded randomness, and encoders operate on byte slices so that the filesystem cannot affect the output. Every source of cross-platform variation, including floating point, hash order, seeding, sort stability and locale, is listed with its mitigation.
+Every codec produces byte-identical output for the same input and parameters across runs, machines and Rust versions. If you store content by hash, that property matters: the first consumer, [LimniFS](https://github.com/limnifs/limnifs), derives every block identifier as `BLAKE3(plaintext)`, so two different byte streams for the same input would break deduplication. Our tests compress twice and assert equality, encode paths use no hash-map iteration and no time-seeded randomness, and encoders operate on byte slices so that the filesystem cannot affect the output. Every source of cross-platform variation, including floating point, hash order, seeding, sort stability and locale, is listed with its mitigation.
 
 ## Memory safety and conformance are enforced by the compiler and continuous integration
 
 The workspace enforces `#![forbid(unsafe_code)]` as a hard error, and the C application binary interface shim in `omnizip-ffi` keeps its own `#![deny(unsafe_code)]` and documents the safety contract of every entry point. Each module is pure Rust on stable without build-time code generation.
 
-The pure-Ruby reference implementation is kept as the algorithmic oracle. Continuous integration runs differential decode and encode checks over every codec against the Ruby reference, determinism checks over archive creation, property and fuzz passes over malformed input including the extraction-security corpus, the LimniFS consumer suite against every pull request, and a per-codec performance board that gates regressions. The `xz`, `zstd` and `7zz` command-line tools are also checked against the engine, so a codec that agrees with the Ruby reference but disagrees with the reference tool fails the same gate.
+We keep the pure-Ruby reference implementation as the algorithmic oracle. Our continuous integration runs differential decode and encode checks over every codec against the Ruby reference, determinism checks over archive creation, property and fuzz passes over malformed input including the extraction-security corpus, the LimniFS consumer suite against every pull request, and a per-codec performance board that gates regressions. The `xz`, `zstd` and `7zz` command-line tools are also checked against the engine, so a codec that agrees with the Ruby reference but disagrees with the reference tool fails the same gate.
 
 ## Benchmark measurements compare the crate with reference tools
 
@@ -107,7 +107,7 @@ Benchmarks run on every release against the reference command-line tools on the 
 | Brotli | 11 | 0.2649 | brotli -q 11 | 0.2649 | −0.02% |
 | FLAC | — | 0.5031 | flac -5 | 0.5138 | −2.08% |
 
-The complete tables, including every level, throughput, per-file results and caveats, are published on the [benchmarks page](/benchmarks) and in [the codec benchmark reference](/blog/2026-12-21-all-codec-benchmarks).
+The complete tables, including every level, throughput, per-file results and caveats, are published on the [benchmarks page](/benchmarks) and in [the codec benchmark reference](/blog/2026-12-21-all-codec-benchmarks). Use them if you want to compare a workload or reproduce the run.
 
 ## The repository contains the library and its verification tools
 
@@ -120,6 +120,12 @@ The published crate is the library, and the other workspace members are tooling 
 | `ozip/` | The command-line tool |
 | `omnizip-bench/` | The benchmark suite |
 | `tests/` | The differential, determinism, property, conformance, security and fuzz-smoke harnesses |
+
+Depend on `omnizip` from crates.io for the library; the other paths are repository tooling.
+
+## Limitations and scope
+
+The published crate is the library. `ozip`, `omnizip-ffi`, `omnizip-bench` and the test harnesses are workspace tooling and are not published to crates.io. The default feature set is `all`; a trimmed build requests only the modules you need. The crate declares Rust 1.85 as its minimum supported version and is dual-licensed under MIT or Apache-2.0. The benchmark table reports one run on the 18-file Calgary corpus on one machine and one thread; the full tables and caveats are on the benchmarks page.
 
 ## The crate is available through crates.io and the project repositories
 

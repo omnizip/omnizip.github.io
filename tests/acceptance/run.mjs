@@ -283,7 +283,7 @@ const ROUTES = [
   {
     path: '/blog/2027-01-01-year-in-review',
     markers: [
-      'The Omnizip team wishes the community a happy New Year and summarizes the progress of 2026',
+      'Omnizip in 2026: one engine, four runtimes, measured limits',
       'The year 2026 has unified one compression engine for every runtime',
       'The codec and format work of 2026 has reached reference-level ratios and added streaming paths',
       'The verification and security program has made proof part of the project at the start of 2027',

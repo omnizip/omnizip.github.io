@@ -1,7 +1,7 @@
 ---
-title: "The benchmark suite measures Omnizip codecs against reference compression tools where they exist"
+title: "Omnizip codec benchmarks against reference tools"
 date: 2026-12-21
-excerpt: "This reference article records the 2026-12-21 Calgary benchmark dataset and the later updates made through omnizip 0.21.158. It lists 29 measured codec configurations beside the reference command-line tools, describes the measurement method and per-file results, and states where a codec has no reference tool. Ratios and byte counts are exact; timings are directional and were measured on a shared machine."
+excerpt: "What the 29 Omnizip codec configurations measure against reference tools on Calgary and FLAC, with method, per-file data and limits."
 stats:
   - value: "29"
     label: "The table lists 29 codec configurations measured on a 3,251,493-byte Calgary stream, using a reference tool for each codec that has one."
@@ -15,13 +15,19 @@ stats:
 
 ## The benchmark compares every codec on one corpus against the tools it competes with
 
-A benchmark that compares codecs written by different projects is useful only when every codec processes the same bytes and each codec that has a reference command-line tool is measured beside it. The benchmark suite measures each Omnizip codec beside the reference command-line tool for that codec where one exists on one corpus, so every codec processes the same bytes. This article documents the 2026-12-21 dataset and the later row updates; the [benchmarks page](/benchmarks) presents the same data in interactive tables.
+A benchmark that compares codecs written by different projects is useful only when every codec processes the same bytes and each codec that has a reference command-line tool is measured beside it. The benchmark suite measures Omnizip codecs against reference compression tools where they exist on one corpus, so every codec processes the same bytes. We measure each codec beside its reference tool where one exists. This article documents the 2026-12-21 dataset and the later row updates; the [benchmarks page](/benchmarks) presents the same data in interactive tables for you to sort and compare.
 
 ## The measurement uses the Calgary corpus and named reference tools
 
 The corpus consists of the 18 Calgary files, which contain 3,251,493 bytes concatenated into one stream. Each case asserts a byte-identical double encode and a clean round trip. Ratios and byte counts are exact and deterministic, while timings are directional on a shared machine.
 
-The reference tools are xz 5.8.4, zstd 1.6.0, brotli 1.2.1, Apple gzip 428, bzip2 1.0.8, lz4 1.11.1, libdeflate-gzip 1.25, 7zz 26.00 and flac 1.5.0. Reference throughput includes command-line process startup. The machine was an Apple M1 Max with 10 cores and arm64, running macOS 14.1.1 with rustc 1.98.0 in a release build on one thread. The command `cargo run -p omnizip-bench --release -- --compare --corpus calgary` reproduces the run.
+The reference tools are xz 5.8.4, zstd 1.6.0, brotli 1.2.1, Apple gzip 428, bzip2 1.0.8, lz4 1.11.1, libdeflate-gzip 1.25, 7zz 26.00 and flac 1.5.0. Reference throughput includes command-line process startup. The machine was an Apple M1 Max with 10 cores and arm64, running macOS 14.1.1 with rustc 1.98.0 in a release build on one thread. Run the following command to reproduce the run:
+
+```sh
+cargo run -p omnizip-bench --release -- --compare --corpus calgary
+```
+
+Should you expect your own timings to match? Not exactly: ratios and byte counts are exact, while timings are directional and depend on the machine.
 
 ## The concatenated Calgary results appear in the following table
 
@@ -59,7 +65,7 @@ The reference tools are xz 5.8.4, zstd 1.6.0, brotli 1.2.1, Apple gzip 428, bzip
 
 Ratios are compressed bytes divided by original bytes, so lower values are better; speeds are MiB/s. The GLZA row was measured on the first 32 KiB of the stream in the 2026-12-21 dataset, and the encoder now runs at approximately 1 MiB/s on full-size inputs. The ricepp row uses the first 3,251,492 bytes, an even length, because the codec is a 16-bit pixel transform. FSST is a symbol-table transform rather than a standalone compressor, and BLOSC is a BLOSC2 container. The 7zz Deflate64 ratio includes the zip container, so the Deflate64 rows at 0.3013 are effectively at parity or better.
 
-The table records the 2026-12-21 run with rows refreshed later in December. Deflate64, PPMd7, PPMd8 and GLZA carry their post-fix ratios. PPMd7 and GLZA throughput values are from the 2026-12-29 best-of-three re-measurement, and other throughput cells marked with a dash were not re-timed after the fixes.
+The table records the 2026-12-21 run with rows we refreshed later in December. Deflate64, PPMd7, PPMd8 and GLZA carry their post-fix ratios. PPMd7 and GLZA throughput values are from the 2026-12-29 best-of-three re-measurement, and other throughput cells marked with a dash were not re-timed after the fixes.
 
 ## The audio measurement compares the FLAC encoder with libFLAC
 
@@ -105,6 +111,10 @@ The measured results support the following statements about the reference compar
 The 2026-12-21 run flagged four items. PPMd7, GLZA and LZMA warm start were addressed in releases 0.21.149 through 0.21.153, and the fourth item, ZPAQ, was defined as an Omnizip format outside third-party interoperability scope. PPMd7 became a port of the 7-Zip Ppmd7 model, byte-identical to 7zz at 808,507 bytes at order 4 and 768,940 bytes at order 6 on the Calgary corpus and approximately 14 MiB/s ([issue #897](https://github.com/omnizip/omnizip-rs/issues/897) and the [0.21.148 through 0.21.153 release article](/blog/2026-12-29-ppmd7-glza-lzma-warm-start)). GLZA batches grammar extraction and encodes 32 KiB in 7 to 30 ms at approximately 1 MiB/s ([issue #901](https://github.com/omnizip/omnizip-rs/issues/901)). LZMA2 and XZ gained preset-dictionary warm-start APIs and output-identical max-ratio speedups ([issue #902](https://github.com/omnizip/omnizip-rs/issues/902)). ZPAQ remains an Omnizip format, and the third-party `zpaq` 7.15 command-line format is outside the interoperability scope ([issue #900](https://github.com/omnizip/omnizip-rs/issues/900)).
 
 No reference command-line tool exists for Snappy, PPMd8, ZPAQ, GLZA, FSST, ricepp or BLOSC, so those rows report only Omnizip measurements.
+
+## Limitations of these measurements
+
+These benchmarks compare one 3,251,493-byte Calgary stream and one 20-second synthetic FLAC set; they are not a ranking across other corpora. Timings are directional and include reference command-line startup, while ratios and byte counts are exact. No reference command-line tool exists for Snappy, PPMd8, ZPAQ, GLZA, FSST, ricepp or BLOSC, so those rows don't claim third-party interoperability. ZPAQ remains an Omnizip format, and the third-party `zpaq` 7.15 command-line format is outside the interoperability scope. If you need a decision for your own data, reproduce the run on that data.
 
 ## The benchmark data is maintained on the benchmarks page
 
