@@ -3,6 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 
 const releases = [
   {
+    version: '0.21.167 / Ruby 0.4.67',
+    date: '2027-01-01',
+    summary: 'Added ZIP method 98 (PPMd version I rev 1) read/write and sparse TAR validation with explicit boundaries for ZEE, IPA LZFSE and sparse reconstruction; added the 7z writer Delta/BCJ filter pipeline; added Zstandard seekable framing, patch-from/prefix APIs and RFC 9842 dcz framing; published scoping decisions for UDF/SquashFS/WIM and bzip3/LZFSE; synced the crate and bindings.',
+    links: [{ label: 'Compatibility', href: '/compatibility' }, { label: 'Formats', href: '/formats' }],
+  },
+  {
     version: '0.21.166 / Ruby 0.4.66',
     date: '2027-01-01',
     summary: 'Added ar/deb, LHA/LZH, WARC and mtree formats with detection, extraction/CLI wiring and fixture tests; added an opt-in Tokio feature with async streaming adapters for gzip, raw DEFLATE, Zstandard, TAR and ZIP entry streams; synced the Rust crate and bindings.',

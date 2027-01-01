@@ -10,8 +10,8 @@ stats:
     label: "Feature-gated modules live in the single Rust crate."
   - value: "16"
     label: "Recorded fixture-codec vectors are checked across Rust, Python, Ruby and Node.js."
-  - value: "0.21.166 / 0.4.66"
-    label: "The latest published engine and Ruby gem releases are 0.21.166 and 0.4.66."
+  - value: "0.21.167 / 0.4.67"
+    label: "The latest published engine and Ruby gem releases are 0.21.167 and 0.4.67."
 ---
 
 As 2026 closes and 2027 begins, the Omnizip team thanks everyone who used the engine and its bindings, tested releases, reported issues and contributed changes during the year, and wishes the community a happy New Year. The year brought the project from separate codec, archive-format and extraction packages to one deterministic engine behind Rust, Ruby, Python and TypeScript, and the first days of 2027 have added the verification, security and documentation work that makes those claims testable.
@@ -48,7 +48,7 @@ The website accompanies the engine work with a capability, use-case and resource
 
 ## The project starts 2027 with explicit boundaries and published limits
 
-The team has chosen to state what remains outside the current implementation in the same place as the accomplishments. The implementation now includes ar/deb, LHA/LZH, WARC and mtree readers and writers, ZIP method 95 (XZ), and an opt-in `tokio` feature with async streaming adapters for gzip, raw DEFLATE, Zstandard, TAR and ZIP entry streams. The remaining boundaries are ZIP methods 91, 98 and 99 and sparse TAR verification; read-only UDF, SquashFS and WIM support; bzip3, Zstandard seekable/DCZ/patch-from and LZFSE codecs; 7z writer BCJ filter parity and broader RAR write coverage; and the documented accepted-risk decision for dirfd-relative no-follow extraction writes. The workspace keeps `#![forbid(unsafe_code)]`, so architecture-specific SIMD intrinsics are not introduced and optional portable `wide` paths remain the accelerator strategy.
+The team has chosen to state what remains outside the current implementation in the same place as the accomplishments. The implementation now includes ar/deb, LHA/LZH, WARC and mtree readers and writers; ZIP methods 95 (XZ) and 98 (PPMd version I rev 1), with explicit boundaries for method 91 ZEE encryption, IPA method 99 LZFSE and full GNU sparse TAR reconstruction; an opt-in `tokio` feature with async streaming adapters; a 7z writer Delta/BCJ filter pipeline; and Zstandard seekable framing, patch-from/prefix APIs and RFC 9842 dictionary framing. The remaining boundaries are read-only UDF, SquashFS and WIM support (permanent scoping decision), bzip3 and LZFSE codecs (evaluated and deferred), broader RAR write coverage (proprietary compression boundary), and the documented accepted-risk decision for dirfd-relative no-follow extraction writes. The workspace keeps `#![forbid(unsafe_code)]`, so architecture-specific SIMD intrinsics are not introduced and optional portable `wide` paths remain the accelerator strategy.
 
 The project also does not claim measured archive-level speed or memory superiority over libarchive or 7-Zip, because those comparisons are not complete. The benchmark harness and workflows exist to produce that evidence, and the published pages state which measurements are exact and which remain directional or queued. The detailed decisions are recorded in `docs/2027-scope-boundaries.md`, and the issue history and pull requests across the five repositories preserve the record of the work.
 
