@@ -3,6 +3,14 @@ export const config = {
   // Base URL for the site
   baseUrl: 'https://www.omnizip.org',
 
+  // Current published release versions. Keep these in sync with the
+  // runtime pages, changelog, New Year summary and demo via
+  // `npm run check:versions`.
+  release: {
+    engine: '0.21.164',
+    ruby: '0.4.64',
+  },
+
   // Documentation URLs
   docs: {
     omnizip: '/ruby',

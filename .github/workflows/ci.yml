@@ -30,3 +30,6 @@ jobs:
 
       - name: Run site quality checks
         run: npm run check:quality
+
+      - name: Check current-release version sync
+        run: npm run check:versions
