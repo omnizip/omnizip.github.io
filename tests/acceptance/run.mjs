@@ -193,6 +193,8 @@ const ROUTES = [
       'Memory-safe core',
       'Extraction defaults',
       'Reporting a vulnerability',
+      'Security advisories and CVE response',
+      'Software bill of materials and release provenance',
       'Current assurance status and roadmap',
     ],
   },
