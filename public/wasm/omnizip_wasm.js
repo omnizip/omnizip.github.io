@@ -488,19 +488,6 @@ export class Chm {
         wasm.__wbg_chm_free(ptr, 0);
     }
     /**
-     * Extract every regular file.
-     * @returns {WasmNamedBytes[]}
-     */
-    extract_all() {
-        const ret = wasm.chm_extract_all(this.__wbg_ptr);
-        if (ret[3]) {
-            throw takeFromExternrefTable0(ret[2]);
-        }
-        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
-        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
-        return v1;
-    }
-    /**
      * Extract a file by directory name, or `undefined` when absent.
      * @param {string} name
      * @returns {Uint8Array | undefined}
@@ -518,6 +505,19 @@ export class Chm {
             wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
         }
         return v2;
+    }
+    /**
+     * Extract every regular file.
+     * @returns {WasmNamedBytes[]}
+     */
+    extract_all() {
+        const ret = wasm.chm_extract_all(this.__wbg_ptr);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
     }
     /**
      * Regular directory entries.
@@ -572,16 +572,6 @@ export class Hlp {
         wasm.__wbg_hlp_free(ptr, 0);
     }
     /**
-     * Extract every WinHelp internal file.
-     * @returns {WasmNamedBytes[]}
-     */
-    extract_all() {
-        const ret = wasm.hlp_extract_all(this.__wbg_ptr);
-        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
-        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
-        return v1;
-    }
-    /**
      * Extract a WinHelp internal file by name, or `undefined`.
      * @param {string} name
      * @returns {Uint8Array | undefined}
@@ -599,6 +589,16 @@ export class Hlp {
             wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
         }
         return v2;
+    }
+    /**
+     * Extract every WinHelp internal file.
+     * @returns {WasmNamedBytes[]}
+     */
+    extract_all() {
+        const ret = wasm.hlp_extract_all(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
     }
     /**
      * WinHelp internal file entries (empty for QuickHelp).
