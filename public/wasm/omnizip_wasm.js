@@ -87,20 +87,6 @@ export class Archive {
         return this;
     }
     /**
-     * Read one entry by index.
-     * @param {number} index
-     * @returns {Uint8Array}
-     */
-    read(index) {
-        const ret = wasm.archive_read(this.__wbg_ptr, index);
-        if (ret[3]) {
-            throw takeFromExternrefTable0(ret[2]);
-        }
-        var v1 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
-        wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
-        return v1;
-    }
-    /**
      * Read one entry by name.
      * @param {string} name
      * @returns {Uint8Array}
@@ -115,6 +101,20 @@ export class Archive {
         var v2 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
         wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
         return v2;
+    }
+    /**
+     * Read one entry by index.
+     * @param {number} index
+     * @returns {Uint8Array}
+     */
+    read(index) {
+        const ret = wasm.archive_read(this.__wbg_ptr, index);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v1 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        return v1;
     }
 }
 if (Symbol.dispose) Archive.prototype[Symbol.dispose] = Archive.prototype.free;
@@ -376,20 +376,6 @@ export class Cabinet {
         return Cabinet.__wrap(ret[0]);
     }
     /**
-     * Extract one file by record index.
-     * @param {number} index
-     * @returns {Uint8Array}
-     */
-    extract(index) {
-        const ret = wasm.cabinet_extract(this.__wbg_ptr, index);
-        if (ret[3]) {
-            throw takeFromExternrefTable0(ret[2]);
-        }
-        var v1 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
-        wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
-        return v1;
-    }
-    /**
      * Extract one file by name, or `undefined` when absent.
      * @param {string} name
      * @returns {Uint8Array | undefined}
@@ -407,6 +393,20 @@ export class Cabinet {
             wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
         }
         return v2;
+    }
+    /**
+     * Extract one file by record index.
+     * @param {number} index
+     * @returns {Uint8Array}
+     */
+    extract(index) {
+        const ret = wasm.cabinet_extract(this.__wbg_ptr, index);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v1 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        return v1;
     }
     /**
      * File records in declaration order.
@@ -488,6 +488,19 @@ export class Chm {
         wasm.__wbg_chm_free(ptr, 0);
     }
     /**
+     * Extract every regular file.
+     * @returns {WasmNamedBytes[]}
+     */
+    extract_all() {
+        const ret = wasm.chm_extract_all(this.__wbg_ptr);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
      * Extract a file by directory name, or `undefined` when absent.
      * @param {string} name
      * @returns {Uint8Array | undefined}
@@ -505,19 +518,6 @@ export class Chm {
             wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
         }
         return v2;
-    }
-    /**
-     * Extract every regular file.
-     * @returns {WasmNamedBytes[]}
-     */
-    extract_all() {
-        const ret = wasm.chm_extract_all(this.__wbg_ptr);
-        if (ret[3]) {
-            throw takeFromExternrefTable0(ret[2]);
-        }
-        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
-        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
-        return v1;
     }
     /**
      * Regular directory entries.
@@ -572,6 +572,16 @@ export class Hlp {
         wasm.__wbg_hlp_free(ptr, 0);
     }
     /**
+     * Extract every WinHelp internal file.
+     * @returns {WasmNamedBytes[]}
+     */
+    extract_all() {
+        const ret = wasm.hlp_extract_all(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
      * Extract a WinHelp internal file by name, or `undefined`.
      * @param {string} name
      * @returns {Uint8Array | undefined}
@@ -589,16 +599,6 @@ export class Hlp {
             wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
         }
         return v2;
-    }
-    /**
-     * Extract every WinHelp internal file.
-     * @returns {WasmNamedBytes[]}
-     */
-    extract_all() {
-        const ret = wasm.hlp_extract_all(this.__wbg_ptr);
-        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
-        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
-        return v1;
     }
     /**
      * WinHelp internal file entries (empty for QuickHelp).
