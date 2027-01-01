@@ -1,0 +1,148 @@
+{
+  "generated_by": "scripts/interop_matrix.py",
+  "rows": [
+    {
+      "format": "tar",
+      "creator": "ozip",
+      "reader": "ozip-create",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "tar",
+      "creator": "ozip",
+      "reader": "7zz",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "tar",
+      "creator": "ozip",
+      "reader": "bsdtar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "tar",
+      "creator": "ozip",
+      "reader": "tar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "tar",
+      "creator": "ozip",
+      "reader": "python-tarfile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "tar.gz",
+      "creator": "ozip",
+      "reader": "ozip-create",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "tar.gz",
+      "creator": "ozip",
+      "reader": "7zz",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "tar.gz",
+      "creator": "ozip",
+      "reader": "bsdtar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "tar.gz",
+      "creator": "ozip",
+      "reader": "tar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "zip",
+      "creator": "ozip",
+      "reader": "ozip-create",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "zip",
+      "creator": "ozip",
+      "reader": "7zz",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "zip",
+      "creator": "ozip",
+      "reader": "bsdtar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "zip",
+      "creator": "ozip",
+      "reader": "python-zipfile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "7z",
+      "creator": "ozip",
+      "reader": "ozip-create",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "7z",
+      "creator": "ozip",
+      "reader": "7zz",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "7z",
+      "creator": "ozip",
+      "reader": "bsdtar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "zip",
+      "creator": "python-zipfile",
+      "reader": "ozip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "tar",
+      "creator": "python-tarfile",
+      "reader": "ozip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "tar.gz",
+      "creator": "bsdtar",
+      "reader": "ozip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "format": "7z",
+      "creator": "7zz",
+      "reader": "ozip",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "release": "0.21.162",
+  "run": "https://github.com/omnizip/omnizip-rs/actions/runs/53033517585",
+  "date": "2027-01-01"
+}

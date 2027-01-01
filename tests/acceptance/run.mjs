@@ -203,6 +203,8 @@ const ROUTES = [
       'How it is generated',
       '66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072',
       'download determinism-vectors.json',
+      'Measured matrix across Linux, macOS and Windows',
+      'download determinism-matrix-2027-01-01.json',
     ],
   },
   {
@@ -212,6 +214,8 @@ const ROUTES = [
       'Known boundaries',
       'Legacy Microsoft formats',
       'Recursive extraction',
+      'Measured interoperability matrix',
+      'download interop-matrix-2027-01-01.json',
     ],
   },
   {
@@ -246,7 +250,7 @@ const ROUTES = [
       'All codecs vs the competition',
       'Audio: FLAC vs libFLAC',
       'Scope and what is not yet measured',
-      'No claim in this release says Omnizip beats libarchive on speed or memory.',
+      'No claim in this release says Omnizip generally beats libarchive on speed or memory.',
       'download benchmarks-2026-12-21.json',
     ],
   },

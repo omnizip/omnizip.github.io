@@ -1,0 +1,288 @@
+{
+  "generated_by": "omnizip-bench --memory-scaling",
+  "release": "0.21.162",
+  "run": "https://github.com/omnizip/omnizip-rs/actions/runs/53033573352",
+  "date": "2027-01-01",
+  "platforms": {
+    "Linux-X64": [
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 1,
+        "input_bytes": 1048576,
+        "wall_ms": 10.109738,
+        "mib_s": 98.91453171189995,
+        "peak_rss_kb": 9224,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 1,
+        "input_bytes": 1048576,
+        "wall_ms": 9.1296,
+        "mib_s": 109.53382404486506,
+        "peak_rss_kb": 5744,
+        "note": ""
+      },
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 16,
+        "input_bytes": 16777216,
+        "wall_ms": 126.823251,
+        "mib_s": 126.15983168575296,
+        "peak_rss_kb": 86456,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 16,
+        "input_bytes": 16777216,
+        "wall_ms": 104.95892699999999,
+        "mib_s": 152.4405827814913,
+        "peak_rss_kb": 5880,
+        "note": ""
+      },
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 64,
+        "input_bytes": 67108864,
+        "wall_ms": 487.10573800000003,
+        "mib_s": 131.38831060126006,
+        "peak_rss_kb": 333292,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 64,
+        "input_bytes": 67108864,
+        "wall_ms": 407.721298,
+        "mib_s": 156.96997020744303,
+        "peak_rss_kb": 5668,
+        "note": ""
+      }
+    ],
+    "Linux-ARM64": [
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 1,
+        "input_bytes": 1048576,
+        "wall_ms": 8.671161,
+        "mib_s": 115.32481059918042,
+        "peak_rss_kb": 8356,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 1,
+        "input_bytes": 1048576,
+        "wall_ms": 8.050569000000001,
+        "mib_s": 124.21482257962138,
+        "peak_rss_kb": 4504,
+        "note": ""
+      },
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 16,
+        "input_bytes": 16777216,
+        "wall_ms": 102.181757,
+        "mib_s": 156.58372364843953,
+        "peak_rss_kb": 85412,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 16,
+        "input_bytes": 16777216,
+        "wall_ms": 83.202124,
+        "mib_s": 192.30278303952912,
+        "peak_rss_kb": 4516,
+        "note": ""
+      },
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 64,
+        "input_bytes": 67108864,
+        "wall_ms": 372.71410199999997,
+        "mib_s": 171.71338475408695,
+        "peak_rss_kb": 332452,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 64,
+        "input_bytes": 67108864,
+        "wall_ms": 321.887314,
+        "mib_s": 198.82734490120353,
+        "peak_rss_kb": 4516,
+        "note": ""
+      }
+    ],
+    "macOS-X64": [
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 1,
+        "input_bytes": 1048576,
+        "wall_ms": 22.992921,
+        "mib_s": 43.491646842086745,
+        "peak_rss_kb": 6520,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 1,
+        "input_bytes": 1048576,
+        "wall_ms": 19.662147,
+        "mib_s": 50.85914574842717,
+        "peak_rss_kb": 2252,
+        "note": ""
+      },
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 16,
+        "input_bytes": 16777216,
+        "wall_ms": 144.215598,
+        "mib_s": 110.94500332758736,
+        "peak_rss_kb": 83664,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 16,
+        "input_bytes": 16777216,
+        "wall_ms": 114.36488,
+        "mib_s": 139.90308913015954,
+        "peak_rss_kb": 2240,
+        "note": ""
+      },
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 64,
+        "input_bytes": 67108864,
+        "wall_ms": 624.9804730000001,
+        "mib_s": 102.4031994036396,
+        "peak_rss_kb": 330456,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 64,
+        "input_bytes": 67108864,
+        "wall_ms": 487.740336,
+        "mib_s": 131.21736152656442,
+        "peak_rss_kb": 2492,
+        "note": ""
+      }
+    ],
+    "macOS-ARM64": [
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 1,
+        "input_bytes": 1048576,
+        "wall_ms": 24.001875,
+        "mib_s": 41.66341171262662,
+        "peak_rss_kb": 7792,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 1,
+        "input_bytes": 1048576,
+        "wall_ms": 25.276875,
+        "mib_s": 39.56185248374255,
+        "peak_rss_kb": 3632,
+        "note": ""
+      },
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 16,
+        "input_bytes": 16777216,
+        "wall_ms": 99.12675,
+        "mib_s": 161.40950853326675,
+        "peak_rss_kb": 85248,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 16,
+        "input_bytes": 16777216,
+        "wall_ms": 104.41158300000001,
+        "mib_s": 153.23970329996817,
+        "peak_rss_kb": 3968,
+        "note": ""
+      },
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 64,
+        "input_bytes": 67108864,
+        "wall_ms": 359.264125,
+        "mib_s": 178.14191717583824,
+        "peak_rss_kb": 332256,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 64,
+        "input_bytes": 67108864,
+        "wall_ms": 401.82,
+        "mib_s": 159.27529739684437,
+        "peak_rss_kb": 3952,
+        "note": ""
+      }
+    ],
+    "Windows-X64": [
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 1,
+        "input_bytes": 1048576,
+        "wall_ms": 15.9422,
+        "mib_s": 62.726599841928966,
+        "peak_rss_kb": null,
+        "note": "platform time tool unavailable"
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 1,
+        "input_bytes": 1048576,
+        "wall_ms": 15.5053,
+        "mib_s": 64.49407621909928,
+        "peak_rss_kb": null,
+        "note": "platform time tool unavailable"
+      },
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 16,
+        "input_bytes": 16777216,
+        "wall_ms": 114.85130000000001,
+        "mib_s": 139.3105694058317,
+        "peak_rss_kb": null,
+        "note": "platform time tool unavailable"
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 16,
+        "input_bytes": 16777216,
+        "wall_ms": 96.3061,
+        "mib_s": 166.13693213617827,
+        "peak_rss_kb": null,
+        "note": "platform time tool unavailable"
+      },
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 64,
+        "input_bytes": 67108864,
+        "wall_ms": 432.7174,
+        "mib_s": 147.90253407882375,
+        "peak_rss_kb": null,
+        "note": "platform time tool unavailable"
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 64,
+        "input_bytes": 67108864,
+        "wall_ms": 358.36269999999996,
+        "mib_s": 178.59001508806583,
+        "peak_rss_kb": null,
+        "note": "platform time tool unavailable"
+      }
+    ]
+  }
+}

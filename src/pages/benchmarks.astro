@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import data from '../data/benchmarks-2026-12-21.json'
+import archiveData from '../../public/data/archive-compare-2027-01-01.json'
+import memoryData from '../../public/data/memory-scaling-2027-01-01.json'
 
 const ratio = (v) => (v === null || v === undefined ? '—' : Number(v).toFixed(4))
 const speed = (v) => (v === null || v === undefined ? '—' : Number(v).toFixed(1))
@@ -17,6 +19,13 @@ const maxAbsDelta = Math.max(...withRef.map((r) => Math.abs(r.delta_pct)))
 const avgAbsDelta =
   withRef.reduce((sum, r) => sum + Math.abs(r.delta_pct), 0) / withRef.length
 const notes = [...new Set(rows.map((r) => r.note).filter(Boolean))]
+const archivePlatforms = Object.keys(archiveData.platforms)
+const archiveRows = archiveData.platforms['Linux-X64']
+const memoryRows = memoryData.platforms['Linux-X64']
+const fmtNum = (v, digits = 1) => (v === null || v === undefined ? '—' : Number(v).toFixed(digits))
+const fmtBool = (v) => (v === null || v === undefined ? '—' : v ? 'yes' : 'no')
+const archiveFailures = archiveRows.filter((r) => r.roundtrip_ok === false)
+const archiveErrors = archiveRows.filter((r) => r.error)
 ---
 
 <BaseLayout
@@ -32,7 +41,7 @@ const notes = [...new Set(rows.map((r) => r.note).filter(Boolean))]
           Every codec against the <span class="gradient-text">reference tools</span>
         </h1>
         <p class="text-lg text-light-muted dark:text-dark-muted">
-          All {rows.length} measured codec configurations of <span class="font-mono">omnizip</span> 0.21.138–0.21.160
+          All {rows.length} measured codec configurations of <span class="font-mono">omnizip</span> 0.21.138–0.21.162
           on the same input stream, with the reference compiler/CLI beside each codec that has one.
           Ratio is <span class="font-mono">compressed / original</span> (lower is better); throughput is
           MiB/s (higher is better). Every case asserts a byte-identical double-encode and a clean round trip.
@@ -91,11 +100,13 @@ const notes = [...new Set(rows.map((r) => r.note).filter(Boolean))]
         <h2 class="text-lg font-bold mb-3 text-light-text dark:text-dark-text">Scope and what is not yet measured</h2>
         <p>
           This page publishes codec ratios and directional throughput on the Calgary corpus for
-          one Apple M1 Max host. It does <strong class="text-light-text dark:text-dark-text">not</strong>
-          yet include archive-level create/extract comparisons against libarchive (<span class="font-mono">bsdtar</span>),
-          peak-memory (RSS) measurements, large-input scaling, or a cross-platform performance matrix.
-          No claim in this release says Omnizip beats libarchive on speed or memory. Format
-          compatibility with libarchive fixtures is tested separately; see
+          one Apple M1 Max host, archive create/extract measurements against libarchive
+          (<span class="font-mono">bsdtar</span>) and <span class="font-mono">7zz</span> on five
+          platform runners, and gzip one-shot versus streaming peak-memory measurements. It does
+          <strong class="text-light-text dark:text-dark-text">not</strong> yet include large-corpus
+          or production-workload rankings, and the archive comparison uses one synthetic 4.06 MiB
+          tree. No claim in this release says Omnizip generally beats libarchive on speed or memory.
+          Format compatibility with libarchive fixtures is tested separately; see
           <a href="/features#boundaries" class="text-brand-primary hover:underline">the feature boundaries</a>.
         </p>
         <p class="mt-2">
@@ -103,6 +114,112 @@ const notes = [...new Set(rows.map((r) => r.note).filter(Boolean))]
           refreshes were measured on the same shared machine and are directional; rows noted
           below with &ldquo;not re-timed&rdquo; keep earlier throughput while their ratios were
           re-measured.
+        </p>
+      </section>
+
+      <!-- Archive compare -->
+      <section id="archive-compare" class="mb-12">
+        <h2 class="text-2xl font-bold mb-2 text-light-text dark:text-dark-text">Archive create and extract across five platforms</h2>
+        <p class="text-light-muted dark:text-dark-muted mb-4 max-w-3xl">
+          The archive comparison creates and extracts a synthetic tree of 4,063,316 bytes in TAR,
+          TAR.GZ, ZIP and 7z. It ran on {archivePlatforms.join(', ')} in workflow run 53033573352
+          for omnizip 0.21.162. The table below shows the Linux-X64 runner; the raw JSON contains
+          every platform row. External tool timings include process startup, while the omnizip
+          worker runs in a child process so peak resident memory can be measured. Windows runners
+          did not have bsdtar or 7zz installed, so those comparison rows report tool-not-found errors.
+        </p>
+        <div class="glass-card overflow-x-auto mb-4">
+          <table class="bench-table w-full text-sm">
+            <thead>
+              <tr>
+                <th scope="col" class="text-left">Format</th>
+                <th scope="col" class="text-left">Tool</th>
+                <th scope="col" class="text-left">Mode</th>
+                <th scope="col" class="text-right">Wall ms</th>
+                <th scope="col" class="text-right">MiB/s</th>
+                <th scope="col" class="text-right">Peak RSS KiB</th>
+                <th scope="col" class="text-left">Deterministic</th>
+                <th scope="col" class="text-left">Roundtrip</th>
+                <th scope="col" class="text-left">Error</th>
+              </tr>
+            </thead>
+            <tbody>
+              {archiveRows.map((r) => (
+                <tr>
+                  <td class="font-mono">{r.format}</td>
+                  <td class="font-mono">{r.tool}</td>
+                  <td class="font-mono">{r.mode}</td>
+                  <td class="text-right font-mono">{fmtNum(r.wall_ms, 1)}</td>
+                  <td class="text-right font-mono">{fmtNum(r.mib_s, 1)}</td>
+                  <td class="text-right font-mono">{fmtNum(r.peak_rss_kb, 0)}</td>
+                  <td class="font-mono">{fmtBool(r.deterministic)}</td>
+                  <td class="font-mono">{fmtBool(r.roundtrip_ok)}</td>
+                  <td class="font-mono text-xs">{r.error || '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {archiveFailures.length > 0 && (
+          <p class="text-sm text-light-muted dark:text-dark-muted mb-3 max-w-3xl">
+            The raw run reports <span class="font-mono">roundtrip_ok=false</span> for
+            {archiveFailures.map((r) => `${r.format}/${r.tool}/${r.mode}`).join(', ')} on
+            every platform where the row ran. The extracted size check and the completed
+            interoperability rows disagree, so the discrepancy is recorded here and the raw
+            rows are published unchanged while it is investigated.
+          </p>
+        )}
+        {archiveErrors.length > 0 && (
+          <p class="text-sm text-light-muted dark:text-dark-muted mb-3 max-w-3xl">
+            Rows with an error string were not executed on this platform; they are retained so
+            the missing reference tools remain visible.
+          </p>
+        )}
+        <p class="text-sm text-light-muted dark:text-dark-muted mb-6">
+          Raw data: <a href="/data/archive-compare-2027-01-01.json" class="text-brand-primary hover:underline">download archive-compare-2027-01-01.json</a>.
+        </p>
+      </section>
+
+      <!-- Memory scaling -->
+      <section id="memory-scaling" class="mb-12">
+        <h2 class="text-2xl font-bold mb-2 text-light-text dark:text-dark-text">One-shot and streaming gzip peak memory</h2>
+        <p class="text-light-muted dark:text-dark-muted mb-4 max-w-3xl">
+          The memory-scaling worker compares one-shot gzip compression with the streaming
+          encoder at 1, 16 and 64 MiB. Peak resident memory is reported by the platform time
+          tool; the Windows runner does not provide that tool and reports null for peak RSS.
+          The Linux-X64 rows are shown below, and the raw JSON contains macOS, Linux ARM64
+          and Windows rows.
+        </p>
+        <div class="glass-card overflow-x-auto mb-4">
+          <table class="bench-table w-full text-sm">
+            <thead>
+              <tr>
+                <th scope="col" class="text-left">Operation</th>
+                <th scope="col" class="text-right">Input MiB</th>
+                <th scope="col" class="text-right">Wall ms</th>
+                <th scope="col" class="text-right">MiB/s</th>
+                <th scope="col" class="text-right">Peak RSS KiB</th>
+                <th scope="col" class="text-left">Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {memoryRows.map((r) => (
+                <tr>
+                  <td class="font-mono">{r.operation}</td>
+                  <td class="text-right font-mono">{r.input_mib}</td>
+                  <td class="text-right font-mono">{fmtNum(r.wall_ms, 1)}</td>
+                  <td class="text-right font-mono">{fmtNum(r.mib_s, 1)}</td>
+                  <td class="text-right font-mono">{fmtNum(r.peak_rss_kb, 0)}</td>
+                  <td class="font-mono text-xs">{r.note || '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm text-light-muted dark:text-dark-muted mb-6">
+          Raw data: <a href="/data/memory-scaling-2027-01-01.json" class="text-brand-primary hover:underline">download memory-scaling-2027-01-01.json</a>.
+          These rows are single-run shared-runner measurements; they show the memory shape
+          of one-shot versus streaming code, not a ranking against libarchive.
         </p>
       </section>
 
