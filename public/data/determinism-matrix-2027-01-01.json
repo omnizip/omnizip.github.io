@@ -1,0 +1,1766 @@
+{
+  "generated_by": "scripts/determinism_matrix.py",
+  "release": "0.21.162",
+  "run": "https://github.com/omnizip/omnizip-rs/actions/runs/52988716633",
+  "date": "2027-01-01",
+  "platforms": {
+    "ubuntu-latest": {
+      "generated_by": "scripts/determinism_matrix.py",
+      "runtimes": [
+        "node",
+        "python",
+        "ruby",
+        "rust"
+      ],
+      "missing": [],
+      "rows": [
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "node",
+          "output_len": 47,
+          "sha256": "66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "python",
+          "output_len": 47,
+          "sha256": "66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "ruby",
+          "output_len": 47,
+          "sha256": "66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "rust",
+          "output_len": 47,
+          "sha256": "66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "node",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "python",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "ruby",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "rust",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "node",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "python",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "ruby",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "rust",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 57,
+          "sha256": "dfd77e8346ba692c1ef6a3b3b52b9435b849a7c0e38b1e224f9690adaed40bea",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 57,
+          "sha256": "dfd77e8346ba692c1ef6a3b3b52b9435b849a7c0e38b1e224f9690adaed40bea",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 57,
+          "sha256": "dfd77e8346ba692c1ef6a3b3b52b9435b849a7c0e38b1e224f9690adaed40bea",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 57,
+          "sha256": "dfd77e8346ba692c1ef6a3b3b52b9435b849a7c0e38b1e224f9690adaed40bea",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 92,
+          "sha256": "428cadb883ce16f954ed510a88b18af19c76607fa22fa6aa156435ed806b1dac",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 92,
+          "sha256": "428cadb883ce16f954ed510a88b18af19c76607fa22fa6aa156435ed806b1dac",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 92,
+          "sha256": "428cadb883ce16f954ed510a88b18af19c76607fa22fa6aa156435ed806b1dac",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 92,
+          "sha256": "428cadb883ce16f954ed510a88b18af19c76607fa22fa6aa156435ed806b1dac",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 72,
+          "sha256": "ab4e22397cbf4fb59018855bd9b96f0375986586e4f99d5d35cd081d8dac2fd1",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 72,
+          "sha256": "ab4e22397cbf4fb59018855bd9b96f0375986586e4f99d5d35cd081d8dac2fd1",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 72,
+          "sha256": "ab4e22397cbf4fb59018855bd9b96f0375986586e4f99d5d35cd081d8dac2fd1",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 72,
+          "sha256": "ab4e22397cbf4fb59018855bd9b96f0375986586e4f99d5d35cd081d8dac2fd1",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 39,
+          "sha256": "bcd7774a867f40b438ad530266e6993cf9a0f2ffdfac704113e67ed3e721b67f",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 39,
+          "sha256": "bcd7774a867f40b438ad530266e6993cf9a0f2ffdfac704113e67ed3e721b67f",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 39,
+          "sha256": "bcd7774a867f40b438ad530266e6993cf9a0f2ffdfac704113e67ed3e721b67f",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 39,
+          "sha256": "bcd7774a867f40b438ad530266e6993cf9a0f2ffdfac704113e67ed3e721b67f",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "node",
+          "output_len": 42,
+          "sha256": "fb2f4e6249bca379801a8c6b559efca559aab21686b4a74d077f373274b90c26",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "python",
+          "output_len": 42,
+          "sha256": "fb2f4e6249bca379801a8c6b559efca559aab21686b4a74d077f373274b90c26",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "ruby",
+          "skipped": true,
+          "reason": "Ruby binding does not expose LZ4"
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "rust",
+          "output_len": 42,
+          "sha256": "fb2f4e6249bca379801a8c6b559efca559aab21686b4a74d077f373274b90c26",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "node",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "python",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "ruby",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "rust",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "node",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "python",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "ruby",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "rust",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "node",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "python",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "ruby",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "rust",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 302,
+          "sha256": "daedcbc6fdbb684a6afc55afd6ba310da0d745edce3faf25128a58e1b1d18eb2",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 302,
+          "sha256": "daedcbc6fdbb684a6afc55afd6ba310da0d745edce3faf25128a58e1b1d18eb2",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 302,
+          "sha256": "daedcbc6fdbb684a6afc55afd6ba310da0d745edce3faf25128a58e1b1d18eb2",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 302,
+          "sha256": "daedcbc6fdbb684a6afc55afd6ba310da0d745edce3faf25128a58e1b1d18eb2",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 296,
+          "sha256": "25369ade69bf3e73de1ac60f9bc3130c06ded063b53a37176fbcd3bbb6df8e83",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 296,
+          "sha256": "25369ade69bf3e73de1ac60f9bc3130c06ded063b53a37176fbcd3bbb6df8e83",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 296,
+          "sha256": "25369ade69bf3e73de1ac60f9bc3130c06ded063b53a37176fbcd3bbb6df8e83",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 296,
+          "sha256": "25369ade69bf3e73de1ac60f9bc3130c06ded063b53a37176fbcd3bbb6df8e83",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 421,
+          "sha256": "9ad05022948244bb87ac9823a4931548e1be9d03cf1d372b03ff3307d468de16",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 421,
+          "sha256": "9ad05022948244bb87ac9823a4931548e1be9d03cf1d372b03ff3307d468de16",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 421,
+          "sha256": "9ad05022948244bb87ac9823a4931548e1be9d03cf1d372b03ff3307d468de16",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 421,
+          "sha256": "9ad05022948244bb87ac9823a4931548e1be9d03cf1d372b03ff3307d468de16",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 261,
+          "sha256": "65058758d669a26dee5b8c79488ce1d3742ccc3acabbb22ed2658143a54b9c2b",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 261,
+          "sha256": "65058758d669a26dee5b8c79488ce1d3742ccc3acabbb22ed2658143a54b9c2b",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 261,
+          "sha256": "65058758d669a26dee5b8c79488ce1d3742ccc3acabbb22ed2658143a54b9c2b",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 261,
+          "sha256": "65058758d669a26dee5b8c79488ce1d3742ccc3acabbb22ed2658143a54b9c2b",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "node",
+          "output_len": 262,
+          "sha256": "e7867d2e890dc4ce2a911907ca80e3fa419f47fe58e18173f91f1b0f9b7cc78d",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "python",
+          "output_len": 262,
+          "sha256": "e7867d2e890dc4ce2a911907ca80e3fa419f47fe58e18173f91f1b0f9b7cc78d",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "ruby",
+          "skipped": true,
+          "reason": "Ruby binding does not expose LZ4"
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "rust",
+          "output_len": 262,
+          "sha256": "e7867d2e890dc4ce2a911907ca80e3fa419f47fe58e18173f91f1b0f9b7cc78d",
+          "ok": true
+        }
+      ]
+    },
+    "macos-latest": {
+      "generated_by": "scripts/determinism_matrix.py",
+      "runtimes": [
+        "node",
+        "python",
+        "ruby",
+        "rust"
+      ],
+      "missing": [],
+      "rows": [
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "node",
+          "output_len": 47,
+          "sha256": "66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "python",
+          "output_len": 47,
+          "sha256": "66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "ruby",
+          "output_len": 47,
+          "sha256": "66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "rust",
+          "output_len": 47,
+          "sha256": "66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "node",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "python",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "ruby",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "rust",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "node",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "python",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "ruby",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "rust",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 57,
+          "sha256": "dfd77e8346ba692c1ef6a3b3b52b9435b849a7c0e38b1e224f9690adaed40bea",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 57,
+          "sha256": "dfd77e8346ba692c1ef6a3b3b52b9435b849a7c0e38b1e224f9690adaed40bea",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 57,
+          "sha256": "dfd77e8346ba692c1ef6a3b3b52b9435b849a7c0e38b1e224f9690adaed40bea",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 57,
+          "sha256": "dfd77e8346ba692c1ef6a3b3b52b9435b849a7c0e38b1e224f9690adaed40bea",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 92,
+          "sha256": "428cadb883ce16f954ed510a88b18af19c76607fa22fa6aa156435ed806b1dac",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 92,
+          "sha256": "428cadb883ce16f954ed510a88b18af19c76607fa22fa6aa156435ed806b1dac",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 92,
+          "sha256": "428cadb883ce16f954ed510a88b18af19c76607fa22fa6aa156435ed806b1dac",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 92,
+          "sha256": "428cadb883ce16f954ed510a88b18af19c76607fa22fa6aa156435ed806b1dac",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 72,
+          "sha256": "ab4e22397cbf4fb59018855bd9b96f0375986586e4f99d5d35cd081d8dac2fd1",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 72,
+          "sha256": "ab4e22397cbf4fb59018855bd9b96f0375986586e4f99d5d35cd081d8dac2fd1",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 72,
+          "sha256": "ab4e22397cbf4fb59018855bd9b96f0375986586e4f99d5d35cd081d8dac2fd1",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 72,
+          "sha256": "ab4e22397cbf4fb59018855bd9b96f0375986586e4f99d5d35cd081d8dac2fd1",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 39,
+          "sha256": "bcd7774a867f40b438ad530266e6993cf9a0f2ffdfac704113e67ed3e721b67f",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 39,
+          "sha256": "bcd7774a867f40b438ad530266e6993cf9a0f2ffdfac704113e67ed3e721b67f",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 39,
+          "sha256": "bcd7774a867f40b438ad530266e6993cf9a0f2ffdfac704113e67ed3e721b67f",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 39,
+          "sha256": "bcd7774a867f40b438ad530266e6993cf9a0f2ffdfac704113e67ed3e721b67f",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "node",
+          "output_len": 42,
+          "sha256": "fb2f4e6249bca379801a8c6b559efca559aab21686b4a74d077f373274b90c26",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "python",
+          "output_len": 42,
+          "sha256": "fb2f4e6249bca379801a8c6b559efca559aab21686b4a74d077f373274b90c26",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "ruby",
+          "skipped": true,
+          "reason": "Ruby binding does not expose LZ4"
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "rust",
+          "output_len": 42,
+          "sha256": "fb2f4e6249bca379801a8c6b559efca559aab21686b4a74d077f373274b90c26",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "node",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "python",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "ruby",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "rust",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "node",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "python",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "ruby",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "rust",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "node",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "python",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "ruby",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "rust",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 302,
+          "sha256": "daedcbc6fdbb684a6afc55afd6ba310da0d745edce3faf25128a58e1b1d18eb2",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 302,
+          "sha256": "daedcbc6fdbb684a6afc55afd6ba310da0d745edce3faf25128a58e1b1d18eb2",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 302,
+          "sha256": "daedcbc6fdbb684a6afc55afd6ba310da0d745edce3faf25128a58e1b1d18eb2",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 302,
+          "sha256": "daedcbc6fdbb684a6afc55afd6ba310da0d745edce3faf25128a58e1b1d18eb2",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 296,
+          "sha256": "25369ade69bf3e73de1ac60f9bc3130c06ded063b53a37176fbcd3bbb6df8e83",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 296,
+          "sha256": "25369ade69bf3e73de1ac60f9bc3130c06ded063b53a37176fbcd3bbb6df8e83",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 296,
+          "sha256": "25369ade69bf3e73de1ac60f9bc3130c06ded063b53a37176fbcd3bbb6df8e83",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 296,
+          "sha256": "25369ade69bf3e73de1ac60f9bc3130c06ded063b53a37176fbcd3bbb6df8e83",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 421,
+          "sha256": "9ad05022948244bb87ac9823a4931548e1be9d03cf1d372b03ff3307d468de16",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 421,
+          "sha256": "9ad05022948244bb87ac9823a4931548e1be9d03cf1d372b03ff3307d468de16",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 421,
+          "sha256": "9ad05022948244bb87ac9823a4931548e1be9d03cf1d372b03ff3307d468de16",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 421,
+          "sha256": "9ad05022948244bb87ac9823a4931548e1be9d03cf1d372b03ff3307d468de16",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 261,
+          "sha256": "65058758d669a26dee5b8c79488ce1d3742ccc3acabbb22ed2658143a54b9c2b",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 261,
+          "sha256": "65058758d669a26dee5b8c79488ce1d3742ccc3acabbb22ed2658143a54b9c2b",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 261,
+          "sha256": "65058758d669a26dee5b8c79488ce1d3742ccc3acabbb22ed2658143a54b9c2b",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 261,
+          "sha256": "65058758d669a26dee5b8c79488ce1d3742ccc3acabbb22ed2658143a54b9c2b",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "node",
+          "output_len": 262,
+          "sha256": "e7867d2e890dc4ce2a911907ca80e3fa419f47fe58e18173f91f1b0f9b7cc78d",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "python",
+          "output_len": 262,
+          "sha256": "e7867d2e890dc4ce2a911907ca80e3fa419f47fe58e18173f91f1b0f9b7cc78d",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "ruby",
+          "skipped": true,
+          "reason": "Ruby binding does not expose LZ4"
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "rust",
+          "output_len": 262,
+          "sha256": "e7867d2e890dc4ce2a911907ca80e3fa419f47fe58e18173f91f1b0f9b7cc78d",
+          "ok": true
+        }
+      ]
+    },
+    "windows-latest": {
+      "generated_by": "scripts/determinism_matrix.py",
+      "runtimes": [
+        "node",
+        "python",
+        "ruby",
+        "rust"
+      ],
+      "missing": [],
+      "rows": [
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "node",
+          "output_len": 47,
+          "sha256": "66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "python",
+          "output_len": 47,
+          "sha256": "66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "ruby",
+          "output_len": 47,
+          "sha256": "66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "rust",
+          "output_len": 47,
+          "sha256": "66875285f450b5222fb9449d4e71f0fb28d7f92d46e7126ef80844ae3dc2e072",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "node",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "python",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "ruby",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "rust",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "node",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "python",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "ruby",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "rust",
+          "output_len": 48,
+          "sha256": "5c4181fed3f90a878c257bdd72cf2ad02e64f8ec99799267a66b2fccac129e43",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 57,
+          "sha256": "dfd77e8346ba692c1ef6a3b3b52b9435b849a7c0e38b1e224f9690adaed40bea",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 57,
+          "sha256": "dfd77e8346ba692c1ef6a3b3b52b9435b849a7c0e38b1e224f9690adaed40bea",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 57,
+          "sha256": "dfd77e8346ba692c1ef6a3b3b52b9435b849a7c0e38b1e224f9690adaed40bea",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 57,
+          "sha256": "dfd77e8346ba692c1ef6a3b3b52b9435b849a7c0e38b1e224f9690adaed40bea",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 92,
+          "sha256": "428cadb883ce16f954ed510a88b18af19c76607fa22fa6aa156435ed806b1dac",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 92,
+          "sha256": "428cadb883ce16f954ed510a88b18af19c76607fa22fa6aa156435ed806b1dac",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 92,
+          "sha256": "428cadb883ce16f954ed510a88b18af19c76607fa22fa6aa156435ed806b1dac",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 92,
+          "sha256": "428cadb883ce16f954ed510a88b18af19c76607fa22fa6aa156435ed806b1dac",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 72,
+          "sha256": "ab4e22397cbf4fb59018855bd9b96f0375986586e4f99d5d35cd081d8dac2fd1",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 72,
+          "sha256": "ab4e22397cbf4fb59018855bd9b96f0375986586e4f99d5d35cd081d8dac2fd1",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 72,
+          "sha256": "ab4e22397cbf4fb59018855bd9b96f0375986586e4f99d5d35cd081d8dac2fd1",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 72,
+          "sha256": "ab4e22397cbf4fb59018855bd9b96f0375986586e4f99d5d35cd081d8dac2fd1",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 39,
+          "sha256": "bcd7774a867f40b438ad530266e6993cf9a0f2ffdfac704113e67ed3e721b67f",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 39,
+          "sha256": "bcd7774a867f40b438ad530266e6993cf9a0f2ffdfac704113e67ed3e721b67f",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 39,
+          "sha256": "bcd7774a867f40b438ad530266e6993cf9a0f2ffdfac704113e67ed3e721b67f",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 39,
+          "sha256": "bcd7774a867f40b438ad530266e6993cf9a0f2ffdfac704113e67ed3e721b67f",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "node",
+          "output_len": 42,
+          "sha256": "fb2f4e6249bca379801a8c6b559efca559aab21686b4a74d077f373274b90c26",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "python",
+          "output_len": 42,
+          "sha256": "fb2f4e6249bca379801a8c6b559efca559aab21686b4a74d077f373274b90c26",
+          "ok": true
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "ruby",
+          "skipped": true,
+          "reason": "Ruby binding does not expose LZ4"
+        },
+        {
+          "fixture": "text_repeated",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "rust",
+          "output_len": 42,
+          "sha256": "fb2f4e6249bca379801a8c6b559efca559aab21686b4a74d077f373274b90c26",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "node",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "python",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "ruby",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 3,
+          "runtime": "rust",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "node",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "python",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "ruby",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 9,
+          "runtime": "rust",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "node",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "python",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "ruby",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "zstd",
+          "level": 19,
+          "runtime": "rust",
+          "output_len": 270,
+          "sha256": "79159dcefee670ee9e1b8ee42cfd5750c4c74cb4c8797d610605e66edf4a861f",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 302,
+          "sha256": "daedcbc6fdbb684a6afc55afd6ba310da0d745edce3faf25128a58e1b1d18eb2",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 302,
+          "sha256": "daedcbc6fdbb684a6afc55afd6ba310da0d745edce3faf25128a58e1b1d18eb2",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 302,
+          "sha256": "daedcbc6fdbb684a6afc55afd6ba310da0d745edce3faf25128a58e1b1d18eb2",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "gzip",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 302,
+          "sha256": "daedcbc6fdbb684a6afc55afd6ba310da0d745edce3faf25128a58e1b1d18eb2",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 296,
+          "sha256": "25369ade69bf3e73de1ac60f9bc3130c06ded063b53a37176fbcd3bbb6df8e83",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 296,
+          "sha256": "25369ade69bf3e73de1ac60f9bc3130c06ded063b53a37176fbcd3bbb6df8e83",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 296,
+          "sha256": "25369ade69bf3e73de1ac60f9bc3130c06ded063b53a37176fbcd3bbb6df8e83",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "xz",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 296,
+          "sha256": "25369ade69bf3e73de1ac60f9bc3130c06ded063b53a37176fbcd3bbb6df8e83",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 421,
+          "sha256": "9ad05022948244bb87ac9823a4931548e1be9d03cf1d372b03ff3307d468de16",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 421,
+          "sha256": "9ad05022948244bb87ac9823a4931548e1be9d03cf1d372b03ff3307d468de16",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 421,
+          "sha256": "9ad05022948244bb87ac9823a4931548e1be9d03cf1d372b03ff3307d468de16",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "bzip2",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 421,
+          "sha256": "9ad05022948244bb87ac9823a4931548e1be9d03cf1d372b03ff3307d468de16",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "node",
+          "output_len": 261,
+          "sha256": "65058758d669a26dee5b8c79488ce1d3742ccc3acabbb22ed2658143a54b9c2b",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "python",
+          "output_len": 261,
+          "sha256": "65058758d669a26dee5b8c79488ce1d3742ccc3acabbb22ed2658143a54b9c2b",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "ruby",
+          "output_len": 261,
+          "sha256": "65058758d669a26dee5b8c79488ce1d3742ccc3acabbb22ed2658143a54b9c2b",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "deflate",
+          "level": 6,
+          "runtime": "rust",
+          "output_len": 261,
+          "sha256": "65058758d669a26dee5b8c79488ce1d3742ccc3acabbb22ed2658143a54b9c2b",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "node",
+          "output_len": 262,
+          "sha256": "e7867d2e890dc4ce2a911907ca80e3fa419f47fe58e18173f91f1b0f9b7cc78d",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "python",
+          "output_len": 262,
+          "sha256": "e7867d2e890dc4ce2a911907ca80e3fa419f47fe58e18173f91f1b0f9b7cc78d",
+          "ok": true
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "ruby",
+          "skipped": true,
+          "reason": "Ruby binding does not expose LZ4"
+        },
+        {
+          "fixture": "binary_small",
+          "codec": "lz4",
+          "level": null,
+          "runtime": "rust",
+          "output_len": 262,
+          "sha256": "e7867d2e890dc4ce2a911907ca80e3fa419f47fe58e18173f91f1b0f9b7cc78d",
+          "ok": true
+        }
+      ]
+    }
+  }
+}

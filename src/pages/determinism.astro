@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import vectors from '../../public/data/determinism-vectors.json'
+import matrix from '../../public/data/determinism-matrix-2027-01-01.json'
 
 const rows = vectors.filter((v) => !v.error)
 const grouped = new Map()
@@ -9,6 +10,17 @@ for (const row of rows) {
   if (!grouped.has(key)) grouped.set(key, { fixture: row.fixture, codec: row.codec, level: row.level, output_len: row.output_len, sha256: row.sha256 })
 }
 const matrixRows = [...grouped.values()]
+const platformRuns = Object.entries(matrix.platforms).map(([platform, data]) => ({
+  platform,
+  total: data.rows.length,
+  ok: data.rows.filter((r) => r.ok).length,
+  skipped: data.rows.filter((r) => !r.ok).length,
+  missing: data.missing.length,
+  runtimes: data.runtimes.join(', '),
+}))
+const totalChecks = platformRuns.reduce((sum, p) => sum + p.total, 0)
+const okChecks = platformRuns.reduce((sum, p) => sum + p.ok, 0)
+const skippedChecks = platformRuns.reduce((sum, p) => sum + p.skipped, 0)
 ---
 
 <BaseLayout
@@ -56,19 +68,59 @@ const matrixRows = [...grouped.values()]
         </table>
       </div>
 
+      <div class="glass-card p-6 mb-8" id="measured-matrix">
+        <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">Measured matrix across Linux, macOS and Windows</h2>
+        <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed mb-4">
+          The cross-platform workflow completed on all three runners. Across the three platforms,
+          {okChecks} of {totalChecks} runtime, fixture and codec combinations match the recorded
+          vectors exactly; {skippedChecks} combinations are skipped because the Ruby binding does
+          not expose the LZ4 codec.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="det-table w-full text-sm">
+            <thead>
+              <tr>
+                <th scope="col" class="text-left">Runner</th>
+                <th scope="col" class="text-left">Runtimes</th>
+                <th scope="col" class="text-right">Checks</th>
+                <th scope="col" class="text-right">Matched</th>
+                <th scope="col" class="text-right">Skipped</th>
+                <th scope="col" class="text-right">Missing</th>
+              </tr>
+            </thead>
+            <tbody>
+              {platformRuns.map((p) => (
+                <tr>
+                  <td class="font-mono">{p.platform}</td>
+                  <td class="font-mono">{p.runtimes}</td>
+                  <td class="text-right font-mono">{p.total}</td>
+                  <td class="text-right font-mono">{p.ok}</td>
+                  <td class="text-right font-mono">{p.skipped}</td>
+                  <td class="text-right font-mono">{p.missing}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm text-light-muted dark:text-dark-muted mt-3">
+          Raw matrix: <a href="/data/determinism-matrix-2027-01-01.json" class="text-brand-primary hover:underline">download determinism-matrix-2027-01-01.json</a>
+          (workflow run for omnizip 0.21.162 on 2027-01-01).
+        </p>
+      </div>
+
       <div class="glass-card p-6 mb-8">
         <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">How it is generated</h2>
         <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
           <span class="font-mono">scripts/determinism_matrix.py</span> encodes each fixture with
           the Rust CLI (<span class="font-mono">ozip</span>), the Python wheel, the Ruby gem
           and the Node WASM package and compares output length and SHA-256 against the
-          recorded vectors. Local verification confirms Python and TypeScript/WASM agree on
-          every row; the CI matrix (ubuntu-latest, macos-latest, windows-latest) verifies all
-          four runtimes and uploads JSON artifacts. Frozen Rust determinism vectors also run
-          in the regular multi-platform CI matrix.
+          recorded vectors. The CI matrix (ubuntu-latest, macos-latest, windows-latest) verifies all
+          four runtimes and uploads JSON artifacts; the measured table above records the completed
+          0.21.162 run. Frozen Rust determinism vectors also run in the regular multi-platform CI matrix.
         </p>
         <p class="text-sm text-light-muted dark:text-dark-muted mt-3">
-          Raw data: <a href="/data/determinism-vectors.json" class="text-brand-primary hover:underline">download determinism-vectors.json</a>.
+          Raw data: <a href="/data/determinism-vectors.json" class="text-brand-primary hover:underline">download determinism-vectors.json</a>
+          and <a href="/data/determinism-matrix-2027-01-01.json" class="text-brand-primary hover:underline">download determinism-matrix-2027-01-01.json</a>.
           The benchmark methodology and scope are on the
           <a href="/benchmarks" class="text-brand-primary hover:underline">benchmarks page</a>.
         </p>

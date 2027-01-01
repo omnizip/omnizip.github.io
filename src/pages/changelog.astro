@@ -3,6 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 
 const releases = [
   {
+    version: '0.21.162 / Ruby 0.4.62',
+    date: '2027-01-01',
+    summary: 'Fixed an XZ block-header size overflow on the legal 0xFF header byte (1024-byte headers) found by downstream fuzzing, hardened footer backward-size arithmetic, and rolled the hardened engine into the Ruby, Python and TypeScript packages. Release 0.21.161 contains the Zstandard 1.6 decoder hardening: FSE zero-run termination, FSE/Huffman table validation, frame-content-size checks, Block_Maximum_Size enforcement and regression tests.',
+    links: [{ label: 'Boundary decisions', href: '/features#boundaries' }, { label: 'Determinism proof', href: '/determinism' }],
+  },
+  {
     version: '0.21.160 / Ruby 0.4.61',
     date: '2026-12-31',
     summary: 'Unified the extraction namespace across every runtime: Rust omnizip::extraction and the extraction Cargo feature, Python omnizip.extraction, TypeScript extraction object, Ruby extraction_native / omnizip-extraction and OMNIZIP_EXTRACTION_* environment variables. The website moved to a capability and audience-led IA.',
