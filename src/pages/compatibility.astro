@@ -14,7 +14,7 @@ const rows = [
   { capability: 'Recursive extraction', rust: 'omnizip::extraction', ruby: 'Omnizip::Extraction', python: 'omnizip.extraction', ts: 'extraction object' },
   { capability: 'Encryption and recovery', rust: 'AES-256, 7zAES, ZIP/RAR encryption, PBKDF2, PAR2; verify/repair', ruby: 'Same engine capabilities through gem API', python: 'Read/extract encrypted archives where format and API expose it', ts: 'Read/extract encrypted archives where format and API expose it' },
   { capability: 'Determinism', rust: 'Frozen vectors and differential CI', ruby: 'Rust engine path; pure-Ruby fallback', python: 'Same engine', ts: 'Same engine compiled to WASM' },
-  { capability: 'Platforms', rust: 'Linux, macOS, Windows, WASM target', ruby: 'Prebuilt gems Ruby 3.2–4.1; pure Ruby on JRuby/TruffleRuby', python: '15 wheel targets; CPython 3.10+ GIL builds; free-threaded pending', ts: 'Browsers and Node.js' },
+  { capability: 'Platforms', rust: 'Linux, macOS, Windows, WASM target', ruby: 'Prebuilt gems Ruby 3.2–4.1; pure Ruby on JRuby/TruffleRuby', python: '20 wheel targets; CPython 3.10+ GIL builds and cp314-cp314t free-threaded wheels', ts: 'Browsers and Node.js' },
 ]
 ---
 
@@ -65,7 +65,7 @@ const rows = [
       <div class="glass-card p-6 mb-10">
         <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">Known boundaries</h2>
         <ul class="list-disc pl-5 space-y-2 text-sm text-light-muted dark:text-dark-muted leading-relaxed">
-          <li>Python free-threaded builds (<code>cp313t</code>/<code>cp314t</code>) are not covered by prebuilt wheels; standard GIL CPython 3.10+ is.</li>
+          <li>Python free-threaded <code>cp314-cp314t</code> wheels are published for Linux x86_64/aarch64, macOS arm64/x86_64 and Windows x64; the CPython 3.15 <code>abi3t</code> stable ABI is a future interpreter target.</li>
           <li>The WebAssembly package excludes Brotli because its encoder observes a clock that traps on wasm32-unknown-unknown.</li>
           <li>Legacy Microsoft writer APIs are exposed in Rust and Ruby; Python and TypeScript expose parsing and extraction for those formats.</li>
           <li>Archive create/extract and gzip memory-scaling benchmarks are published on the <a href="/benchmarks#archive-compare" class="text-brand-primary hover:underline">benchmarks page</a>; broad corpus and production-workload comparisons remain incomplete.</li>
