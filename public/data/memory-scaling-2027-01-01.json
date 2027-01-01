@@ -116,6 +116,62 @@
         "note": ""
       }
     ],
+    "macOS-X64": [
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 1,
+        "input_bytes": 1048576,
+        "wall_ms": 29.727903,
+        "mib_s": 33.63843053443763,
+        "peak_rss_kb": 6516,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 1,
+        "input_bytes": 1048576,
+        "wall_ms": 63.091868999999996,
+        "mib_s": 15.849902940741858,
+        "peak_rss_kb": 2376,
+        "note": ""
+      },
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 16,
+        "input_bytes": 16777216,
+        "wall_ms": 188.10441699999998,
+        "mib_s": 85.05914031779488,
+        "peak_rss_kb": 83660,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 16,
+        "input_bytes": 16777216,
+        "wall_ms": 146.187589,
+        "mib_s": 109.44841562439339,
+        "peak_rss_kb": 2308,
+        "note": ""
+      },
+      {
+        "operation": "gzip-one-shot",
+        "input_mib": 64,
+        "input_bytes": 67108864,
+        "wall_ms": 660.512477,
+        "mib_s": 96.89446032977814,
+        "peak_rss_kb": 330464,
+        "note": ""
+      },
+      {
+        "operation": "gzip-stream",
+        "input_mib": 64,
+        "input_bytes": 67108864,
+        "wall_ms": 465.584384,
+        "mib_s": 137.46165507131786,
+        "peak_rss_kb": 2320,
+        "note": ""
+      }
+    ],
     "macOS-ARM64": [
       {
         "operation": "gzip-one-shot",
