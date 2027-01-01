@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 
 <BaseLayout
   title="Security — Omnizip"
-  description="Omnizip security posture: memory-safe Rust core, extraction safety defaults, untrusted archive handling, vulnerability reporting and security assurance roadmap."
+  description="Omnizip security posture: memory-safe Rust core, extraction safety defaults, untrusted archive handling, vulnerability reporting, security advisories, SBOMs and release provenance."
   path="/security"
 >
   <div class="section-padding">
@@ -62,18 +62,68 @@ import BaseLayout from '../layouts/BaseLayout.astro'
         </div>
       </div>
 
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+        <div class="glass-card p-6">
+          <h2 class="text-xl font-bold mb-3 text-light-text dark:text-dark-text">Security advisories and CVE response</h2>
+          <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed mb-3">
+            Advisories are published as GitHub Security Advisories in the repository that owns
+            the affected artifact. The CVD process, CVE response runbook and advisory feeds are
+            documented in the
+            <a href="https://github.com/omnizip/omnizip-rs/blob/main/docs/security-advisories.md" target="_blank" rel="noopener" class="text-brand-primary hover:underline">security advisories and CVD runbook</a>.
+            When a CVE identifier is warranted it is requested through GitHub's CNA process
+            inside the same advisory; no separate external CNA filing is needed. There is no
+            bug bounty, and no advisories have been published yet.
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-sm text-light-muted dark:text-dark-muted">
+            <li><a href="https://github.com/omnizip/omnizip-rs/security/advisories" target="_blank" rel="noopener" class="text-brand-primary hover:underline">omnizip-rs advisories</a> (crate, FFI and CLI tarballs)</li>
+            <li><a href="https://github.com/omnizip/omnizip/security/advisories" target="_blank" rel="noopener" class="text-brand-primary hover:underline">omnizip advisories</a> (Ruby gem and platform gems)</li>
+            <li><a href="https://github.com/omnizip/omnizip-py/security/advisories" target="_blank" rel="noopener" class="text-brand-primary hover:underline">omnizip-py advisories</a> (Python wheels)</li>
+            <li><a href="https://github.com/omnizip/omnizip-ts/security/advisories" target="_blank" rel="noopener" class="text-brand-primary hover:underline">omnizip-ts advisories</a> (npm package)</li>
+          </ul>
+          <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed mt-3">
+            Published advisories are also available through the repository advisory REST API,
+            the GitHub Advisory Database and OSV.dev (ecosystems crates.io, PyPI, npm and
+            RubyGems).
+          </p>
+        </div>
+        <div class="glass-card p-6">
+          <h2 class="text-xl font-bold mb-3 text-light-text dark:text-dark-text">Software bill of materials and release provenance</h2>
+          <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed mb-3">
+            Each runtime repository commits a CycloneDX 1.5 SBOM under
+            <code class="font-mono">sbom/</code> covering its runtime and native dependency
+            components, regenerated and validated by a repo-local SBOM workflow: the Rust
+            <span class="font-mono">omnizip</span> crate, the Ruby gem (Ruby runtime closure
+            plus native extension crates), the Python wheels (PyO3/Rust extension crates) and
+            the npm/WebAssembly package (Rust/WASM crates).
+          </p>
+          <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
+            Releases use trusted publishing/OIDC: crates.io (release-plz), PyPI (PEP 740
+            attestations), npm (<code class="font-mono">--provenance</code> SLSA v1) and
+            RubyGems (Sigstore attestations on platform gem pushes). GitHub release tarballs
+            carry build-provenance attestations and <code class="font-mono">SHA256SUMS</code>.
+            Details and verification commands are in the
+            <a href="https://github.com/omnizip/omnizip-rs/blob/main/docs/security-assurance.md" target="_blank" rel="noopener" class="text-brand-primary hover:underline">security assurance documentation</a>.
+          </p>
+        </div>
+      </div>
+
       <div class="glass-card p-6 mb-10">
         <h2 class="text-lg font-bold mb-2 text-light-text dark:text-dark-text">Current assurance status and roadmap</h2>
         <p class="text-sm text-light-muted dark:text-dark-muted leading-relaxed">
           The engine ships fuzz-smoke, property, differential and extraction-security suites.
           Security policies and GitHub private vulnerability reporting are present in all four
-          repositories; release artifacts use trusted publishing/OIDC and build-provenance
-          attestations, and the SBOM workflow publishes CycloneDX JSON for the Rust dependency
-          graph. Still in progress and tracked publicly: expanded archive-parser fuzz targets
-          with 2026 hostile-corpus regressions, extraction-policy hardening (entry-count and
-          shared nested budgets), a public security advisories feed and OpenSSF Scorecard /
-          OSS-Fuzz participation. This page records current defaults; it is not a certification
-          or a bug bounty.
+          repositories. CycloneDX 1.5 SBOMs cover the engine crate and the Ruby, Python and
+          TypeScript packages; release artifacts use trusted publishing/OIDC, PyPI PEP 740
+          attestations, npm provenance, RubyGems Sigstore attestations for platform gems and
+          GitHub build-provenance attestations for release tarballs. OpenSSF Scorecard runs in
+          all four code repositories and publishes results to scorecard.dev after the workflow
+          first runs on <span class="font-mono">main</span>. The staged OSS-Fuzz project files
+          are prepared under <span class="font-mono">omnizip-rs/oss-fuzz</span>, but OSS-Fuzz
+          onboarding requires acceptance by the external OSS-Fuzz project and has not been
+          submitted; the repository's own nightly fuzz workflow runs the same targets. The
+          advisories process and CVE response runbook are documented; no advisories have been
+          published yet. This page records current defaults; it is not a certification or a
+          bug bounty.
         </p>
       </div>
 
