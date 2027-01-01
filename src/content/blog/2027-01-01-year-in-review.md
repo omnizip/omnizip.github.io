@@ -10,8 +10,8 @@ stats:
     label: "Feature-gated modules live in the single Rust crate."
   - value: "16"
     label: "Recorded fixture-codec vectors are checked across Rust, Python, Ruby and Node.js."
-  - value: "0.21.164 / 0.4.64"
-    label: "The latest published engine and Ruby gem releases are 0.21.164 and 0.4.64."
+  - value: "0.21.165 / 0.4.65"
+    label: "The latest published engine and Ruby gem releases are 0.21.165 and 0.4.65."
 ---
 
 As 2026 closes and 2027 begins, the Omnizip team thanks everyone who used the engine and its bindings, tested releases, reported issues and contributed changes during the year, and wishes the community a happy New Year. The year brought the project from separate codec, archive-format and extraction packages to one deterministic engine behind Rust, Ruby, Python and TypeScript, and the first days of 2027 have added the verification, security and documentation work that makes those claims testable.

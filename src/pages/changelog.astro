@@ -3,6 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 
 const releases = [
   {
+    version: '0.21.165 / Ruby 0.4.65',
+    date: '2027-01-01',
+    summary: 'Exposed LZ4 and LZ4HC through the omnizip-ffi codec dispatch and the Ruby binding, added Brotli to the full TypeScript/WASM package with a feature-trimmed minimal bundle, enabled free-threaded cp314-cp314t Python wheel jobs and audits, extended SBOM/advisory/Scorecard/provenance assurance, and added parser overflow and canary CI controls.',
+    links: [{ label: 'Security', href: '/security' }, { label: 'Ruby runtime', href: '/ruby' }, { label: 'TypeScript runtime', href: '/typescript' }],
+  },
+  {
     version: '0.21.164 / Ruby 0.4.64',
     date: '2027-01-01',
     summary: 'Replaced std HashMap/HashSet with ordered BTreeMap/BTreeSet in the extraction security tracker and OLE/MSI walker, fixing a Windows x64 Ruby native-extension crash during extraction, and rolled the fix into the Ruby, Python and TypeScript packages.',
