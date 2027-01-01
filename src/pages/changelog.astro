@@ -3,6 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 
 const releases = [
   {
+    version: '0.21.164 / Ruby 0.4.64',
+    date: '2027-01-01',
+    summary: 'Replaced std HashMap/HashSet with ordered BTreeMap/BTreeSet in the extraction security tracker and OLE/MSI walker, fixing a Windows x64 Ruby native-extension crash during extraction, and rolled the fix into the Ruby, Python and TypeScript packages.',
+    links: [{ label: 'Security', href: '/security' }, { label: 'Compatibility', href: '/compatibility' }],
+  },
+  {
     version: '0.21.163 / Ruby 0.4.63',
     date: '2027-01-01',
     summary: 'Fixed the 7z number encoder at varint boundary values (16 KiB and 2 MiB payload sizes produced headers that 7zz and the native reader rejected), added boundary encoding and writer/reader roundtrip tests, and rolled the fix into the Ruby, Python and TypeScript packages.',
