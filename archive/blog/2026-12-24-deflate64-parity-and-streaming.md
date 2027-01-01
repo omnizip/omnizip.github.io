@@ -78,7 +78,7 @@ archives into memory:
 - `omnizip` 0.21.143 and later on PyPI and npm — the same Deflate64,
   resumable-DEFLATE and streaming-reader code.
 
-The SOTA gaps still tracked from the benchmark dataset are #897 (PPMd7),
+The gaps still tracked from the benchmark dataset are #897 (PPMd7),
 #900 (standard ZPAQ), #901 (GLZA encoder speed), and #902 (LZMA/xz warm-start
 seeded match finder); #899 (FLAC) closed in 0.21.142.
 
