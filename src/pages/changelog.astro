@@ -3,6 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 
 const releases = [
   {
+    version: '0.21.166 / Ruby 0.4.66',
+    date: '2027-01-01',
+    summary: 'Added ar/deb, LHA/LZH, WARC and mtree formats with detection, extraction/CLI wiring and fixture tests; added an opt-in Tokio feature with async streaming adapters for gzip, raw DEFLATE, Zstandard, TAR and ZIP entry streams; synced the Rust crate and bindings.',
+    links: [{ label: 'Format catalog', href: '/formats' }, { label: 'Docs', href: '/docs' }],
+  },
+  {
     version: '0.21.165 / Ruby 0.4.65',
     date: '2027-01-01',
     summary: 'Exposed LZ4 and LZ4HC through the omnizip-ffi codec dispatch and the Ruby binding, added Brotli to the full TypeScript/WASM package with a feature-trimmed minimal bundle, enabled free-threaded cp314-cp314t Python wheel jobs and audits, extended SBOM/advisory/Scorecard/provenance assurance, and added parser overflow and canary CI controls.',
