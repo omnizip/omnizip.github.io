@@ -41,7 +41,7 @@ const archiveErrors = archiveRows.filter((r) => r.error)
           Every codec against the <span class="gradient-text">reference tools</span>
         </h1>
         <p class="text-lg text-light-muted dark:text-dark-muted">
-          All {rows.length} measured codec configurations of <span class="font-mono">omnizip</span> 0.21.138–0.21.162
+          All {rows.length} measured codec configurations of <span class="font-mono">omnizip</span> 0.21.138–0.21.163
           on the same input stream, with the reference compiler/CLI beside each codec that has one.
           Ratio is <span class="font-mono">compressed / original</span> (lower is better); throughput is
           MiB/s (higher is better). Every case asserts a byte-identical double-encode and a clean round trip.
@@ -164,9 +164,10 @@ const archiveErrors = archiveRows.filter((r) => r.error)
           <p class="text-sm text-light-muted dark:text-dark-muted mb-3 max-w-3xl">
             The raw run reports <span class="font-mono">roundtrip_ok=false</span> for
             {archiveFailures.map((r) => `${r.format}/${r.tool}/${r.mode}`).join(', ')} on
-            every platform where the row ran. The extracted size check and the completed
-            interoperability rows disagree, so the discrepancy is recorded here and the raw
-            rows are published unchanged while it is investigated.
+            every platform where the row ran. The cause was the 7z number encoder setting the
+            varint terminator bit for sizes such as 16 KiB and 2 MiB; release 0.21.163 fixes
+            the encoder and adds boundary roundtrip tests. The 0.21.162 rows are published
+            unchanged, and the benchmark workflow re-runs on the next release tag.
           </p>
         )}
         {archiveErrors.length > 0 && (
