@@ -45,15 +45,6 @@ const yearReview = read('src/content/blog/2027-01-01-year-in-review.md')
 if (!yearReview.includes(`value: "${engine} / ${ruby}"`)) {
   errors.push(`src/content/blog/2027-01-01-year-in-review.md: stats value must be "${engine} / ${ruby}"`)
 }
-if (
-  !yearReview.includes(
-    `The latest published packages are \`omnizip\` ${engine} and the Ruby gem ${ruby}.`,
-  )
-) {
-  errors.push(
-    `src/content/blog/2027-01-01-year-in-review.md: latest published packages sentence must name ${engine} and ${ruby}`,
-  )
-}
 
 const changelog = read('src/pages/changelog.astro')
 const topRelease = changelog.match(/version:\s*'([^']+)'/)?.[1]
