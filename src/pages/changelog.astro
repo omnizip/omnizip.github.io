@@ -3,6 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 
 const releases = [
   {
+    version: '0.21.171 / Ruby 0.4.71',
+    date: '2027-01-02',
+    summary: 'Added bounded-output decode APIs and hardening for Brotli, BZip2, Deflate64, Snappy, XZ prefix, ZPAQ, GLZA, FLAC and Rice++ with expected_len ceilings on the Codec trait; synced the Rust engine, Python, TypeScript and Ruby bindings.',
+    links: [{ label: 'Security', href: '/security' }, { label: 'Formats', href: '/formats' }],
+  },
+  {
     version: '0.21.170 / Ruby 0.4.70',
     date: '2027-01-01',
     summary: 'Optimized LZMA level-6 decoding with local range-decoder state and bulk match copy (-17.4% CPU, ~0.90x xz) and synced the Rust engine, Python, TypeScript and Ruby bindings.',
