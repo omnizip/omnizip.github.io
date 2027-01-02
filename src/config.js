@@ -7,8 +7,8 @@ export const config = {
   // runtime pages, changelog, New Year summary and demo via
   // `npm run check:versions`.
   release: {
-    engine: '1.0.0',
-    ruby: '1.0.0',
+    engine: '1.0.1',
+    ruby: '1.0.1',
   },
 
   // Documentation URLs

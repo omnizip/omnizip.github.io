@@ -3,6 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 
 const releases = [
   {
+    version: '1.0.1 / Ruby 1.0.1',
+    date: '2027-01-02',
+    summary: 'Patch release synced across the engine and bindings: bounds the RAR3 VM code refill and getbits reads so truncated streams cannot overrun the VM code buffer (#1125); engine, Python, TypeScript and Ruby now ship 1.0.1.',
+    links: [{ label: 'Security', href: '/security' }, { label: 'Formats', href: '/formats' }],
+  },
+  {
     version: '1.0.0 / Ruby 1.0.0',
     date: '2027-01-02',
     summary: 'SemVer 1.0 release train: engine omnizip/omnizip-ffi 1.0.0, Python 1.0.0, TypeScript 1.0.0 and Ruby 1.0.0 now ship together. The READMEs document the versioning policy: runtime-only iterations bump the binding patch independently while the exact engine version is carried in package metadata/SBOM and exposed via Omnizip.engine_version, omnizip.__engine_version__ and engineVersion().',
