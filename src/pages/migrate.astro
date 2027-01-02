@@ -6,13 +6,13 @@ const mappings = [
     from: 'Cabriolet (Ruby)',
     before: 'require "cabriolet"',
     after: 'require "omnizip"\nOmnizip::Formats::CAB::Decompressor.new.open("setup.cab")',
-    note: 'Cabriolet became the Omnizip::Formats layer inside the omnizip gem: CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield sit beside the other archive formats.',
+    note: 'The Cabriolet gem is deprecated. Cabriolet became the Omnizip::Formats layer inside the omnizip gem: CAB, CHM, HLP, LIT, KWAJ, SZDD, OAB and InstallShield sit beside the other archive formats.',
   },
   {
     from: 'Excavate (Ruby)',
     before: 'require "excavate"',
     after: 'require "omnizip"\nOmnizip::Extraction::Archive.new("installer.msi").extract(recursive_packages: true)',
-    note: 'Excavate became the separate Omnizip::Extraction feature inside the omnizip gem. The recursive walker now lives in the Rust engine with the pure-Ruby extractors as fallback.',
+    note: 'The Excavate gem is deprecated. Excavate became the separate Omnizip::Extraction feature inside the omnizip gem. The recursive walker now lives in the Rust engine with the pure-Ruby extractors as fallback.',
   },
   {
     from: 'rubyzip (Ruby)',
@@ -58,6 +58,11 @@ const mappings = [
           package in each runtime. Archive formats are the normal format layer; recursive
           extraction is the separate extraction feature. The old product routes redirect to the
           new pages.
+        </p>
+        <p class="text-lg text-light-muted dark:text-dark-muted mt-4">
+          The legacy Ruby gems <span class="font-mono">cabriolet</span> and
+          <span class="font-mono">excavate</span> are deprecated. Their final patch releases
+          carry the deprecation notice and install-time warning and point here.
         </p>
       </header>
 
