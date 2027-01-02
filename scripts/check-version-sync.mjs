@@ -22,7 +22,9 @@ if (!engine || !ruby) errors.push('src/config.js: release.engine and release.rub
 
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 const checkExactVersions = (rel, pattern, expected) => {
-  const text = read(rel)
+  // The Rust page lists external reference CLI versions (e.g. bzip2 1.0.8);
+  // those are not Omnizip release versions and must not match the engine regex.
+  const text = read(rel).replace(/Reference CLIs:[^\n]*/g, '')
   const seen = [...text.matchAll(pattern)].map((m) => m[0])
   if (seen.length === 0) errors.push(`${rel}: no ${expected} version reference found`)
   for (const v of seen) {
@@ -30,8 +32,8 @@ const checkExactVersions = (rel, pattern, expected) => {
   }
 }
 
-const engineRe = /0\.21\.\d+/g
-const rubyRe = /0\.4\.\d+/g
+const engineRe = /\b(?:0\.21\.\d+|1\.0\.\d+)\b/g
+const rubyRe = /\b(?:0\.4\.\d+|1\.0\.\d+)\b/g
 
 for (const rel of [
   'src/views/RustPage.vue',

@@ -9,13 +9,13 @@ stats:
     label: "The workspace contains no unsafe code blocks."
   - value: "100%"
     label: "Codec encodes are deterministic for the same input and parameters."
-  - value: "0.21.171"
-    label: "The current omnizip crate release is 0.21.171."
+  - value: "1.0.0"
+    label: "The current omnizip crate release is 1.0.0."
 ---
 
 ## Rust applications need compression libraries that do not wrap external C toolchains
 
-If you write Rust applications that handle archives and compression, you have probably combined several crates, shelled out to command-line tools such as `xz`, `zstd` and `7zz`, or bound C libraries. Have you ever done all three in one project? Each additional dependency adds build requirements, platform constraints and a separate release cadence. Omnizip addresses that problem by giving you one crate, `omnizip`, whose modules implement codecs, archive formats and extraction in pure Rust. This article describes the crate surface and verification model of release 0.21.171.
+If you write Rust applications that handle archives and compression, you have probably combined several crates, shelled out to command-line tools such as `xz`, `zstd` and `7zz`, or bound C libraries. Have you ever done all three in one project? Each additional dependency adds build requirements, platform constraints and a separate release cadence. Omnizip addresses that problem by giving you one crate, `omnizip`, whose modules implement codecs, archive formats and extraction in pure Rust. This article describes the crate surface and verification model of release 1.0.0.
 
 ## The omnizip crate contains 40 feature-gated modules
 
