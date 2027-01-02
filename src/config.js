@@ -8,7 +8,7 @@ export const config = {
   // `npm run check:versions`.
   release: {
     engine: '1.0.1',
-    ruby: '1.0.1',
+    ruby: '1.0.2',
   },
 
   // Documentation URLs
